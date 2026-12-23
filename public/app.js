@@ -432,7 +432,8 @@ function ringSvg(v, c, bg = 'var(--w08)') {
 }
 /* tema zilei (calendarul e în index.html): bandă mică pe Acasă, se poate închide */
 const TEMA = window.LADA_TEMA || null;
-const temaKey = () => { if (!TEMA) return ''; const d = new Date(); return 'lada-tema-x:' + TEMA.id + ':' + (d.getMonth() < 6 ? d.getFullYear() - 1 : d.getFullYear()); }; // sezonul de iarnă ține de anul în care a început, ca banda închisă pe 31 să nu reapară pe 1
+// „-2”: mesajul de Crăciun s-a schimbat, deci banda reapare o dată și celor care o închiseseră
+const temaKey = () => { if (!TEMA) return ''; const d = new Date(); return 'lada-tema-x:' + TEMA.id + (TEMA.id === 'craciun' ? '-2' : '') + ':' + (d.getMonth() < 6 ? d.getFullYear() - 1 : d.getFullYear()); }; // sezonul de iarnă ține de anul în care a început, ca banda închisă pe 31 să nu reapară pe 1
 /* butonul de efecte din bandă, pe teme: [când sunt pornite, când sunt oprite] */
 const TEMA_FX = { craciun: () => [_t('❄ Oprește zăpada'), _t('❄ Pornește zăpada')], revelion: () => [_t('✨ Oprește artificiile'), _t('✨ Pornește artificiile')] };
 const temaFxLbl = off => TEMA_FX[TEMA.id]()[off ? 1 : 0];
