@@ -326,7 +326,9 @@ function nav(cur) {
   const m = me();
   $('#bMe').classList.toggle('guest', !m);
   $('#bMe').title = m ? _t('Contul tău') : _t('Intră în cont sau fă-ți unul');
-  $('#bMe').innerHTML = m ? `<span class="av${m.avatar ? ' img' : ''}">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" data-i="${esc(m.name.trim()[0] || '?').toUpperCase()}" onerror="this.parentNode.classList.remove('img');this.replaceWith(this.dataset.i)">` : esc(m.name.trim()[0] || '?').toUpperCase()}<i class="sy ${syncSt}"></i></span><span class="nm">${esc(m.name)}</span>` : `<span class="av guest">${ic.user}</span><span class="nm">${_t('Intră în cont')}</span>`;
+  $('#bMe').innerHTML = m
+    ? `${avHtml(m.name, m.avatar, '', `<i class="sy ${syncSt}"></i>`)}<span class="nm">${esc(m.name)}</span>`
+    : `<span class="avh"><span class="av guest">${ic.user}</span><i class="hat" aria-hidden="true"></i></span><span class="nm">${_t('Intră în cont')}</span>`;
 }
 function openMore() {
   const cur = document.body.dataset.page;
@@ -439,7 +441,7 @@ function temaBand() {
   try { if (localStorage.getItem(temaKey())) return ''; } catch (e) {}
   const [t, sub] = TEMA.msg.split('|'), off = document.documentElement.classList.contains('fx-off');
   const d = new Date(), v = { y: d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear() };
-  return `<div class="tema-b"><div class="tx"><b>${esc(_t(t, v))}</b>${sub ? `<span>${esc(_t(sub, v))}</span>` : ''}</div>${TEMA_FX[TEMA.id] ? `<button class="fxb" data-act="fx">${temaFxLbl(off)}</button>` : ''}<button class="ib" data-act="temax" title="${_t('Ascunde')}">${ic.x}</button></div>`;
+  return `<div class="tema-b"><div class="tx"><b>${esc(_t(t, v))}</b>${sub ? `<span>${esc(_t(sub, v))}</span>` : ''}</div>${TEMA_FX[TEMA.id] && !(window.LADA_SEASON && window.LADA_SEASON.festive === false) ? `<button class="fxb" data-act="fx">${temaFxLbl(off)}</button>` : ''}<button class="ib" data-act="temax" title="${_t('Ascunde')}">${ic.x}</button></div>`;
 }
 function renderHome() {
   const g = gStats();
@@ -1618,9 +1620,12 @@ const curHtml = (a, cls) => `<a class="${cls}" href="#/a/${esc(a.key)}" style="-
 const tagsHtml = t => (t || []).length ? `<span class="ptags">${t.map(x => { const ca = curA(x); if (ca) return curHtml(ca, 'ptag t-cur'); const [l, i] = TAGL[x] || [x, '•']; return `<span class="ptag t-${esc(x)}"><i>${i}</i>${esc(l)}</span>`; }).join('')}</span>` : '';
 const profLink = u => `${location.origin}/u/${u}${LANG === 'en' ? '?l=en' : ''}`; // ?l=en: previzualizarea și pagina se deschid în engleză
 const profShow = u => `${location.host}/u/${u}`;
-function avHtml(name, url, cls = '') {
+function avHtml(name, url, cls = '', extra = '') {
   const i = esc((name || '?').trim()[0] || '?').toUpperCase();
-  return url ? `<span class="av img ${cls}"><img src="${esc(url)}" alt="" data-i="${i}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('img');this.replaceWith(this.dataset.i)"></span>` : `<span class="av ${cls}">${i}</span>`;
+  const c = cls ? ' ' + cls : '';
+  const pic = url ? `<img src="${esc(url)}" alt="" data-i="${i}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('img');this.replaceWith(this.dataset.i)">` : i;
+  // .avh nu taie pălăria sezonieră; .av taie doar poza după forma avatarului (cerc / pătrat rotunjit)
+  return `<span class="avh${c}"><span class="av${url ? ' img' : ''}${c}">${pic}</span>${extra}<i class="hat" aria-hidden="true"></i></span>`;
 }
 async function loadProfile() {
   PROF = null; ADMIN = false; loadProfile.ok = false;
@@ -1712,12 +1717,12 @@ function openProfileEdit(first) {
     const b = e.target.closest('[data-pv] button'); if (b) { $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); return; }
     if (e.target.closest('[data-x]')) return closeLayer();
     if (e.target.closest('#pfVer')) { const b2 = e.target.closest('#pfVer'); b2.disabled = true; SB.auth.resend({ type: 'signup', email: USER.email, options: { emailRedirectTo: location.origin + '/' } }).then(({ error }) => { msg(error ? _t('N-am putut trimite emailul: {e}', { e: error.message }) : _t('Ți-am trimis un email pe {m}. Apasă pe link din el și bifa apare singură.', { m: USER.email }), !error); b2.disabled = false; }); }
-    if (e.target.closest('#pfDel')) { avDel = true; avBlob = null; $('.pav .av', f).outerHTML = avHtml(f.dname.value, null, 'xl'); e.target.closest('#pfDel').remove(); }
+    if (e.target.closest('#pfDel')) { avDel = true; avBlob = null; $('.pav .avh', f).outerHTML = avHtml(f.dname.value, null, 'xl'); e.target.closest('#pfDel').remove(); }
   });
   $('#pfFile', f).onchange = async e => {
     const file = e.target.files[0]; if (!file) return;
     if (file.size > 15e6) return msg(_t('Poza e prea mare (maxim 15 MB).'));
-    try { avBlob = await imgToBlob(file); avDel = false; $('.pav .av', f).outerHTML = avHtml(f.dname.value, URL.createObjectURL(avBlob), 'xl'); msg(''); }
+    try { avBlob = await imgToBlob(file); avDel = false; $('.pav .avh', f).outerHTML = avHtml(f.dname.value, URL.createObjectURL(avBlob), 'xl'); msg(''); }
     catch (err) { msg(_t('N-am putut citi poza. Încearcă JPG sau PNG.')); }
   };
   if (!first) { const o = $('.ovl', layer); o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); }); }
@@ -1818,7 +1823,7 @@ function openShare(P) {
 }
 function withState(o, fn) { const saved = S; S = o; try { return fn(); } finally { S = saved; } }
 async function renderProfile(uname) {
-  app.innerHTML = `<section class="prof"><div class="phead sk"><span class="av xl"></span><div><h1>&nbsp;</h1><p>&nbsp;</p></div></div></section>`;
+  app.innerHTML = `<section class="prof"><div class="phead sk"><span class="avh xl"><span class="av xl"></span><i class="hat" aria-hidden="true"></i></span><div><h1>&nbsp;</h1><p>&nbsp;</p></div></div></section>`;
   if (!SB) { app.innerHTML = `<section class="prof"><p class="d">${_t('Profilurile au nevoie de conexiune.')}</p></section>`; return; }
   const tok = ++renderProfile.t;
   const { data: P, error } = await SB.rpc('profile_view', { uname });

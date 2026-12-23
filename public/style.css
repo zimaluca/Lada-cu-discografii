@@ -370,6 +370,14 @@ kbd{font:700 11px var(--ui);padding:2px 6px;border-radius:5px;border:1px solid #
 .me .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 40%,#ff3d8a));color:#000;font:16px/1 var(--disp)}
 .av.big{width:46px;height:46px;font-size:24px}
+/* avatar + pălărie sezonieră: .avh (overflow visible) ține pălăria întreagă; .av taie doar poza după forma avatarului */
+.avh{position:relative;display:inline-flex;flex:none;vertical-align:middle;line-height:0;overflow:visible}
+.avh>.av{flex:none}
+.avh>.hat{display:none;position:absolute;z-index:3;left:-2%;top:-34%;width:92%;height:auto;aspect-ratio:3/2;pointer-events:none;user-select:none;background:center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.avh.sq>.av{border-radius:26%}
+.avh.sq>.hat{left:-2%;top:-36%;width:92%}
+.avh.xl>.hat{left:-8%;top:-24%;width:84%}
+html.season-off .avh>.hat{display:none!important}
 .menu{top:62px}
 .mehead{display:flex;gap:12px;align-items:center;padding:10px 12px 12px}
 .mehead b{display:block;font-size:16px}.mehead small{padding:0;color:var(--mut)}
@@ -899,8 +907,7 @@ body[data-page=home] .kpis{margin-bottom:0}
 .amsg.err{background:color-mix(in srgb,#ff5a6e 16%,transparent);color:#ffb3bd}
 .amsg.ok{background:color-mix(in srgb,#7ee08a 16%,transparent);color:#bff3c6}
 .ob .obnote a{color:var(--ac);text-decoration:underline}
-.me .av{position:relative}
-.sy{position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--bg);background:#7ee08a}
+.sy{position:absolute;right:-2px;bottom:-2px;z-index:4;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--bg);background:#7ee08a}
 .sy.wait{background:#ffd84c;animation:pulse 1s ease-in-out infinite}
 .sy.off{background:#9b98a2}.sy.err{background:#ff5a6e}
 @keyframes pulse{50%{opacity:.35}}
@@ -1003,7 +1010,6 @@ body[data-page=home] .kpis{margin-bottom:0}
 .av.img{overflow:hidden;padding:0;background:var(--card2)}
 .av.img img{width:100%;height:100%;object-fit:cover;display:block}
 .av.xl{width:128px;height:128px;font-size:60px;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--ac),0 24px 60px -20px var(--ac)}
-.me .av{position:relative}.me .av.img{overflow:visible}.me .av.img img{border-radius:50%}
 .pedit-o{align-items:flex-start;overflow:auto;padding:40px 14px}
 .pedit{width:min(560px,100%);margin:auto;background:var(--surf);border:1px solid var(--w08);border-radius:24px;padding:26px;text-align:left;pointer-events:auto;box-shadow:0 40px 100px -20px #000}
 .pedit h2{font:34px/1 var(--disp);text-transform:uppercase;margin:0 0 6px}
@@ -1355,7 +1361,8 @@ div.pf>span{display:block;margin-bottom:8px}
 .ffav{position:absolute;top:10px;left:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:4px 10px 4px 4px;border-radius:99px;background:#000b;backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700}
 .ffav>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .favs{display:inline-flex}
-.favs .av{margin-left:-6px;box-shadow:0 0 0 2px var(--card)}.favs .av:first-child{margin-left:0}
+.favs .avh{margin-left:-6px}.favs .avh:first-child{margin-left:0}
+.favs .avh .av{margin-left:0;box-shadow:0 0 0 2px var(--card)}
 .av.xs{width:22px;height:22px;font-size:11px}
 .av.xs img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .afav{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 14px 6px 6px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,var(--w08));font-weight:700;font-size:14px}
@@ -1371,7 +1378,7 @@ div.pf>span{display:block;margin-bottom:8px}
   .gseg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.gseg::-webkit-scrollbar{display:none}
   .gseg a{white-space:nowrap;padding:7px 13px;font-size:13px}
   .ffav{top:6px;left:6px;font-size:11px;padding:3px 8px 3px 3px}
-  .ffav .favs .av:nth-child(n+2){display:none}
+  .ffav .favs .avh:nth-child(n+2){display:none}
 }
 
 /* ---------- vizitatori ---------- */

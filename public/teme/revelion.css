@@ -50,11 +50,16 @@ html[data-tema=revelion] header#top::after{
 @keyframes lada-aur{to{background-position:100% 0}}
 @media (prefers-reduced-motion:reduce){html[data-tema=revelion] header#top::after{animation:none}}
 
-/* coif de petrecere pe logo */
-html[data-tema=revelion] .brand{position:relative}
-html[data-tema=revelion] .brand::before{
-  content:"";position:absolute;left:-5px;top:-17px;width:22px;height:27px;z-index:2;pointer-events:none;transform:rotate(-20deg);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 54'%3E%3Cpath d='M22 8 L38 48 L6 48 Z' fill='%237b4fd6'/%3E%3Cpath d='M17.6 19 L26.4 19 L28.8 25 L15.2 25 Z M12.8 31 L31.2 31 L33.6 37 L10.4 37 Z' fill='%23ffcf4d'/%3E%3Crect x='3' y='45' width='38' height='6' rx='3' fill='%23ffcf4d'/%3E%3Ccircle cx='22' cy='7' r='6' fill='%23ff5fa2'/%3E%3C/svg%3E") center/contain no-repeat
+/* coif pixelat de petrecere pe logo + pe avatare (același asset PNG) */
+html[data-tema=revelion]:not(.season-off) .avh>.hat{display:block;background-image:url("/assets/party-hat.png")}
+html[data-tema=revelion]:not(.season-off) .brand{position:relative}
+html[data-tema=revelion]:not(.season-off) .brand::before{
+  content:"";position:absolute;left:-8px;top:-13px;width:28px;height:32px;z-index:2;pointer-events:none;
+  background:url("/assets/party-hat.png") center/contain no-repeat;image-rendering:pixelated;transform:rotate(-9deg);
+  filter:drop-shadow(0 1px 1px #0007)
+}
+@media (max-width:760px){
+  html[data-tema=revelion]:not(.season-off) .brand::before{left:-7px;top:-11px;width:25px;height:29px}
 }
 
 /* banda de pe Acasă */
