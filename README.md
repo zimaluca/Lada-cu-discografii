@@ -100,6 +100,7 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 │   ├── data.js                 discography index, loaded on every visit (generated)
 │   ├── date/                   tracklists and previews per artist, loaded on demand (generated)
 │   ├── config.js               Supabase project URL + publishable key (safe to be public)
+│   ├── vizite.js               cookie-free visit counting (Vercel Web Analytics), sends page names only
 │   ├── teme/                   seasonal themes that switch on by date (Christmas, New Year's Eve)
 │   ├── animate/                animated covers
 │   ├── fonts/                  self-hosted site fonts (woff2 + fonts.css) and the TTFs used by the share cards

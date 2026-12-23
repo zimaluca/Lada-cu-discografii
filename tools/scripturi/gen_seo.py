@@ -113,6 +113,7 @@ def head(title, desc, path, ld, color='#5fd4ff', img='/og.png', L='ro', alt=None
 <link rel="stylesheet" href="/seo.css">
 <style>:root{{--c:{color}}}</style>
 <script type="application/ld+json">{jld(ld)}</script>
+<script defer src="/vizite.js"></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="{APP[L]}"><span class="logo"><i></i></span><span class="bt">Lada<b> cu discografii</b></span></a>

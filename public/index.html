@@ -50,6 +50,7 @@ try{var q=new URLSearchParams(location.search),t=null;if(q.has("tema")){var w=q.
 else{var d=new Date(),m=("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);for(var i=0;i<T.length;i++){var a=T[i][1],b=T[i][2];if(a<=b?(m>=a&&m<=b):(m>=a||m<=b)){t=T[i];break;}}}
 if(t){var h=document.documentElement;h.dataset.tema=t[0];window.LADA_TEMA={id:t[0],msg:t[3]};if(localStorage.getItem("lada-fx-off"))h.classList.add("fx-off");
 var l=document.createElement("link");l.rel="stylesheet";l.href="/teme/"+t[0]+".css";document.head.appendChild(l);}}catch(e){}})();</script>
+<script defer src="/vizite.js"></script>
 </head>
 <body>
 <div id="bg"></div>
