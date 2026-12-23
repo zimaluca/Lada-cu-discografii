@@ -33,7 +33,9 @@
   var lW = 0, bulbs = [];
 
   function sizeLights() {
-    lW = Math.max(STEP, Math.floor(header.clientWidth / BULB_PX));
+    var w = Math.max(STEP, Math.floor(header.clientWidth / BULB_PX));
+    if (w === lW) return;
+    lW = w;
     lc.width = lW;
     lc.height = LIGHTS_H;
     lc.style.width = (lW * BULB_PX) + 'px';
@@ -90,7 +92,7 @@
     }
   }
 
-  /* ---------- zăpada pixelată: canvas la rezoluție mică, fix peste pagină ---------- */
+  /* ---------- zăpada pixelată: canvas la rezoluție mică, fix în spatele conținutului ---------- */
   var SNOW_PX = 3;
   var sc = document.createElement('canvas');
   sc.className = 'sarb-snow';
@@ -104,15 +106,18 @@
   var sW = 0, sH = 0, flakes = [];
 
   function sizeSnow() {
-    sW = Math.max(1, Math.floor(root.clientWidth / SNOW_PX));
-    sH = Math.max(1, Math.floor((window.innerHeight || root.clientHeight) / SNOW_PX));
+    var w = Math.max(1, Math.floor(root.clientWidth / SNOW_PX));
+    var h = Math.max(1, Math.floor((window.innerHeight || root.clientHeight) / SNOW_PX));
+    if (w === sW && h === sH) return; // s-a schimbat doar lungimea paginii: fulgii rămân unde sunt
+    sW = w; sH = h;
     sc.width = sW;
     sc.height = sH;
     sc.style.width = (sW * SNOW_PX) + 'px';
     sc.style.height = (sH * SNOW_PX) + 'px';
     var n = Math.min(96, Math.max(28, Math.round(sW * sH / 220)));
-    flakes = [];
-    for (var i = 0; i < n; i++) flakes.push({
+    // fulgii existenți își păstrează locul; se adaugă sau se scot doar cât cere noua mărime
+    flakes = flakes.filter(function (f) { return f.x <= sW && f.y <= sH; }).slice(0, n);
+    for (var i = flakes.length; i < n; i++) flakes.push({
       x: Math.random() * sW,
       y: Math.random() * sH,
       s: Math.random() < 0.22 ? 2 : 1,

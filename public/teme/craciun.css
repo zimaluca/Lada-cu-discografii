@@ -2,12 +2,16 @@
    Ca s-o scoți de tot: șterge linia 'craciun' din calendar.
    Efectele pixelate de iarnă (teme/sarbatori.js) pornesc doar pe tema „craciun”, dacă window.LADA_SEASON.festive nu e false (config.js). */
 
-/* lumini pixelate sub antet + zăpadă pixelată (canvas mic, mărit cu pixeli întregi) */
+/* lumini pixelate sub antet + zăpadă pixelată în spatele textului (canvas mic, mărit cu pixeli întregi) */
 .sarb-lights{position:absolute;left:0;bottom:-24px;z-index:2;display:block;max-width:100%;pointer-events:none;image-rendering:pixelated}
-.sarb-snow{position:fixed;left:0;top:0;z-index:4;display:block;pointer-events:none;image-rendering:pixelated}
+.sarb-snow{position:fixed;left:0;top:0;z-index:-1;display:block;pointer-events:none;image-rendering:pixelated}
 html.fx-off .sarb-lights,html.fx-off .sarb-snow,
 html.season-off .sarb-lights,html.season-off .sarb-snow{display:none}
 @media (prefers-reduced-motion:reduce){.sarb-snow{display:none}}
+
+/* loc sub beculețe pentru prima bandă din pagină și pentru căciula de pe profil (pe telefon poza stă chiar sub antet) */
+html[data-tema=craciun]:not(.season-off) #app>:is(.tema-b,.gband,.gnote):first-child{margin-top:36px}
+@media (max-width:760px){html[data-tema=craciun]:not(.season-off) #app>.prof{padding-top:58px}html[data-tema=craciun]:not(.season-off) #app>.alp{padding-top:36px}}
 
 /* căciulă pixelată pe toate avatarele (wrapper-ul .avh și assetul sunt în app.js / assets/santa-hat.png) */
 html[data-tema=craciun]:not(.season-off) .avh>.hat{display:block;background-image:url("/assets/santa-hat.png")}
