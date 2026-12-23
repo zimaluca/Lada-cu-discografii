@@ -4,6 +4,7 @@ _raw/
 _de_sters/
 .vercel/
 node_modules/
+__pycache__/
 Thumbs.db
 desktop.ini
 

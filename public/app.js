@@ -765,31 +765,47 @@ function bindPick(o) {
   $('#pGo', sec).onclick = () => { if (!pickSet.arts.size) { openPop(true); return toast(_t('Alege cel puțin un artist')); } openPop(false); spin(sec); };
   upd();
 }
+/* Ce propunem: un proiect sau o combinație de 2–4 care umple cât mai exact timpul ales, fără ce ai bifat.
+   Depășește cel mult cu câteva minute. Din mai multe variante la fel de bune alege la întâmplare, cu prioritate la ce n-a mai fost propus. */
+const albBase = p => p.a + '|' + String(p.t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[(\[].*$/, '').replace(/\b(deluxe|extended|expanded|complete|edition|version|bonus|anniversary)\b.*$/, '').replace(/[^a-z0-9]+/g, '');
 function choose() {
-  const m = pickSet.mins;
+  const m = pickSet.mins, over = Math.min(5, Math.max(2, Math.round(m * .04))), tol = Math.max(1, Math.round(m * .025));
   const pool = uq(L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects)).filter(p => !done(p.id) && p.min && p.av !== 'uk');
-  const lo = m - Math.max(6, m * .15), hi = m + Math.max(4, m * .08);
-  // nu propunem niciodată ceva mai lung decât timpul ales (+ o marjă mică)
+  const dif = s => s > m + over ? Infinity : s > m ? (s - m) * 1.5 : m - s; // mai bine puțin sub decât peste
+  const same = L2 => new Set(L2.map(albBase)).size < L2.length; // același album, normal și deluxe: nu le punem împreună
   const tryFrom = P => {
-    const singles = P.filter(p => p.min >= lo && p.min <= hi);
-    const short = P.filter(p => p.min < m - 3);
-    const combos = [];
-    for (let t = 0; t < 400 && combos.length < 30; t++) {
-      const k = Math.random() < .55 ? 2 : 3, pick = [], used = new Set();
-      for (let j = 0; j < k; j++) { const x = short[Math.floor(Math.random() * short.length)]; if (!x || used.has(x.id)) break; used.add(x.id); pick.push(x); }
-      if (pick.length !== k) continue;
-      const s = pick.reduce((a, b) => a + b.min, 0); if (s >= lo && s <= hi) combos.push(pick);
+    P = P.filter(p => p.min <= m + over);
+    for (let i = P.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [P[i], P[j]] = [P[j], P[i]]; }
+    const cls = [0, 1, 2, 3, 4].map(() => ({ n: 0, r: null })); let best = null, bd = Infinity, bn = 0;
+    const see = (...r) => {
+      const d = dif(r.reduce((a, b) => a + b.min, 0));
+      if (d > bd && d > tol || r.length > 1 && same(r)) return;
+      if (d < bd) { bd = d; bn = 0; }
+      if (d === bd && Math.random() < 1 / ++bn) best = r;
+      if (d <= tol) { const c = cls[r.length]; if (Math.random() < 1 / ++c.n) c.r = r; }
+    };
+    P.forEach(p => see(p));
+    const Q = P.slice(0, 70), n = Q.length;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
+      const s = Q[a].min + Q[b].min; if (s > m + over) continue;
+      see(Q[a], Q[b]);
+      for (let c = b + 1; c < n; c++) if (s + Q[c].min <= m + over) see(Q[a], Q[b], Q[c]);
     }
-    if (singles.length && (!combos.length || Math.random() < .6)) return [singles[Math.floor(Math.random() * singles.length)]];
-    if (combos.length) return combos[Math.floor(Math.random() * combos.length)];
-    const near = P.filter(p => p.min <= hi).sort((x, y) => Math.abs(x.min - m) - Math.abs(y.min - m));
-    return near.length ? [near[0]] : [];
+    if (bd > tol) { const q = Q.slice(0, 26); // timp mult și proiecte scurte: abia acum și câte patru
+      for (let a = 0; a < q.length; a++) for (let b = a + 1; b < q.length; b++) for (let c = b + 1; c < q.length; c++) { const s = q[a].min + q[b].min + q[c].min; if (s < m + over) for (let d = c + 1; d < q.length; d++) if (s + q[d].min <= m + over) see(q[a], q[b], q[c], q[d]); } }
+    let x = Math.random() * [0, 5, 3, 2, 1].reduce((a, w, k) => a + (cls[k].r ? w : 0), 0), r = best;
+    for (const [k, w] of [[1, 5], [2, 3], [3, 2], [4, 1]]) if (cls[k].r) { r = cls[k].r; if ((x -= w) < 0) break; }
+    return { r: (r || []).slice().sort((a, b) => b.min - a.min), d: r ? dif(r.reduce((a, b) => a + b.min, 0)) : Infinity };
   };
-  const fresh = pool.filter(p => !pickSet.seen.has(p.id));
-  let r = fresh.length ? tryFrom(fresh) : [];
-  if (!r.length) { pickSet.seen.clear(); r = tryFrom(pool); }
-  choose.shortest = r.length ? null : pool.slice().sort((x, y) => x.min - y.min)[0] || null;
-  return r;
+  let x = tryFrom(pool.filter(p => !pickSet.seen.has(p.id)));
+  if (x.d > tol) { // ce n-a mai fost propus nu umple bine timpul: luăm din nou și din restul, dar nu exact ce e pe ecran
+    const now = new Set(choose.last || []), rest = pool.filter(p => !now.has(p.id));
+    let y = tryFrom(rest); if (!y.r.length) y = tryFrom(pool);
+    if (y.d + 2 < x.d) { pickSet.seen.clear(); x = y; }
+  }
+  choose.last = x.r.map(p => p.id);
+  choose.shortest = x.r.length ? null : pool.slice().sort((a, b) => a.min - b.min)[0] || null;
+  return x.r;
 }
 function spin(o) {
   S.meta = S.meta || {}; S.meta.picks = (S.meta.picks || 0) + 1; save();

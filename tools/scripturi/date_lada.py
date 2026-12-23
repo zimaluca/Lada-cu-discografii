@@ -10,6 +10,9 @@ Refă public/data.js și folderul public/date/ din master. Celelalte scripturi (
 """
 import json, os, hashlib, glob, copy, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import date_mic  # scrierea compactă a lui data.js
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))  # folderul proiectului
 WEB = os.path.join(ROOT, 'public')  # ce se publică pe site
 MASTER = os.path.join(ROOT, 'tools', 'date', 'lada.json')
@@ -72,16 +75,15 @@ def split(d):
         p = os.path.join(OUT, name)
         if not os.path.exists(p) or open(p, encoding='utf-8').read() != s:
             open(p, 'w', encoding='utf-8').write(s)
-    open(os.path.join(WEB, 'data.js'), 'w', encoding='utf-8').write('window.LADA=' + dump(ix) + ';\n')
+    p = os.path.join(WEB, 'data.js')
+    open(p, 'w', encoding='utf-8').write(date_mic.scrie(ix))
+    ok = date_mic.verifica(p, ix)
+    if ok is False:  # plasă de siguranță: scrierea lungă merge oricând
+        print('ATENȚIE: varianta compactă a data.js nu iese identică, scriu varianta lungă')
+        open(p, 'w', encoding='utf-8').write('window.LADA=' + dump(ix) + ';\n')
     return ix
 
 
 if __name__ == '__main__':
-    if '--din-datajs' in sys.argv:  # o singură dată: data.js complet (vechi) -> master
-        t = open(os.path.join(WEB, 'data.js'), encoding='utf-8').read()
-        d = json.loads(t[t.index('{'):t.rindex('}') + 1])
-        assert 'v' not in d, 'data.js e deja varianta împărțită'
-        save(d)
-    else:
-        split(load())
+    split(load())
     print('Gata: public/data.js și public/date/ refăcute din', os.path.relpath(MASTER, ROOT))

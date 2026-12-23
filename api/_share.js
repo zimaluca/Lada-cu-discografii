@@ -1,8 +1,6 @@
 // Cardurile de share pentru Instagram: postare 4:5 (1080×1350) și story 9:16 (1080×1920).
 // Omul alege ce intră pe card: statistici, vitrina de insigne, favorite, tier S, ascultate recent.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { h, img, avatarData, LOGO, CHECK, tagPill } from './_card.js';
+import { h, img, avatarData, LOGO, CHECK, tagPill, lada } from './_card.js';
 
 // insignele fixe (aceleași ca în app.js): id -> [icon, titlu, raritate]
 const BADGES = {"first": ["🎧", "Primul disc", 1], "p10": ["💿", "Colecționar", 1], "p25": ["📀", "Raft plin", 2], "p50": ["🗄️", "Arhivar", 2], "p100": ["🏛️", "Muzeu", 3], "p250": ["🌌", "Biblioteca din Alexandria", 4], "h10": ["⏱️", "10 ore", 1], "h24": ["🌙", "O zi întreagă", 2], "h50": ["🔋", "Maratonist", 3], "h100": ["🌍", "Turneu mondial", 4], "perf1": ["💯", "Fără skip", 1], "perf5": ["✨", "Gust impecabil", 3], "critic": ["🧊", "Critic dur", 2], "tier10": ["🏆", "Tier master", 2], "tierS": ["👑", "Doar legende", 2], "sf50": ["🎯", "Vânător de single-uri", 2], "sf200": ["📻", "Radio ambulant", 3], "sf500": ["🛰️", "Antena satelit", 4], "old": ["🦕", "Arheolog", 2], "fresh": ["📅", "La zi", 2], "tour": ["🧳", "Turistul", 3], "pick3": ["🎲", "Lasă soarta", 1], "vs": ["⚔️", "Duelist", 1], "bl10": ["👂", "Ureche fină", 1], "bl50": ["🎼", "Shazam uman", 2], "st5": ["🔥", "În formă", 2], "st10": ["☄️", "De neoprit", 3], "bl6k": ["🧠", "Enciclopedie", 4], "night": ["🦉", "Bufnița", 2], "binge": ["🍿", "Binge", 2], "loyal": ["🫡", "Fan devotat", 3]};
@@ -15,8 +13,7 @@ const TIERN = ['', 'BRONZ', 'ARGINT', 'AUR', 'DIAMANT'];
 let DATA = null;
 function data() { // public/data.js (indexul site-ului): titluri, coperți, minute
   if (DATA) return DATA;
-  const t = readFileSync(join(process.cwd(), 'public', 'data.js'), 'utf8');
-  const L = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+  const L = lada();
   const A = {}, ITEM = {};
   for (const a of L.artists) {
     A[a.key] = { name: a.name, color: a.color, art: (a.projects.find(p => p.art) || {}).art };

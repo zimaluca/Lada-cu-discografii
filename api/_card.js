@@ -6,6 +6,13 @@ export const SB_URL = 'https://bjonpwvdsbbpetfzuilc.supabase.co';
 export const SB_KEY = 'sb_publishable_oFJ1VJIZ08hxabXVRYEHSA_2DK-vHBv'; // cheie publică (aceeași ca în config.js)
 export const SITE = 'https://ladacudiscografii.com';
 
+// public/data.js (indexul site-ului) e scris compact și se desface singur, deci îl rulăm în loc să-l citim ca JSON
+let LADA = null;
+export function lada() {
+  if (!LADA) { const w = {}; new Function('window', readFileSync(join(process.cwd(), 'public', 'data.js'), 'utf8'))(w); LADA = w.LADA; }
+  return LADA;
+}
+
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const cleanUser = u => String(u || '').toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 20);
 
@@ -67,7 +74,7 @@ export const LOGO = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http
 // „cur-<artist>” (ex. cur-yeat): curator de artist, în culoarea lui (numele și culoarea vin din public/data.js)
 let _art = null;
 const artist = k => {
-  if (!_art) { try { const t = readFileSync(join(process.cwd(), 'public', 'data.js'), 'utf8'); _art = new Map(JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).artists.map(a => [a.key, { name: a.name, color: a.color }])); } catch { _art = new Map(); } }
+  if (!_art) { try { _art = new Map(lada().artists.map(a => [a.key, { name: a.name, color: a.color }])); } catch { _art = new Map(); } }
   return _art.get(k);
 };
 const DISC = c => 'data:image/svg+xml;base64,' + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2c2c35"/><circle cx="16" cy="16" r="12.500" fill="#121217"/><circle cx="16" cy="16" r="9.500" fill="#25252d"/><circle cx="16" cy="16" r="6.500" fill="${c}"/><circle cx="16" cy="16" r="1.600" fill="#0b0b0d"/></svg>`).toString('base64');

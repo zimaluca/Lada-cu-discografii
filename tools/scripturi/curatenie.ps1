@@ -28,7 +28,7 @@ Get-ChildItem 'public\animate' -File -ErrorAction SilentlyContinue |
 
 # 2. Coperti animate comprimate pe care data.js nu le mai foloseste
 $anim = @{}
-foreach ($m in [regex]::Matches($t, '"anim":"animate/([^"]+)"')) { $anim[$m.Groups[1].Value] = 1 }
+foreach ($m in [regex]::Matches($t, 'animate/([^"\\]+\.mp4)')) { $anim[$m.Groups[1].Value] = 1 }
 if ($anim.Count -gt 10) {
   Get-ChildItem 'public\animate' -Filter *.mp4 -File -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -notlike '*_artwork_square*' -and $_.Name -notlike '*_animated_square*' -and -not $anim.ContainsKey($_.Name) } |

@@ -11,6 +11,7 @@ Unde stau datele:
   public/date/            piesele și preview-urile fiecărui artist + titlurile pentru căutare (generate)
 
 date_lada.py    refă public/data.js și folderul public/date/ din master
+date_mic.py     scrie public/data.js compact (îl cheamă date_lada.py) și verifică cu Node că se desface identic
 link_dupes.py   leagă colaborările (același album la doi artiști are un singur progres), apoi refă public/data.js și public/date/
 gen_seo.py      refă paginile din public/discografie/ și public/discography/, sitemap.xml, robots.txt, llms.txt și textul static din index.html și en.html (aplicația în engleză, la /en)
 
