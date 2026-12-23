@@ -1,4 +1,4 @@
-/* Efecte pixelate de Crăciun (tema „craciun”): instalație de lumini sub antet + zăpadă pixelată.
+/* Efecte pixelate de Crăciun (tema „craciun”): instalație de lumini sub antet, zăpadă pixelată, bradul și Nașterea Domnului pe Acasă.
    Comutator unic: window.LADA_SEASON.festive din config.js (false = fără lumini, zăpadă și căciuli).
    Butonul din banda temei (html.fx-off) le oprește instant, fără reload; prefers-reduced-motion oprește mișcarea. */
 (function () {
@@ -92,6 +92,82 @@
     }
   }
 
+  /* ---------- bradul și Nașterea Domnului (108×56 pixeli logici) ---------- */
+  var SC_W = 108, SC_H = 56, T0 = Date.now();
+  var MARIA = ['...bbb...', '..bbbbb..', '..bbfff..', '..bbfkf..', '..bbfff..', '.bbbwwb..', '.bbbwwbb.', 'bbbBbwffb', 'bbbBbbffb', 'bbbBbbbb.', 'bbbBbbbb.', 'bbBBbbbbb', 'bbBbbbbbb'];
+  var IOSIF = ['..hhhh...', '.hhhhhh..', '.fffhhh..', '.fkfhh...', '.hhfhh...', '..hhhmm..', '.mmcmmmm.', '.mmcmmMmm', 'ffmcmmMmm', '.mmcmmMmm', '.mmcmmMmm', '.mmcmmMm.', '.mmcmmMm.', '.mmcmmMm.', 'mmmcmmMmm', 'mmmcmmMmm'];
+  var IESLE = ['...fff.........', '..ffkffwwwww...', '..ffffwwwwwwww.', 'yYyyYyyyYyyyYyy', '.nnnnnnnnnnnnn.', '..nNnnnNnnnNn..', '...n.......n...', '..n.........n..'];
+  var OAIE = ['..wwwwww..', '.wwwwwwwkk', 'wwwwwwwwkk', 'wwwwwwwwk.', '.wwwwwww..', '..k...k...', '..k...k...'];
+  var BOU = ['y.y.........', 'ooo.........', 'okoooooooo..', 'ooooooooooo.', 'ppoooooOoooo', '..oooooOoooo', '..oOooooOooo', '..oo.....oo.'];
+  function pixeli(x, r, pal, a, b) { for (var j = 0; j < r.length; j++) for (var i = 0; i < r[j].length; i++) { var c = pal[r[j].charAt(i)]; if (c) { x.fillStyle = c; x.fillRect(a + i, b + j, 1, 1); } } }
+  function p1(x, c, a, b, w, h) { x.fillStyle = c; x.fillRect(Math.round(a), Math.round(b), w || 1, h || 1); }
+  function steaua(x, cx, cy, r, t) {
+    var a0 = x.globalAlpha, q = .75 + .25 * Math.sin(t * 2.2);
+    x.globalAlpha = a0 * .16 * q; for (var j = -r - 3; j <= r + 3; j++) { var w = Math.floor(Math.sqrt((r + 3) * (r + 3) - j * j)); p1(x, '#ffe9a3', cx - w, cy + j, w * 2 + 1); }
+    x.globalAlpha = a0;
+    for (var k = 0; k <= r; k++) { var c = k < r * .5 ? '#fff8dc' : '#ffd84c', g = k < r * .4 ? 1 : 0; p1(x, c, cx - g, cy - k, 1 + g * 2); p1(x, c, cx - g, cy + k, 1 + g * 2); if (k <= r * .8) { p1(x, c, cx - k, cy); p1(x, c, cx + k, cy); } if (k <= r * .45) { p1(x, '#ffe27a', cx - k, cy - k); p1(x, '#ffe27a', cx + k, cy - k); p1(x, '#ffe27a', cx - k, cy + k); p1(x, '#ffe27a', cx + k, cy + k); } }
+  }
+  function brad(x, X, Y, t) { // X = mijlocul trunchiului, Y = pământul
+    p1(x, '#6b4229', X - 2, Y - 5, 5, 5); p1(x, '#4c2e1c', X + 1, Y - 5, 2, 5);
+    [[Y - 5, 16, 15], [Y - 16, 13, 13], [Y - 26, 9, 11]].forEach(function (e) {
+      for (var k = 0; k < e[2]; k++) {
+        var w = Math.round(e[1] * (1 - k / e[2])), y = e[0] - k; p1(x, '#1f7a45', X - w, y, w * 2 + 1); p1(x, '#2f9e5c', X - w, y, Math.max(1, Math.round(w * .7))); p1(x, '#165a33', X + Math.round(w * .55), y, Math.max(1, Math.ceil(w * .45)));
+        if (k === 0) for (var i = -w; i <= w; i += 4) p1(x, '#165a33', X + i, y + 1, 2);
+        if (k === 1) for (i = -w; i <= w; i += 6) p1(x, '#eef6ff', X + i, y, 3);
+      }
+    });
+    var B = [[-11, -8, 0], [-5, -10, 1], [2, -8, 2], [9, -9, 3], [-7, -18, 4], [0, -19, 0], [7, -18, 5], [-3, -28, 2], [4, -29, 1], [-1, -13, 5], [5, -14, 4], [-9, -13, 3], [0, -24, 3], [-4, -22, 5]];
+    B.forEach(function (b, i) { var on = (Math.floor(t * 2) + i) % 3 !== 0, c = PAL[b[2]]; p1(x, on ? c[0] : c[2], X + b[0], Y + b[1], 2, 2); if (on) p1(x, c[1], X + b[0], Y + b[1]); });
+    steaua(x, X, Y - 38, 3, t);
+    [[-14, 6, 5, '#e2283a', '#ffd84c'], [-7, 5, 4, '#3a7bd5', '#ffffff'], [6, 7, 6, '#7c4fd0', '#ffd84c']].forEach(function (c) { p1(x, c[3], X + c[0], Y - c[2], c[1], c[2]); p1(x, c[4], X + c[0] + Math.floor(c[1] / 2), Y - c[2], 1, c[2]); p1(x, c[4], X + c[0], Y - c[2] + 1, c[1], 1); });
+  }
+  function nasterea(x, X, Y, t) { // X = stânga staulului, Y = pământul; 60 pixeli lățime
+    var i, k, a0 = x.globalAlpha, M = X + 30, cald = .85 + .15 * Math.sin(t * 5) * Math.sin(t * 3.1);
+    for (k = 0; k < 25; k++) { var w = k < 3 ? 0 : 23; if (w) p1(x, '#3a2418', M - w, Y - k, w * 2 + 1); }
+    for (i = -23; i <= 23; i += 6) p1(x, '#2c1a10', M + i, Y - 24, 1, 21); // scândurile din spate
+    [[17, .18], [12, .22], [7, .28]].forEach(function (l) { x.globalAlpha = a0 * l[1] * cald; for (var j = -l[0]; j <= 5; j++) { var q = Math.floor(Math.sqrt(l[0] * l[0] - j * j)); p1(x, '#ffc861', M - q, Y - 7 + j, q * 2 + 1); } }); x.globalAlpha = a0;
+    p1(x, '#7a4f30', M - 25, Y - 25, 3, 25); p1(x, '#5a3820', M - 23, Y - 25, 1, 25); p1(x, '#7a4f30', M + 23, Y - 25, 3, 25); p1(x, '#5a3820', M + 25, Y - 25, 1, 25);
+    for (k = 0; k < 30; k++) { var y = Y - 37 + Math.floor(k * .46); [-1, 1].forEach(function (s) { p1(x, k % 5 ? '#c79345' : '#a8752f', M + s * k, y, 1, 4); p1(x, '#eef6ff', M + s * k, y - 1, 1, k % 7 === 3 ? 2 : 1); p1(x, '#6b4229', M + s * k, y + 4); }); }
+    for (k = -24; k <= 24; k++) p1(x, k % 3 ? '#d9b45a' : '#b98f3c', M + k, Y - 1, 1, 2); // paie
+    pixeli(x, BOU, { o: '#8a5a3a', O: '#6b4229', y: '#e8dcc0', k: '#1b1210', p: '#c99a80' }, M - 24 + 2, Y - 9);
+    pixeli(x, MARIA, { b: '#3f74d6', B: '#2d57a8', f: '#f0c39c', k: '#3a2418', w: '#f6f2ea' }, M - 15, Y - 13);
+    p1(x, '#a87b48', M + 7, Y - 17, 1, 17); pixeli(x, IOSIF, { h: '#5a3a26', f: '#e6b48a', k: '#2a1a12', m: '#6f9150', M: '#547038', c: '#e6cf9a' }, M + 7, Y - 16);
+    x.globalAlpha = a0 * (.75 + .2 * Math.sin(t * 1.8)); [[-6, -9], [-6, -10], [-5, -11], [-4, -12], [-3, -12], [-2, -12], [-1, -11], [0, -10], [0, -9]].forEach(function (h) { p1(x, '#ffe27a', M + h[0], Y + h[1]); }); x.globalAlpha = a0;
+    pixeli(x, IESLE, { f: '#f6cfac', k: '#6b4a34', w: '#ffffff', y: '#e8c55a', Y: '#c79a34', n: '#7a4f30', N: '#5a3820' }, M - 7, Y - 8);
+    for (k = 0; k < 9; k++) { x.globalAlpha = a0 * .1; p1(x, '#ffe9a3', M - 1 - Math.floor(k / 3), Y - 35 + k * 3, 3 + Math.floor(k / 3) * 2, 3); } x.globalAlpha = a0;
+    pixeli(x, OAIE, { w: '#f3efe6', k: '#3a3036' }, M + 27, Y - 7 + (Math.sin(t * 1.3) > .8 ? 1 : 0));
+    steaua(x, M, Y - 42, 6, t);
+  }
+  function scena(x, X, Y, t) {
+    var i, w; for (i = 0; i < 4; i++) { w = SC_W - i * 6; p1(x, i ? '#cfdff2' : '#eef6ff', X + 3 * i, Y + SC_H - 4 + i, w); }
+    brad(x, X + 18, Y + SC_H - 4, t); nasterea(x, X + 40, Y + SC_H - 4, t);
+  }
+  // sceneta se redesenează doar de ~8 ori pe secundă, apoi se copiază ca imagine
+  var scC = null, scT = -1;
+  function scenaImg() {
+    var n = reduceMq.matches ? 0 : Math.floor((Date.now() - T0) / 125);
+    if (!scC) { scC = document.createElement('canvas'); scC.width = SC_W; scC.height = SC_H; }
+    if (n !== scT) { scT = n; var x = scC.getContext('2d'); x.clearRect(0, 0, SC_W, SC_H); scena(x, 0, 0, n / 8 + 1); }
+    return scC;
+  }
+  // locul liber din pagina Acasă; dacă nu încape (telefon, ferestre înguste), sceneta se mută în bandă
+  var inBanda = null;
+  function locScena() {
+    if (document.body.dataset.page !== 'home') return null;
+    var h = document.querySelector('.hero h1'), c = document.querySelector('.hero .ring'); if (!h || !c) return null;
+    var e = h.querySelector('em') || h, d = document.createRange(); d.selectNodeContents(e);
+    // p = cât ține un pixel desenat pe ecran (pe monitoare mari pagina e mărită cu zoom)
+    var a = d.getBoundingClientRect().right, k = c.getBoundingClientRect(), p = sc.getBoundingClientRect().width / sW || SNOW_PX, ok = k.left - a >= SC_W * p + 8 && k.top < h.getBoundingClientRect().bottom;
+    if (ok === inBanda || inBanda === null) { inBanda = !ok; root.classList.toggle('sc-banda', inBanda); scenaBanda(); }
+    return ok ? { x: (a + k.left) / 2, y: (k.top + k.bottom) / 2, p: p } : null;
+  }
+  // altfel, sceneta stă în banda de pe Acasă
+  function scenaBanda() {
+    var c = document.querySelector('.tema-sc'); if (!c) return;
+    if (c.width !== SC_W) { c.width = SC_W; c.height = SC_H; c.style.width = SC_W * 3 + 'px'; }
+    if (!c.offsetParent) return; var x = c.getContext('2d'); x.clearRect(0, 0, SC_W, SC_H); x.drawImage(scenaImg(), 0, 0);
+  }
+
   /* ---------- zăpada pixelată: canvas la rezoluție mică, fix în spatele conținutului ---------- */
   var SNOW_PX = 3;
   var sc = document.createElement('canvas');
@@ -132,6 +208,9 @@
     if (!sctx || !sW) return;
     var pal = SNOW_COL[root.dataset.theme === 'light' ? 'light' : 'dark'];
     sctx.clearRect(0, 0, sW, sH);
+    // bradul și staulul stau în locul gol dintre titlu și cerc și merg odată cu pagina
+    var l = locScena();
+    if (l && l.y / l.p > -SC_H) sctx.drawImage(scenaImg(), Math.round(l.x / l.p - SC_W / 2), Math.round(l.y / l.p - SC_H / 2));
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       if (dt > 0) {
@@ -153,7 +232,7 @@
   function loop(t) {
     raf = 0;
     if (!active() || reduceMq.matches) return;
-    if (t - lastL >= 120) { lastL = t; frame++; drawLights(frame); }
+    if (t - lastL >= 120) { lastL = t; frame++; drawLights(frame); scenaBanda(); }
     var dt = lastS ? Math.min(0.05, (t - lastS) / 1000) : 0;
     lastS = t;
     drawSnow(dt);
@@ -202,8 +281,11 @@
   window.addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(root);
 
+  function scenaNoua() { locScena(); scenaBanda(); }
+  if (window.MutationObserver) new MutationObserver(scenaNoua).observe(document.getElementById('app'), { childList: true });
   sizeLights();
   sizeSnow();
+  scenaNoua();
   drawLights(-1);
   if (!reduceMq.matches) drawSnow(0);
   sync();

@@ -373,10 +373,10 @@ kbd{font:700 11px var(--ui);padding:2px 6px;border-radius:5px;border:1px solid #
 /* avatar + pălărie sezonieră: .avh (overflow visible) ține pălăria întreagă; .av taie doar poza după forma avatarului */
 .avh{position:relative;display:inline-flex;flex:none;vertical-align:middle;line-height:0;overflow:visible}
 .avh>.av{flex:none}
-.avh>.hat{display:none;position:absolute;z-index:3;left:-2%;top:-34%;width:92%;height:auto;aspect-ratio:3/2;pointer-events:none;user-select:none;background:center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+/* pălăria stă centrată pe cap, proporțional cu avatarul; fiecare temă își reglează --px (stânga-dreapta), --py (sus-jos) și --pw (lățimea) */
+.avh>.hat{display:none;position:absolute;z-index:3;left:var(--px,50%);top:var(--py,-39%);width:var(--pw,100%);height:auto;aspect-ratio:3/2;transform:translateX(-50%);pointer-events:none;user-select:none;background:center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 .avh.sq>.av{border-radius:26%}
-.avh.sq>.hat{left:-2%;top:-36%;width:92%}
-.avh.xl>.hat{left:-8%;top:-24%;width:84%}
+#top .avh>.hat{margin-top:1px}
 html.season-off .avh>.hat{display:none!important}
 .menu{top:62px}
 .mehead{display:flex;gap:12px;align-items:center;padding:10px 12px 12px}
@@ -1496,3 +1496,8 @@ button,a,label,[data-act],[data-tick],[data-open]{touch-action:manipulation}
 .tema-b .ib{flex:none}
 .tema-b .fxb{font:600 12px/1 inherit;padding:7px 10px;border-radius:999px;border:1px solid var(--w10);background:var(--w05);color:inherit;cursor:pointer;white-space:nowrap}
 @media (max-width:520px){.tema-b{flex-wrap:wrap;padding:12px 14px;gap:8px 10px}.tema-b .tx{flex:1 1 calc(100% - 52px)}.tema-b .ib{order:2}.tema-b .fxb{order:3}}
+/* sceneta de Crăciun: când nu încape lângă titlu, stă în bandă (html.sc-banda, pus de teme/sarbatori.js) */
+.tema-sc{display:none}
+.sc-banda .tema-sc{display:block;flex:0 1 auto;min-width:0;max-width:100%;image-rendering:pixelated}
+.sc-banda .tema-b .tx{order:0}.sc-banda .tema-sc{order:1}.sc-banda .tema-b .fxb{order:2}.sc-banda .tema-b .ib{order:3}
+@media (max-width:760px){.sc-banda .tema-b{flex-wrap:wrap}.sc-banda .tema-b .tx{flex:1 1 calc(100% - 52px)}.sc-banda .tema-b .ib{order:1}.sc-banda .tema-sc{order:4;margin:2px auto 0}}

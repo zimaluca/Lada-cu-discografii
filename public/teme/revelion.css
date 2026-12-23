@@ -50,16 +50,14 @@ html[data-tema=revelion] header#top::after{
 @keyframes lada-aur{to{background-position:100% 0}}
 @media (prefers-reduced-motion:reduce){html[data-tema=revelion] header#top::after{animation:none}}
 
+html[data-tema=revelion]{--py:-43%;--pw:92%}
 /* coif pixelat de petrecere pe logo + pe avatare (același asset PNG) */
 html[data-tema=revelion]:not(.season-off) .avh>.hat{display:block;background-image:url("/assets/party-hat.png")}
 html[data-tema=revelion]:not(.season-off) .brand{position:relative}
 html[data-tema=revelion]:not(.season-off) .brand::before{
-  content:"";position:absolute;left:-8px;top:-13px;width:28px;height:32px;z-index:2;pointer-events:none;
-  background:url("/assets/party-hat.png") center/contain no-repeat;image-rendering:pixelated;transform:rotate(-9deg);
+  content:"";position:absolute;left:17px;top:calc(34px*-.4);width:calc(34px*.92);aspect-ratio:3/2;transform:translateX(-50%);z-index:2;pointer-events:none;
+  background:url("/assets/party-hat.png") center/contain no-repeat;image-rendering:pixelated;
   filter:drop-shadow(0 1px 1px #0007)
-}
-@media (max-width:760px){
-  html[data-tema=revelion]:not(.season-off) .brand::before{left:-7px;top:-11px;width:25px;height:29px}
 }
 
 /* banda de pe Acasă */

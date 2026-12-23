@@ -13,18 +13,16 @@ html.season-off .sarb-lights,html.season-off .sarb-snow{display:none}
 html[data-tema=craciun]:not(.season-off) #app>:is(.tema-b,.gband,.gnote):first-child{margin-top:36px}
 @media (max-width:760px){html[data-tema=craciun]:not(.season-off) #app>.prof{padding-top:58px}html[data-tema=craciun]:not(.season-off) #app>.alp{padding-top:36px}}
 
+html[data-tema=craciun]{--px:40%;--py:-31%;--pw:110%} /* căciula are ciucurele în stânga, deci stă puțin decalată ca să fie blana pe mijloc */
 /* căciulă pixelată pe toate avatarele (wrapper-ul .avh și assetul sunt în app.js / assets/santa-hat.png) */
 html[data-tema=craciun]:not(.season-off) .avh>.hat{display:block;background-image:url("/assets/santa-hat.png")}
 
 /* căciulă de Moș Crăciun pe logo (același asset PNG, pixelat; stă pe loc, nu se învârte cu discul) */
 html[data-tema=craciun]:not(.season-off) .brand{position:relative}
 html[data-tema=craciun]:not(.season-off) .brand::before{
-  content:"";position:absolute;left:-10px;top:-12px;width:46px;height:auto;aspect-ratio:3/2;z-index:2;pointer-events:none;
+  content:"";position:absolute;left:calc(34px*.4);top:calc(34px*-.31);width:calc(34px*1.1);aspect-ratio:3/2;transform:translateX(-50%);z-index:2;pointer-events:none;
   background:url("/assets/santa-hat.png") center/contain no-repeat;image-rendering:pixelated;
   filter:drop-shadow(0 1px 1px #0006)
-}
-@media (max-width:760px){
-  html[data-tema=craciun]:not(.season-off) .brand::before{left:-9px;top:-11px;width:42px}
 }
 
 /* banda de pe Acasă (forma e în style.css, aici doar culorile) */

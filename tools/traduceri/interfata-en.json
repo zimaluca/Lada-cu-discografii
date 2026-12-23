@@ -744,8 +744,6 @@
  "Volum": "Volume",
  "Oprește": "Stop",
  "Navigare": "Navigation",
- "Sărbători fericite de la Lada! 🎄": "Happy holidays from Lada! 🎄",
- "Ascultă ceva frumos de Crăciun și nu uita să bifezi.": "Play something nice for Christmas and remember to check it off.",
  "La mulți ani de la Lada! 🎆": "Happy New Year from Lada! 🎆",
  "Ce album îți deschide anul {y}? Dacă nu te hotărăști, apasă „Alege-mi”.": "Which album kicks off {y} for you? If you can't decide, hit “Pick for me”.",
  "✨ Oprește artificiile": "✨ Turn fireworks off",
@@ -754,5 +752,8 @@
  "Arată mai puțini": "Show fewer",
  "Proiecte ascultate din discografie. Sus sunt artiștii la care ai ajuns cel mai departe.": "Projects listened to from the discography. The artists you are furthest along with are at the top.",
  "Media „păstrate/total” la proiectele cu scor. Sus sunt cei cu cel mai mare scor.": "Average \"kept/total\" for scored projects. The highest scores are at the top.",
- "Nimic nebifat nu încape în {m} min. Cel mai scurt e <b>{t}</b> ({d}), deci mărește timpul sau alege alți artiști.": "Nothing unchecked fits in {m} min. The shortest is <b>{t}</b> ({d}), so raise the time or pick other artists."
+ "Nimic nebifat nu încape în {m} min. Cel mai scurt e <b>{t}</b> ({d}), deci mărește timpul sau alege alți artiști.": "Nothing unchecked fits in {m} min. The shortest is <b>{t}</b> ({d}), so raise the time or pick other artists.",
+ "Crăciun fericit și sărbători binecuvântate! 🎄": "Merry Christmas and blessed holidays! 🎄",
+ "Nu uita de adevăratul motiv al Crăciunului: nașterea lui Isus Cristos.": "Don't forget the true reason for Christmas: the birth of Jesus Christ.",
+ "Bradul de Crăciun și Nașterea Domnului": "The Christmas tree and the Nativity"
 }

@@ -441,7 +441,7 @@ function temaBand() {
   try { if (localStorage.getItem(temaKey())) return ''; } catch (e) {}
   const [t, sub] = TEMA.msg.split('|'), off = document.documentElement.classList.contains('fx-off');
   const d = new Date(), v = { y: d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear() };
-  return `<div class="tema-b"><div class="tx"><b>${esc(_t(t, v))}</b>${sub ? `<span>${esc(_t(sub, v))}</span>` : ''}</div>${TEMA_FX[TEMA.id] && !(window.LADA_SEASON && window.LADA_SEASON.festive === false) ? `<button class="fxb" data-act="fx">${temaFxLbl(off)}</button>` : ''}<button class="ib" data-act="temax" title="${_t('Ascunde')}">${ic.x}</button></div>`;
+  return `<div class="tema-b"><div class="tx"><b>${esc(_t(t, v))}</b>${sub ? `<span>${esc(_t(sub, v))}</span>` : ''}</div>${TEMA_FX[TEMA.id] && !(window.LADA_SEASON && window.LADA_SEASON.festive === false) ? `<button class="fxb" data-act="fx">${temaFxLbl(off)}</button>` : ''}<button class="ib" data-act="temax" title="${_t('Ascunde')}">${ic.x}</button>${TEMA.id === 'craciun' && !(window.LADA_SEASON && window.LADA_SEASON.festive === false) ? `<canvas class="tema-sc" role="img" aria-label="${_t('Bradul de Crăciun și Nașterea Domnului')}"></canvas>` : ''}</div>`;
 }
 function renderHome() {
   const g = gStats();
