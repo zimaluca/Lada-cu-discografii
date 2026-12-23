@@ -29,7 +29,6 @@ export async function GET(request) {
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta http-equiv="refresh" content="0;url=${app}${esc(u)}">
-<script>location.replace(${JSON.stringify(app)} + ${JSON.stringify(u)});</script>
 </head><body style="background:#0b0b0d;color:#f1efe9;font-family:sans-serif"><p><a href="${app}${esc(u)}" style="color:#5fd4ff">${esc(title)}</a></p></body></html>`;
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=300' } });
 }

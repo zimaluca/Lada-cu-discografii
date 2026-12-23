@@ -17,6 +17,7 @@ LIT = r"'((?:\\.|[^'\\])*)'"
 def keys():
     src = open(os.path.join(WEB, 'app.js'), encoding='utf-8').read()
     idx = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
+    cal = open(os.path.join(WEB, 'teme', 'calendar.js'), encoding='utf-8').read()
     out = []
     def add(k):
         k = k.replace("\\'", "'").replace('\\n', '\n').replace('\\\\', '\\')
@@ -38,7 +39,7 @@ def keys():
     for m in re.finditer(LIT, blk): add(m.group(1))
     for m in re.finditer(r'<(\w+)[^>]*\bdata-t\b[^>]*>(.*?)</\1>', idx, re.S): add(m.group(2).strip())
     for m in re.finditer(r'(?:title|aria-label)="([^"]+)"', idx): add(m.group(1))
-    for row in json.loads(re.search(r'var T=(\[\[.*?\]\]);', idx).group(1)):  # mesajele temelor
+    for row in json.loads(re.search(r'var T=(\[\[.*?\]\]);', cal, re.S).group(1)):  # mesajele temelor
         for part in row[3].split('|'): add(part)
     add('Date de pe Spotify și research propriu, actualizate în {d}.')
     return out

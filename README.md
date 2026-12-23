@@ -100,8 +100,9 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 │   ├── data.js                 discography index, loaded on every visit (generated)
 │   ├── date/                   tracklists and previews per artist, loaded on demand (generated)
 │   ├── config.js               Supabase project URL + publishable key (safe to be public)
+│   ├── limba.js                picks the language before the page is drawn
 │   ├── vizite.js               cookie-free visit counting (Vercel Web Analytics), sends page names only
-│   ├── teme/                   seasonal themes that switch on by date (Christmas, New Year's Eve)
+│   ├── teme/                   seasonal themes that switch on by date (calendar.js holds the dates)
 │   ├── animate/                animated covers
 │   ├── fonts/                  self-hosted site fonts (woff2 + fonts.css) and the TTFs used by the share cards
 │   ├── discografie/            static artist pages for search engines (Romanian)
@@ -113,7 +114,7 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 ├── tools/                      helper scripts, the weekly release check (actualizari/) and the full data master (date/lada.json)
 ├── sql/                        Supabase tables, access rules and functions
 ├── docs/                       README screenshots and notes
-└── .github/workflows/          weekly new-release check and the database backup
+└── .github/workflows/          weekly new-release check and the encrypted database backup
 ```
 
 ## Running locally
@@ -124,7 +125,7 @@ npx http-server public -p 5500 -c-1
 
 Then open <http://127.0.0.1:5500>. On Windows you can also double-click `tools/Porneste site-ul.bat`. Share cards (`/api`) only work on Vercel.
 
-To use your own backend, create a Supabase project, run the files in `sql/` in order (`supabase.sql`, `supabase-profiluri.sql`, `supabase-prieteni.sql`, `supabase-activitate.sql`, `supabase-taguri.sql`, `supabase-extra.sql`, `supabase-fondator.sql`, `supabase-confidentialitate.sql`, `supabase-profil-v2.sql`, `supabase-prieteni-favorit.sql`, `supabase-securitate.sql`, `supabase-intarire.sql`, `supabase-reparatii.sql`, `supabase-nume.sql`) and put your project URL and publishable key in `public/config.js`.
+To use your own backend, create a Supabase project, run the files in `sql/` in order (`supabase.sql`, `supabase-profiluri.sql`, `supabase-prieteni.sql`, `supabase-activitate.sql`, `supabase-taguri.sql`, `supabase-extra.sql`, `supabase-fondator.sql`, `supabase-confidentialitate.sql`, `supabase-profil-v2.sql`, `supabase-prieteni-favorit.sql`, `supabase-securitate.sql`, `supabase-intarire.sql`, `supabase-reparatii.sql`, `supabase-nume.sql`, `supabase-coloane.sql`) and put your project URL and publishable key in `public/config.js`.
 
 ## Credits
 

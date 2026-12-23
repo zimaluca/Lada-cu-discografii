@@ -1621,20 +1621,27 @@ const curHtml = (a, cls) => `<a class="${cls}" href="#/a/${esc(a.key)}" style="-
 const tagsHtml = t => (t || []).length ? `<span class="ptags">${t.map(x => { const ca = curA(x); if (ca) return curHtml(ca, 'ptag t-cur'); const [l, i] = TAGL[x] || [x, '•']; return `<span class="ptag t-${esc(x)}"><i>${i}</i>${esc(l)}</span>`; }).join('')}</span>` : '';
 const profLink = u => `${location.origin}/u/${u}${LANG === 'en' ? '?l=en' : ''}`; // ?l=en: previzualizarea și pagina se deschid în engleză
 const profShow = u => `${location.host}/u/${u}`;
+// poza care nu se încarcă lasă locul inițialei (ascultător pe toată pagina: politica de securitate nu permite onerror="" în HTML)
+document.addEventListener('error', e => { const t = e.target; if (t.matches && t.matches('.av img[data-i]')) { t.parentNode.classList.remove('img'); t.replaceWith(t.dataset.i); } }, true);
 function avHtml(name, url, cls = '', extra = '') {
   const i = esc((name || '?').trim()[0] || '?').toUpperCase();
   const c = cls ? ' ' + cls : '';
-  const pic = url ? `<img src="${esc(url)}" alt="" data-i="${i}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('img');this.replaceWith(this.dataset.i)">` : i;
+  const pic = url ? `<img src="${esc(url)}" alt="" data-i="${i}" referrerpolicy="no-referrer">` : i;
   // .avh nu taie pălăria sezonieră; .av taie doar poza după forma avatarului (cerc / pătrat rotunjit)
   return `<span class="avh${c}"><span class="av${url ? ' img' : ''}${c}">${pic}</span>${extra}<i class="hat" aria-hidden="true"></i></span>`;
+}
+// Rândul meu din profiles, cu tot cu setări. Direct din tabel se citesc doar coloanele publice (sql/supabase-coloane.sql).
+async function myRow() {
+  let r = await SB.rpc('my_profile');
+  if (r.error && r.error.code === 'PGRST202') r = await SB.from('profiles').select('*').eq('id', USER.id); // SQL-ul nu e rulat încă
+  if (r.error) throw r.error;
+  return (Array.isArray(r.data) ? r.data[0] : r.data) || null;
 }
 async function loadProfile() {
   PROF = null; ADMIN = false; loadProfile.ok = false;
   if (!SB || !USER) return;
   try {
-    const { data, error } = await SB.from('profiles').select('*').eq('id', USER.id).maybeSingle();
-    if (error) throw error;
-    PROF = data || null; loadProfile.ok = true;
+    PROF = await myRow(); loadProfile.ok = true;
     const r = await SB.rpc('is_admin'); ADMIN = !!(r && r.data);
   } catch (e) { console.warn('profil', e); }
 }
@@ -1742,11 +1749,12 @@ function openProfileEdit(first) {
         if (up.error) throw up.error;
         row.avatar_url = SB.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
       } else if (avDel) { row.avatar_url = null; await SB.storage.from('avatars').remove([`${USER.id}/avatar`]); }
-      const q = PROF ? SB.from('profiles').update({ ...row, updated_at: new Date().toISOString() }).eq('id', USER.id).select().maybeSingle()
-                     : SB.from('profiles').insert({ id: USER.id, ...row }).select().maybeSingle();
-      const { data, error } = await q;
+      const q = PROF ? SB.from('profiles').update({ ...row, updated_at: new Date().toISOString() }).eq('id', USER.id)
+                     : SB.from('profiles').insert({ id: USER.id, ...row });
+      const { error } = await q;
       if (error) throw error;
-      PROF = data || { ...(PROF || {}), ...row, id: USER.id };
+      PROF = { ...(PROF || {}), ...row, id: USER.id };
+      try { PROF = await myRow() || PROF; } catch (e) {} // și ce pune baza de date singură (tag-uri, data schimbării de username)
       if (ig !== igOld) { const r2 = ig ? await SB.from('profile_social').upsert({ user_id: USER.id, instagram: ig, updated_at: new Date().toISOString() }) : await SB.from('profile_social').delete().eq('user_id', USER.id); if (r2.error) toast(_t('Instagram-ul nu s-a salvat: {e}', { e: r2.error.message })); }
       closeLayer(); nav(document.body.dataset.page === 'a' ? view.artist : document.body.dataset.page);
       toast(first ? _t('Bun venit, @{u}!', { u: PROF.username }) : _t('Profil salvat')); if (first) loadFriends();
@@ -1871,7 +1879,7 @@ async function renderProfile(uname) {
       <h1>${esc(P.name)}${P.verified ? VCHK : ''}</h1><p class="pu">@${esc(P.username)}${P.banned ? ` <span class="pban">${_t('suspendat')}</span>` : ''}</p>
       ${tagsHtml(P.tags)}
       ${P.bio ? `<p class="pbio">${esc(P.bio)}</p>` : ''}
-      <p class="psince">${_t('Pe Lada din {d}', { d: fmtDate(String(P.since || '').slice(0, 10)) })}${P.friends != null ? ` · <a href="${mine ? '#/prieteni' : '#'}" ${mine ? '' : 'onclick="return false"'}>${_n(P.friends, '{n} prieten', '{n} prieteni', '{n} de prieteni')}</a>` : ''}</p>
+      <p class="psince">${_t('Pe Lada din {d}', { d: fmtDate(String(P.since || '').slice(0, 10)) })}${P.friends != null ? ` · ${mine ? '<a href="#/prieteni">' : '<b>'}${_n(P.friends, '{n} prieten', '{n} prieteni', '{n} de prieteni')}${mine ? '</a>' : '</b>'}` : ''}</p>
       <div class="pact">${mine ? `<button class="btn sm pri" data-pa="edit">${_t('Editează profilul')}</button>` : ''}
         ${!mine && USER && PROF && P.rel ? frBtns(P.rel, P.id, P.username) : ''}
         ${!mine && USER && !PROF ? `<button class="btn sm pri" data-act="editprof">${_t('Fă-ți profil ca să-l adaugi')}</button>` : ''}
@@ -2136,7 +2144,7 @@ async function homeTop() {
 }
 async function newProfiles() {
   const box = $('#frnew'); if (!box || !SB || !USER) return;
-  const { data, error } = await SB.from('profiles').select('id,username,display_name,avatar_url,tags,created_at').eq('banned', false).order('created_at', { ascending: false }).limit(16);
+  const { data, error } = await SB.from('profiles').select('id,username,display_name,avatar_url,tags,created_at').order('created_at', { ascending: false }).limit(16);
   if (error || !$('#frnew')) return;
   const known = new Map(FR.map(f => [f.id, f.rel]));
   const L2 = (data || []).filter(p => p.id !== USER.id && known.get(p.id) !== 'friends').slice(0, 8);

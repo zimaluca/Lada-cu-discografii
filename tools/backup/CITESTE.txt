@@ -1,0 +1,17 @@
+CUM DESCHIZI UN BACKUP
+======================
+În fiecare luni, GitHub Actions („Backup Supabase”) pune în repo-ul privat lada-backup un fișier
+lada-AN-LUNA-ZI.sql.gz.gpg. E criptat cu parola din secretul BACKUP_PAROLA. GitHub nu arată niciodată
+un secret după ce l-ai salvat, deci parola trebuie să fie și în managerul tău de parole.
+
+1. Instalează Gpg4win de pe https://gpg4win.org (gratuit).
+2. Descarcă din lada-backup fișierul de care ai nevoie.
+3. În folderul cu fișierul, deschide PowerShell și scrie (cu data ta):
+       gpg -o lada.sql.gz -d lada-2026-12-28.sql.gz.gpg
+   Îți cere parola, apoi apare lada.sql.gz. Îl dezarhivezi cu 7-Zip și ai lada.sql.
+
+Fișierul conține emailurile și progresul oamenilor: după ce ai terminat cu el, șterge-l de pe laptop.
+
+SCHIMBI PAROLA
+Pui altă valoare în BACKUP_PAROLA. Fișierele vechi rămân cu parola veche, deci păstreaz-o și pe aia
+12 săptămâni, până se înlocuiesc toate.

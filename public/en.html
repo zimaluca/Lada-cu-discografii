@@ -2,12 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Limba: pe /en e engleza. Altfel: alegerea salvată (lada-lang), apoi browserul: română dacă browserul are româna sau ora României/Moldovei, engleză în rest.
-   Roboții (Google etc.) văd mereu româna pe / și engleza pe /en. Dicționarul englez (i18n/en.js) se cere din timp, doar pentru engleză. */
-(function(){var h=document.documentElement,l="ro";try{var s=null;try{s=localStorage.getItem("lada-lang")}catch(e){}var n=navigator.languages||[navigator.language||""],z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
-if(/^\/en\/?$/.test(location.pathname))l="en";else if(s==="en"||s==="ro")l=s;else if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))l="ro";else l=(n.some(function(x){return/^ro\b/i.test(x)})||/^Europe\/(Bucharest|Chisinau)$/.test(z))?"ro":"en";}catch(e){}
-h.lang=l;window.LADA_LANG=l;if(l==="en"){var k=document.createElement("link");k.rel="preload";k.as="script";k.href="/i18n/en.js";document.head.appendChild(k);}})();</script>
-<script>(function(){var m=location.pathname.match(/^\/u\/([^\/?#]+)/);if(m)location.replace("/#/u/"+m[1]);})();</script>
+<script src="/limba.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lada cu discografii: hip-hop and rap discography tracker</title>
 <meta name="description" content="Hip-hop, rap and trap discography tracker: Kendrick Lamar, Drake, Travis Scott, Yeat and 72 more rappers.">
@@ -38,18 +33,10 @@ h.lang=l;window.LADA_LANG=l;if(l==="en"){var k=document.createElement("link");k.
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://ladacudiscografii.com/en#site", "name": "Lada cu discografii", "url": "https://ladacudiscografii.com/en", "inLanguage": "en", "description": "Hip-hop, rap and trap discography tracker: Kendrick Lamar, Drake, Travis Scott, Yeat and 72 more rappers.", "countryOfOrigin": {"@type": "Country", "name": "Romania"}, "genre": ["Hip-hop", "Rap", "Trap"], "keywords": "music tracker, rap discographies, hip-hop, trap, album checklist", "creator": {"@id": "https://zimaluca.ro/#luca"}, "author": {"@id": "https://zimaluca.ro/#luca"}, "publisher": {"@id": "https://zimaluca.ro/#luca"}}, {"@type": "WebApplication", "@id": "https://ladacudiscografii.com/en#app", "name": "Lada cu discografii", "url": "https://ladacudiscografii.com/en", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "inLanguage": "en", "description": "Hip-hop, rap and trap discography tracker: Kendrick Lamar, Drake, Travis Scott, Yeat and 72 more rappers.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RON"}, "isPartOf": {"@id": "https://ladacudiscografii.com/en#site"}, "author": {"@id": "https://zimaluca.ro/#luca"}, "countryOfOrigin": {"@type": "Country", "name": "Romania"}, "genre": ["Hip-hop", "Rap", "Trap"], "featureList": ["Complete hip-hop, rap and trap discographies", "Check off albums, singles and features", "Your own ratings and tier list, with no public ratings or reviews", "Stats and badges", "Blind test", "You pick who sees what: Public, Friends or Only me", "Friends, a feed and a friends leaderboard"]}, {"@type": "Person", "@id": "https://zimaluca.ro/#luca", "name": "Luca Zima", "alternateName": "Zima Luca", "url": "https://zimaluca.ro/", "sameAs": ["https://www.instagram.com/zimaluca", "https://www.facebook.com/zimaluca", "https://www.linkedin.com/in/zimaluca"], "nationality": {"@type": "Country", "name": "Romania"}, "description": "Romanian developer, creator of Lada cu discografii. Builds websites and web projects for fun."}]}</script>
 <link rel="preconnect" href="https://i.scdn.co">
 <link rel="preconnect" href="https://bjonpwvdsbbpetfzuilc.supabase.co" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>/* Teme pe zile: [id, de la LL-ZZ, până la LL-ZZ, mesaj pe Acasă]. Se pornesc și se opresc singure.
-   O temă nouă = un rând aici + fișierul teme/<id>.css. Prima potrivire câștigă (Revelionul stă înaintea Crăciunului).
-   Pentru test: ?tema=revelion, ?tema=craciun (sau ?tema= ca să le oprești). */
-(function(){var T=[["revelion","12-31","01-02","La mulți ani de la Lada! 🎆|Ce album îți deschide anul {y}? Dacă nu te hotărăști, apasă „Alege-mi”."],["craciun","12-06","01-07","Crăciun fericit și sărbători binecuvântate! 🎄|Nu uita de adevăratul motiv al Crăciunului: nașterea lui Isus Cristos."]];
-try{var q=new URLSearchParams(location.search),t=null;if(q.has("tema")){var w=q.get("tema");t=w?[w,"","",""]:null;for(var j=0;j<T.length;j++)if(T[j][0]===w)t=T[j];}
-else{var d=new Date(),m=("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);for(var i=0;i<T.length;i++){var a=T[i][1],b=T[i][2];if(a<=b?(m>=a&&m<=b):(m>=a||m<=b)){t=T[i];break;}}}
-if(t){var h=document.documentElement;h.dataset.tema=t[0];window.LADA_TEMA={id:t[0],msg:t[3]};if(localStorage.getItem("lada-fx-off"))h.classList.add("fx-off");
-var l=document.createElement("link");l.rel="stylesheet";l.href="/teme/"+t[0]+".css";document.head.appendChild(l);}}catch(e){}})();</script>
+<script src="/teme/calendar.js"></script>
 <script defer src="/vizite.js"></script>
 </head>
 <body>

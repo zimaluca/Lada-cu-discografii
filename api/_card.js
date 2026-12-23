@@ -54,8 +54,10 @@ export async function avatarData(url) { // satori nu citește webp, deci îl tri
   } catch (e) { return null; }
 }
 
-export const h = (type, style, ...children) => ({ type, props: { style, children: children.flat().filter(c => c !== null && c !== undefined && c !== false) } });
-export const img = (src, style) => ({ type: 'img', props: { src, style } });
+// @vercel/og 1.x desenează ca în CSS: marginile stau în afara lățimii și fundalurile „absolute” acoperă textul. Cardurile sunt gândite invers, deci spunem explicit.
+const BAZA = { boxSizing: 'border-box', position: 'relative' };
+export const h = (type, style, ...children) => ({ type, props: { style: { ...BAZA, ...style }, children: children.flat().filter(c => c !== null && c !== undefined && c !== false) } });
+export const img = (src, style) => ({ type: 'img', props: { src, style: { ...BAZA, ...style } } });
 const AC = '#5fd4ff';
 // Iconițele tag-urilor sunt desenate (SVG 24×24), nu caractere: fontul de pe carduri nu are ✦ ★ ⚑ și ieșeau pătrățele
 export const TAG = { founder: ['FOUNDER', 'M12 1.500c1 6.300 4.200 9.500 10.500 10.500-6.300 1-9.500 4.200-10.500 10.500-1-6.300-4.200-9.500-10.500-10.500 6.300-1 9.500-4.200 10.500-10.500z', 'linear-gradient(135deg,#ffe58a,#f5b83d)', '#1a1200'], og: ['OG', 'M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z', '#2a2a33', '#f1efe9'], mod: ['MODERATOR', 'M5 2h2v1.500h12l-3 4.500 3 4.500H7V22H5z', '#2a2a33', '#f1efe9'] };

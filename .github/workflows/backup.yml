@@ -1,7 +1,10 @@
 # Backup săptămânal al bazei de date Supabase într-un repo PRIVAT („lada-backup”).
-# Are nevoie de două secrete în repo-ul ăsta (Settings -> Secrets and variables -> Actions):
+# Fișierele sunt criptate (AES-256) înainte să plece de aici: fără parolă nu le citește nimeni, nici GitHub.
+# Cum deschizi un backup: tools/backup/CITESTE.txt
+# Are nevoie de trei secrete în repo-ul ăsta (Settings -> Secrets and variables -> Actions):
 #   SUPABASE_DB_URL  = șirul „Session pooler” din Supabase (Connect), cu parola bazei de date
 #   BACKUP_TOKEN     = un token GitHub (fine-grained) cu drept de scriere DOAR pe repo-ul lada-backup
+#   BACKUP_PAROLA    = parola de criptare, minimum 20 de caractere. Ține-o și într-un manager de parole: fără ea backup-urile nu se mai deschid.
 # Se poate porni și de mână: Actions -> Backup Supabase -> Run workflow.
 name: Backup Supabase
 
@@ -17,13 +20,18 @@ jobs:
   backup:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash   # cu „pipefail”: dacă pg_dump cade la mijloc, rularea se oprește
     steps:
       - name: Verifică secretele
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
           TK: ${{ secrets.BACKUP_TOKEN }}
+          PW: ${{ secrets.BACKUP_PAROLA }}
         run: |
-          if [ -z "$DB" ] || [ -z "$TK" ]; then echo "Lipsește SUPABASE_DB_URL sau BACKUP_TOKEN"; exit 1; fi
+          if [ -z "$DB" ] || [ -z "$TK" ]; then echo "::error::Lipsește SUPABASE_DB_URL sau BACKUP_TOKEN"; exit 1; fi
+          if [ ${#PW} -lt 20 ]; then echo "::error::Lipsește BACKUP_PAROLA sau are sub 20 de caractere"; exit 1; fi
 
       - name: Instalează pg_dump 17
         run: |
@@ -44,20 +52,30 @@ jobs:
           ls -la out
           test $(stat -c %s "out/lada-$D.sql.gz") -gt 500
 
-      - name: Pune backup-ul în repo-ul privat
+      - name: Criptează și pune în repo-ul privat
         env:
           TK: ${{ secrets.BACKUP_TOKEN }}
+          PW: ${{ secrets.BACKUP_PAROLA }}
           REPO: ${{ github.repository_owner }}/lada-backup
         run: |
-          git clone --depth 1 "https://x-access-token:${TK}@github.com/${REPO}.git" bk
-          cp out/*.sql.gz bk/
+          GPG="gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-fd 0"
+          cripteaza() {   # fișier.sql.gz -> fișier.sql.gz.gpg, verificat prin decriptare, apoi originalul dispare
+            printf '%s' "$PW" | $GPG --symmetric --cipher-algo AES256 --s2k-digest-algo SHA512 --s2k-count 65011712 -o "$1.gpg" "$1"
+            printf '%s' "$PW" | $GPG --decrypt "$1.gpg" | cmp - "$1"
+            rm "$1"
+          }
+          git clone --quiet --depth 1 "https://x-access-token:${TK}@github.com/${REPO}.git" bk
+          cp out/lada-*.sql.gz bk/
           cd bk
-          ls -1 lada-*.sql.gz | sort -r | tail -n +13 | xargs -r git rm -q   # păstrează ultimele 12 săptămâni
+          for f in lada-*.sql.gz; do cripteaza "$f"; done   # prima dată le criptează și pe cele vechi
+          ls -1 lada-*.sql.gz.gpg | sort -r | tail -n +13 | xargs -r rm   # păstrează ultimele 12 săptămâni
           git config user.name "lada-backup-bot"
           git config user.email "lada-backup-bot@users.noreply.github.com"
           # un singur commit, fără istoric: altfel backup-urile „șterse” (și conturile șterse) ar rămâne pentru totdeauna în Git
           B=$(git rev-parse --abbrev-ref HEAD)
           git checkout -q --orphan curat
           git add -A
+          if git ls-files | grep -E '\.sql(\.gz)?$'; then echo "::error::A rămas un backup necriptat"; exit 1; fi
           git commit -q -m "Backup $(date -u +%Y-%m-%d)"
           git push -q --force origin "curat:$B"
+          ls -la lada-*

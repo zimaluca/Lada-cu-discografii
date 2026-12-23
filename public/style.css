@@ -1112,7 +1112,7 @@ body[data-page=home] .kpis{margin-bottom:0}
 .frb{display:flex;gap:6px;flex:none}
 .frok span:after{content:""}
 .frok:hover span{display:none}.frok:hover:after{content:"Șterge prietenul";color:#ff7a8a}:root[lang=en] .frok:hover:after{content:"Remove friend"}
-.psince a{color:var(--tx);font-weight:700}
+.psince a,.psince b{color:var(--tx);font-weight:700}
 @media (max-width:760px){
   .frs{padding-top:18px}
   .frw{flex-wrap:wrap}.frb{width:100%}.frb .btn{flex:1;justify-content:center}

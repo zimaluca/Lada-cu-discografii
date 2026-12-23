@@ -108,14 +108,6 @@ hr{border:0;border-top:1px solid #24222b;margin:40px 0}
 </div>
 <p><a href="/">← Înapoi la Lada cu discografii</a></p>
 </main>
-<script>
-(function () {
-  var b = document.getElementById('nenum'), K = 'lada-nenumarat';
-  var off = function () { try { return localStorage.getItem(K) === '1'; } catch (e) { return false; } };
-  var arata = function () { b.textContent = off() ? 'Nu ești numărat. Numără-mă din nou / Count me again' : 'Nu mă număra / Don\'t count me'; };
-  b.onclick = function () { try { off() ? localStorage.removeItem(K) : localStorage.setItem(K, '1'); } catch (e) {} arata(); };
-  arata();
-})();
-</script>
+<script src="/nenumarat.js"></script>
 <script defer src="/vizite.js"></script>
 </body></html>
