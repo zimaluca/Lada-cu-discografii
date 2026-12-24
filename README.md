@@ -40,6 +40,7 @@ Most music sites put a community average next to every album and a wall of publi
 | 🏆 **Ranking and tier list** | Your own ranking by score and an S–D tier list with drag & drop. |
 | ⚔️ **Head to head** | Two artists side by side: how much you've heard, scores, hours, what they made together. |
 | 👂 **Blind test** | 30 seconds of a track and 4 options, filtered by artist, project type and era. |
+| 🥊 **Album duels** | Two albums in a ring, you pick the winner. A few duels later you get a podium, a story card and a tier list. Works without an account too. |
 | 🏅 **Badges** | Bronze, silver, gold and diamond, plus a few secret ones. They unlock on their own. |
 | 📊 **Stats** | Progress per artist, hours month by month, score distribution, fun facts. |
 | ☁️ **Account and sync** | Email/password or Google. Progress syncs across laptop, phone and tablet, and works offline. |
@@ -96,6 +97,7 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 │   ├── en.html                 the same shell in English, served at /en (generated)
 │   ├── app.js                  the whole app (routing, lists, album, player, blind test, badges, account, social)
 │   ├── style.css               styles (dark and light theme, mobile, up to 2560×1440)
+│   ├── extra.js, extra.css     album duels, loaded only when opened
 │   ├── i18n/en.js              English interface texts (generated from tools/traduceri/interfata-en.json)
 │   ├── data.js                 discography index, loaded on every visit (generated)
 │   ├── date/                   tracklists and previews per artist, loaded on demand (generated)
