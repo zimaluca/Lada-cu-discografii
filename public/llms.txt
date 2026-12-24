@@ -1,6 +1,6 @@
 # Lada cu discografii
 
-> Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (76 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.
+> Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (77 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.
 
 Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.ro/), România  ·  Genuri: hip-hop, rap, trap  ·  Limbi: română și engleză (https://ladacudiscografii.com/en)  ·  Gratuit
 
@@ -18,7 +18,7 @@ Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.
 
 **Ce genuri muzicale are?** Momentan hip-hop, rap și trap. Lucrez să adaug și alte genuri cât mai curând.
 
-**Ce artiști sunt pe Lada?** Yeat, Don Toliver, Drake, Future, ian, Zukenee, YoungBoy Never Broke Again, Travis Scott, Eminem, Lil Wayne, J. Cole, 21 Savage, Lil Baby, Lil Uzi Vert, A$AP Rocky, Playboi Carti, Young Thug, Gunna, Kendrick Lamar, A Boogie Wit da Hoodie, Tyler, The Creator, JID, Baby Keem, Kanye West, 50 Cent, JAY-Z, MF DOOM, 2Pac, Snoop Dogg, Ice Cube, Dr. Dre, T.I., Gucci Mane, Rick Ross, Kid Cudi, Wiz Khalifa, Soulja Boy, Flo Rida, Nas, Ludacris, Lil Jon, Jeezy, Nelly, DMX, Nardo Wick, BigXthaPlug, Veeze, Cash Cobain, Ken Carson, EsDeeKid, Central Cee, OsamaSon, Rich Amiri, Destroy Lonely, DDG, Che, NLE Choppa, GloRilla, Migos, Quavo, Offset, Takeoff, Pusha T, Chief Keef, Kodak Black, Juice WRLD, Childish Gambino, Denzel Curry, Polo G, Roddy Ricch, Mac Miller, Nicki Minaj, G-Eazy, Big Sean, Chance the Rapper, Ski Mask The Slump God.
+**Ce artiști sunt pe Lada?** Yeat, Don Toliver, Drake, Future, ian, Zukenee, YoungBoy Never Broke Again, Travis Scott, Eminem, Lil Wayne, J. Cole, 21 Savage, Lil Baby, Lil Uzi Vert, A$AP Rocky, Playboi Carti, Young Thug, Gunna, Kendrick Lamar, A Boogie Wit da Hoodie, Tyler, The Creator, JID, Baby Keem, Kanye West, 50 Cent, JAY-Z, MF DOOM, 2Pac, Snoop Dogg, Ice Cube, Dr. Dre, T.I., Gucci Mane, Rick Ross, Kid Cudi, Wiz Khalifa, Soulja Boy, Flo Rida, Nas, Ludacris, Lil Jon, Jeezy, Nelly, DMX, Nardo Wick, BigXthaPlug, Veeze, Cash Cobain, Ken Carson, EsDeeKid, Central Cee, OsamaSon, Rich Amiri, Destroy Lonely, DDG, Che, NLE Choppa, GloRilla, Migos, Quavo, Offset, Takeoff, Pusha T, Chief Keef, Kodak Black, Juice WRLD, Childish Gambino, Denzel Curry, Polo G, Roddy Ricch, Mac Miller, Nicki Minaj, G-Eazy, Big Sean, Chance the Rapper, Ski Mask The Slump God, Lucki.
 
 **În ce limbi e?** Română și engleză. Limba se alege singură după browser și o poți schimba oricând din subsolul site-ului sau din meniul contului.
 
@@ -26,7 +26,7 @@ Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.
 
 ## In English
 
-Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (76 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats, play a blind test and earn badges.
+Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (77 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats, play a blind test and earn badges.
 
 Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The site is available in English at https://ladacudiscografii.com/en and in Romanian at https://ladacudiscografii.com/, with English discography pages at https://ladacudiscografii.com/discography.
 
@@ -108,6 +108,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Discografia Big Sean](https://ladacudiscografii.com/discografie/big-sean): 23 proiecte, 11 single-uri, 33 featuring-uri
 - [Discografia Chance the Rapper](https://ladacudiscografii.com/discografie/chance-the-rapper): 8 proiecte, 20 single-uri, 14 featuring-uri
 - [Discografia Ski Mask The Slump God](https://ladacudiscografii.com/discografie/ski-mask-the-slump-god): 7 proiecte, 19 single-uri, 18 featuring-uri
+- [Discografia Lucki](https://ladacudiscografii.com/discografie/lucki): 23 proiecte, 42 single-uri, 58 featuring-uri
 
 ## Discographies (English)
 
@@ -187,6 +188,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Big Sean discography](https://ladacudiscografii.com/discography/big-sean): 23 projects, 11 singles, 33 features
 - [Chance the Rapper discography](https://ladacudiscografii.com/discography/chance-the-rapper): 8 projects, 20 singles, 14 features
 - [Ski Mask The Slump God discography](https://ladacudiscografii.com/discography/ski-mask-the-slump-god): 7 projects, 19 singles, 18 features
+- [Lucki discography](https://ladacudiscografii.com/discography/lucki): 23 projects, 42 singles, 58 features
 
 ## Pagini
 

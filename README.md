@@ -9,7 +9,7 @@ Think Letterboxd for music, but without public ratings or reviews: what you list
 
 [**🎧 Open the site →**](https://ladacudiscografii.com) · [Privacy](https://ladacudiscografii.com/confidentialitate) · [All discographies](https://ladacudiscografii.com/discography) · [În română](https://ladacudiscografii.com/discografie)
 
-![Artists](https://img.shields.io/badge/artists-76-5fd4ff?style=flat-square)
+![Artists](https://img.shields.io/badge/artists-77-5fd4ff?style=flat-square)
 ![Entries](https://img.shields.io/badge/entries-5425-a47bff?style=flat-square)
 ![Tracks](https://img.shields.io/badge/tracks-19605-7ee08a?style=flat-square)
 ![Genres](https://img.shields.io/badge/genres-hip--hop%20·%20rap%20·%20trap-f5b14c?style=flat-square)
