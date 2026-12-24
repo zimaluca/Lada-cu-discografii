@@ -1,6 +1,6 @@
 # Lada cu discografii: complete hip-hop, rap and trap discographies
 
-> Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists (77 for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats, play a blind test and unlock badges. Made by Luca Zima (https://zimaluca.ro/), Romania. Data from Spotify, Apple Music and my own research, last updated December 24, 2026.
+> Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists (77 for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats, play a blind test and earn gold discs. Made by Luca Zima (https://zimaluca.ro/), Romania. Data from Spotify, Apple Music and my own research, last updated December 24, 2026.
 
 Each section below lists one artist: who they are, their studio albums in order, mixtapes and EPs, and counts. The full page for each artist, with tracklists, is linked in the heading. Romanian pages: https://ladacudiscografii.com/discografie/<artist>.
 

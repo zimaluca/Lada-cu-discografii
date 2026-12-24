@@ -27,12 +27,16 @@ export async function getProfile(uname, token) { // token = sesiunea proprietaru
   return p && p.username ? p : null;
 }
 
+export function discCount(unl) { // câte discuri diferite are omul; cine n-a mai intrat de la insigne încă le are în forma veche
+  const k = Object.keys(unl || {}), d = new Set(k.filter(x => x.startsWith('d-')).map(x => x.replace(/-\d$/, '')));
+  return d.size || k.length;
+}
 export function summary(p, lang) {
   const out = [], en = lang === 'en';
   if (p.checks) {
     const n = Object.entries(p.checks).filter(([k, v]) => k.includes('-p-') && v && v.done !== false).length;
     out.push([n, en ? (n === 1 ? 'project listened to' : 'projects listened to') : n === 1 ? 'proiect ascultat' : 'proiecte ascultate']);
-    const b = Object.keys(p.unl || {}).length; if (b) out.push([b, en ? (b === 1 ? 'badge' : 'badges') : b === 1 ? 'insignă' : 'insigne']);
+    const b = discCount(p.unl); if (b) out.push([b, en ? (b === 1 ? 'disc' : 'discs') : b === 1 ? 'disc' : 'discuri']);
   }
   if (p.friends != null) out.push([p.friends, en ? (p.friends === 1 ? 'friend' : 'friends') : p.friends === 1 ? 'prieten' : 'prieteni']);
   return out;

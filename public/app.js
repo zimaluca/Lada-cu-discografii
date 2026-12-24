@@ -211,14 +211,14 @@ function setCheck(id, patch) {
   const cur = { ...st(id), ...patch, ts: Date.now() };
   if (!cur.done && cur.kept == null && !cur.note && !(cur.hearts || []).length) delete S.checks[CK(id)];
   else S.checks[CK(id)] = cur;
-  save();
+  save(); if (cur.done && patch.done) setTimeout(dBurst, 600);
 }
 const pct = it => { const c = st(it.id); const tot = c.total || it.n; return c.done && c.kept != null && tot ? c.kept / tot : null; };
 
 /* ---------- utilitare ---------- */
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // data locală; toISOString dă data UTC, adică ziua (sau luna) de dinainte în România
 const today = () => ymd(new Date());
-const YEAR = new Date().getFullYear(); // anul curent, pentru insigna „La zi” și filtrul de la blind test
+const YEAR = new Date().getFullYear(); // anul curent, pentru filtrul de la blind test
 const fmtMin = m => m == null ? '' : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `${m} min`;
 const fmtSec = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
 const fmtDate = d => { if (!d) return ''; const [y, m, dd] = d.split('-'); return !dd ? y : LANG === 'en' ? `${MONTHS[+m - 1]} ${+dd}, ${y}` : `${+dd} ${MONTHS[+m - 1]} ${y}`; };
@@ -313,6 +313,7 @@ function navFit() {
   void n.offsetWidth; hd.classList.remove('fit');
   if (hd.classList.contains('t5')) { const on = $('#nav .on'); if (on) n.scrollLeft = Math.max(0, on.offsetLeft - n.clientWidth / 2); }
 }
+const JOC = ['joaca', 'blind', 'zi', 'duel', 'cate', 'trasee', 'harta'];
 function nav(cur) {
   const ca = A[cur];
   $('#nav').innerHTML = `<a href="#/" class="${cur === 'home' ? 'on' : ''}">${_t('Acasă')}</a>
@@ -320,16 +321,16 @@ function nav(cur) {
     <a href="#/stats" class="${cur === 'stats' ? 'on' : ''}">${_t('Statistici')}</a>
     <a href="#/top" class="${cur === 'top' ? 'on' : ''}">${_t('Clasament')}</a>
     <a href="#/vs" class="${cur === 'vs' ? 'on' : ''}">${_t('Comparații')}</a>
-    <a href="#/blind" class="${cur === 'blind' ? 'on' : ''}">${_t('Blind test')}</a>
-    <a href="#/insigne" class="${cur === 'insigne' ? 'on' : ''}">${_t('Insigne')}</a>
+    <a href="#/joaca" class="${JOC.includes(cur) ? 'on' : ''}">${_t('Joacă')}</a>
+    <a href="#/discuri" class="${cur === 'discuri' ? 'on' : ''}">${_t('Discuri')}</a>
     <a href="#/prieteni" class="${cur === 'prieteni' ? 'on' : ''}">${_t('Prieteni')}<i class="frn"></i></a>`;
-  const more = ['stats', 'vs', 'blind', 'insigne', 'prieteni', 'profile'].includes(cur);
+  const more = ['stats', 'vs', 'discuri', 'prieteni', 'profile', ...JOC].includes(cur);
   const tb = $('#tabbar');
   if (tb) tb.innerHTML = `<a href="#/" class="${cur === 'home' ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>${_t('Acasă')}</span></a>
     <button data-act="artists" class="${ca ? 'on' : ''}" style="--c:${ca ? ca.color : 'var(--ac)'}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>${ca ? esc(ca.name.length > 10 ? ca.name.split(' ')[0] : ca.name) : _t('Artiști')}</span></button>
     <button data-act="pick" class="mid"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg></i><span>${_t('Alege-mi')}</span></button>
     <a href="#/top" class="${cur === 'top' ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>${_t('Clasament')}</span></a>
-    <button data-act="more" class="${more ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><i class="frn"></i><span>${more ? ({ stats: _t('Statistici'), vs: _t('Comparații'), blind: _t('Blind test'), insigne: _t('Insigne'), prieteni: _t('Prieteni'), profile: _t('Profil') })[cur] : _t('Mai mult')}</span></button>`;
+    <button data-act="more" class="${more ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><i class="frn"></i><span>${more ? ({ stats: _t('Statistici'), vs: _t('Comparații'), discuri: _t('Discuri'), prieteni: _t('Prieteni'), profile: _t('Profil') })[cur] || _t('Joacă') : _t('Mai mult')}</span></button>`;
   setTimeout(frBadge, 0);
   requestAnimationFrame(navFit);
   const m = me();
@@ -344,8 +345,8 @@ function openMore() {
   const L2 = [['#/prieteni', 'prieteni', _t('Prieteni'), _t('Cereri, prieteni, caută oameni'), '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>'],
     ['#/stats', 'stats', _t('Statistici'), _t('Progres, ore, scoruri'), '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
     ['#/vs', 'vs', _t('Comparații'), _t('Doi artiști față în față'), '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'],
-    ['#/blind', 'blind', _t('Blind test'), _t('Ghicește piesa după 30s'), '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>'],
-    ['#/insigne', 'insigne', _t('Insigne'), _t('Ce ai deblocat până acum'), '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>']];
+    ['#/joaca', 'joaca', _t('Joacă'), _t('Piesa zilei, blind test, duel, trasee'), '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>'],
+    ['#/discuri', 'discuri', _t('Discuri'), _t('Vinil, argint, aur și discul lunii'), '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.500 5.500"/>']];
   layer.innerHTML = `<div class="ovl sheet"><div class="sht"><i class="grab"></i>
     <div class="shg">${L2.map(x => `<a href="${x[0]}" class="${cur === x[1] ? 'on' : ''}"><svg viewBox="0 0 24 24">${x[4]}</svg>${x[1] === 'prieteni' ? '<i class="frn"></i>' : ''}<b>${x[2]}</b><span>${x[3]}</span></a>`).join('')}${me() && me().user ? `<a href="#/u/${esc(me().user)}" class="${cur === 'profile' ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>${_t('Profilul meu')}</b><span>@${esc(me().user)}</span></a>` : ''}</div>
     <div class="shl"><button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>${_t('Caută')}</button><a href="${LANG === 'en' ? '/discography' : '/discografie'}"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>${_t('Toate discografiile')}</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>${_t('Schimbă tema')}</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>${_t('Feedback')}</button></div></div></div>`;
@@ -372,6 +373,7 @@ function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/');
     if (!location.hash.startsWith('#/blind')) { bau.pause(); clearInterval(bTimer); G = null; }
     if (layer.innerHTML && !$('[data-keep], .onb.pedit-o', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; dlgId = null; }
+    if (XT.stop) XT.stop();
     window.scrollTo({ top: 0 });
     app.onclick = null; // profilul și prietenii își pun handler-ul pe #app; altfel rămânea activ pe alte pagini și bloca bifele din „Alege-mi”
     document.body.dataset.page = h[0] || 'home';
@@ -381,10 +383,12 @@ function route() {
     else if (h[0] === 'stats') { view = {}; nav('stats'); accent(HOMEC); renderStats(); }
     else if (h[0] === 'top') { view = {}; topN = 60; nav('top'); accent('#ffd84c'); renderTop(h[1] || 'rank'); }
     else if (h[0] === 'vs') { view = {}; nav('vs'); accent('#ff6a9a'); renderVs(h[1], h[2]); S.meta = S.meta || {}; if (!S.meta.vs) { S.meta.vs = 1; save(); } }
-    else if (h[0] === 'insigne') { view = {}; nav('insigne'); accent('#ffd84c'); renderBadges(); }
+    else if (h[0] === 'insigne') { history.replaceState(null, '', '#/discuri'); return route(); }
+    else if (h[0] === 'discuri') { view = {}; nav('discuri'); accent('#ffd84c'); renderDiscs(h[1]); }
     else if (h[0] === 'prieteni') { view = {}; nav('prieteni'); accent(HOMEC); renderFriends(); }
     else if (h[0] === 'u' && h[1]) { view = {}; nav('profile'); accent(HOMEC); renderProfile(decodeURIComponent(h[1]).toLowerCase()); }
     else if (h[0] === 'blind') { view = {}; nav('blind'); accent('#7ee08a'); G ? bRound() : renderBlind(); }
+    else if (JOC.includes(h[0])) { view = {}; nav(h[0]); accent('#ffd84c'); extra(h[0], h[1]); }
     else { nav('home'); accent(HOMEC); view = {}; renderHome(); }
     guestDecor(h[0]);
     setTitle(h);
@@ -395,11 +399,12 @@ function route() {
 window.addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && USER && PROF && Date.now() - frT > 60000) loadFriends(); });
 function setTitle(h) {
-  const T = 'Lada cu discografii', P = { stats: _t('Statistici'), top: 'Top', vs: _t('Comparații'), insigne: _t('Insigne'), blind: _t('Blind test'), prieteni: _t('Prieteni') };
+  const T = 'Lada cu discografii', P = { stats: _t('Statistici'), top: 'Top', vs: _t('Comparații'), discuri: _t('Discuri'), blind: _t('Blind test'), prieteni: _t('Prieteni'), joaca: _t('Joacă'), zi: _t('Piesa zilei'), duel: _t('Duel de albume'), cate: _t('Câte din 10'), trasee: _t('Trasee'), harta: _t('Harta colaborărilor') };
   let t = T + _t(': discografii rap complete, bifate album cu album');
   if (h[0] === 'a' && A[h[1]]) t = `${_t('{a}: discografie completă', { a: A[h[1]].name })} | ${T}`;
   else if (h[0] === 'al') { const it = ITEM[decodeURIComponent(h[1] || '')]; if (it) t = `${it.t} – ${A[it.a].name} | ${T}`; }
   else if (h[0] === 'gen') { const g = GENS.find(x => x[0] === +h[1]); if (g) t = `${_t('Artiști rap din {g}', { g: g[1].toLowerCase() })} | ${T}`; }
+  else if (h[0] === 'cate' && A[h[1]]) t = `${_t('Câte din 10: {a}', { a: A[h[1]].name })} | ${T}`;
   else if (P[h[0]]) t = `${P[h[0]]} | ${T}`;
   else if (h[0] === 'u') return;
   document.title = t;
@@ -462,10 +467,11 @@ function renderHome() {
   app.innerHTML = `${temaBand()}${guestBand()}
   <section class="hero">
     <div><h1>Lada cu<br><em>discografii</em></h1>
-      <p>${_t('Tot ce au scos cei {n} artiști din ladă: albume, EP-uri, single-uri și featuring-uri, cu coperți, preview-uri și scorurile tale.', { n: L.artists.length })}</p>
+      <p>${_t('Aici bifezi ce ai ascultat. Albume, EP-uri, single-uri și featuring-uri de la {n} artiști de rap, cu preview-uri, scorurile tale și tier list.', { n: L.artists.length })}</p>
       <div class="cta"><button class="btn pri" data-act="pick">${ic.play} ${_t('Alege-mi un album')}</button><a class="btn" href="#/stats">${_t('Statistici')}</a><a class="btn" href="#/top">${_t('Clasament și tier list')}</a></div></div>
     <div class="ring">${ringSvg(share, 'var(--ac)')}<div class="rc"><b>${Math.round(share * 100)}%</b><span>${_t('din proiecte ascultate')}<br>${_t('{a} din {b}', { a: g.pd, b: g.p })}</span></div></div>
   </section>
+  ${homeX()}
   <div class="kpis">
     <div class="kpi"><b>${g.pd}<small style="font-size:18px;color:var(--mut)">/${g.p}</small></b><span>${_t('albume, EP-uri, mixtape-uri')}</span></div>
     <div class="kpi"><b>${g.tot ? Math.round(g.kept / g.tot * 100) + '%' : '—'}</b><span>${_t('piese păstrate în medie')}</span></div>
@@ -625,7 +631,7 @@ function refresh() {
   else if (h.startsWith('#/top')) renderTop(topMode);
   else if (h.startsWith('#/stats')) renderStats();
   else if (h.startsWith('#/vs')) { const p = h.split('/'); renderVs(p[2], p[3]); }
-  else if (h.startsWith('#/insigne')) renderBadges();
+  else if (h.startsWith('#/discuri')) renderDiscs();
   else if (h.startsWith('#/blind')) { if (!G) renderBlind(); }
   else if ($('.hero')) { const y = scrollY; renderHome(); scrollTo(0, y); }
 }
@@ -654,7 +660,7 @@ function quickTick(id, el) {
   const it = ITEM[id];
   if (it.kind === 'p' && !done(id)) return openItem(id);  // proiectele cer scor
   const v = !done(id);
-  setCheck(id, v ? { done: true, date: st(id).date || today() } : { done: false, date: null });
+  setCheck(id, v ? { done: true, date: st(id).date || dataBifa() } : { done: false, date: null });
   if (v && el) { const r = el.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, A[it.a].color); }
   const host = el && el.closest('.card,.row');
   if (host) { host.classList.toggle('done', v); host.classList.add('pop'); setTimeout(() => host.classList.remove('pop'), 600); }
@@ -980,7 +986,7 @@ function exportJson() {
 }
 function openHelp() {
   openLayer(`<div class="dlg" style="width:min(560px,100%)"><button class="ib x" data-close>${ic.x}</button><div class="help"><h2>${_t('Scurtături')}</h2><table>
-    ${[[_t('/ sau Ctrl+K'), 'Caută orice'], ['R', 'Alege-mi un album'], ['H', 'Acasă'], ['1 – 9', 'Sari la un artist'], ['S', 'Statistici'], ['T', 'Clasament / tier list'], ['C', 'Comparații'], ['B', 'Blind test'], ['I', 'Insigne'], ['1 – 4', 'Răspuns în blind test'], ['A', 'Lista de artiști'], ['L', 'Temă luminoasă / întunecată'], ['← →', 'Album mai nou / mai vechi (pe pagina de album)'], ['Space', 'Play / pauză la preview'], ['N / P', 'Piesa următoare / anterioară'], ['Esc', 'Închide fereastra'], ['?', 'Fereastra asta']].map(r => `<tr><td><kbd>${r[0]}</kbd></td><td>${_t(r[1])}</td></tr>`).join('')}
+    ${[[_t('/ sau Ctrl+K'), 'Caută orice'], ['R', 'Alege-mi un album'], ['H', 'Acasă'], ['1 – 9', 'Sari la un artist'], ['S', 'Statistici'], ['T', 'Clasament / tier list'], ['C', 'Comparații'], ['J', 'Joacă'], ['B', 'Blind test'], ['D', 'Discuri'], ['1 – 4', 'Răspuns în blind test'], ['A', 'Lista de artiști'], ['L', 'Temă luminoasă / întunecată'], ['← →', 'Album mai nou / mai vechi (pe pagina de album)'], ['Space', 'Play / pauză la preview'], ['N / P', 'Piesa următoare / anterioară'], ['Esc', 'Închide fereastra'], ['?', 'Fereastra asta']].map(r => `<tr><td><kbd>${r[0]}</kbd></td><td>${_t(r[1])}</td></tr>`).join('')}
   </table></div></div>`, HOMEC);
 }
 
@@ -1028,6 +1034,8 @@ function renderAlbum(id, keep) {
   </section>`;
   const K = $('#dK'), T = $('#dT'), D = $('#dD'), NO = $('#dNo'), DN = $('#dDone');
   let isDone = !!c.done;
+  if (!isDone && DTREC) { NO.checked = true; D.disabled = true; }
+  { const cele = Object.entries(S.checks).filter(([k, x]) => x.done && x.ts && ITEM[k] && ITEM[k].kind === 'p').sort((x, y) => x[1].ts - y[1].ts)[0]; if (USER && cele && cele[0] === CK(id) && Date.now() - cele[1].ts > 30 * 864e5 && !(S.meta || {}).back) { S.meta.back = 1; save(); } }
   const big = () => {
     const k = K.value === '' ? null : +K.value, t = +T.value;
     const tier = S.tiers[CK(id)];
@@ -1473,7 +1481,7 @@ function gnote(t) {
 const GNOTE = {
   stats: _t('Aici apar statisticile tale: ce ai ascultat, câte ore, ce artiști. Fără cont, totul stă pe zero.'),
   top: _t('Clasamentul și tier list-ul se fac din albumele bifate de tine. Fă-ți cont și începe să bifezi.'),
-  insigne: _t('Insignele le deblochezi bifând albume și jucând blind test. Ai nevoie de cont ca să le păstrezi.'),
+  discuri: _t('Discurile se fac din ce bifezi și din blind test. Ai nevoie de cont ca să le păstrezi.'),
   vs: _t('Comparația pune față în față scorurile tale. Fără cont vezi doar cifrele artiștilor.')
 };
 function guestDecor(pg) { if (!USER && SB && GNOTE[pg] && !$('.gnote', app)) app.insertAdjacentHTML('afterbegin', gnote(GNOTE[pg])); }
@@ -1611,31 +1619,22 @@ async function profAct(k) {
     return;
   }
   if (k === 'delprof') {
-    if (!confirm(_t('Ștergi TOT progresul din cont (bife, scoruri, tier list, insigne, blind test), pe toate dispozitivele? Nu se poate anula.'))) return;
+    if (!confirm(_t('Ștergi TOT progresul din cont (bife, scoruri, tier list, discuri, blind test), pe toate dispozitivele? Nu se poate anula.'))) return;
     const r = Date.now(); S = fresh(); S.resetAt = r; snap(); save(); closeLayer(); refresh(); toast(_t('Progresul a fost șters'));
   }
 }
 
 /* ---------- profiluri (faza 1) ---------- */
 let PROF = null, ADMIN = false, AUTHK = false;
-const PRIV = [['progress', _t('Progres și statistici'), _t('Ce ai ascultat, ore, insigne și vitrina ta')], ['tiers', _t('Tier list și scoruri'), _t('Tier list-ul și cât ai păstrat din fiecare album')], ['activity', _t('Activitate'), _t('Ce ai ascultat recent, în feed-ul prietenilor. Pe „Doar eu” nu ești numărat nici în topul anonim „Ce ascultă lumea”')], ['notes', _t('Notele de la albume'), _t('Ce scrii la „Notă” pe fiecare album')]];
+const PRIV = [['progress', _t('Progres și statistici'), _t('Ce ai ascultat, ore, discuri și vitrina ta')], ['tiers', _t('Tier list și scoruri'), _t('Tier list-ul și cât ai păstrat din fiecare album')], ['activity', _t('Activitate'), _t('Ce ai ascultat recent, în feed-ul prietenilor. Pe „Doar eu” nu ești numărat nici în topul anonim „Ce ascultă lumea”')], ['notes', _t('Notele de la albume'), _t('Ce scrii la „Notă” pe fiecare album')]];
 const PDEF = { progress: 'friends', tiers: 'friends', activity: 'friends', notes: 'private', insta: 'friends' };
 PRIV.push(['insta', 'Instagram', _t('Butonul spre contul tău de Instagram, dacă l-ai pus')]);
-/* profil v2: culoare, favorite, Instagram, vitrina de insigne */
+/* profil v2: culoare, favorite, Instagram, vitrina de discuri */
 const PCOL = ['#5fd4ff', '#5fb4ff', '#8a7dff', '#c08cff', '#ff6ad5', '#ff5a6e', '#ff8a5b', '#ffa24c', '#ffd84c', '#7ee08a', '#2fd3a8', '#f1efe9'];
 const okCol = c => /^#[0-9a-f]{6}$/.test(c || '') ? c : null;
 const igName = v => { v = String(v || '').trim().toLowerCase(); const m = v.match(/instagram\.com\/([^/?#\s]+)/); if (m) v = m[1]; v = v.replace(/^@/, ''); return /^[a-z0-9._]{1,30}$/.test(v) ? v : null; };
 const igLink = u => `https://www.instagram.com/${encodeURIComponent(u)}/`;
 const IGI = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>';
-const BTIERN = ['', _t('bronz'), _t('argint'), _t('aur'), _t('diamant')];
-function medal(b, on, cls = '') { return `<span class="medal t${b.tier || 1} ${on ? 'on' : ''} ${cls}" style="--c:${b.c || 'var(--ac)'}" title="${esc(b.t)}${on ? '' : ' ' + _t('(blocată)')}"><span class="mi">${b.secret && !on ? '❔' : b.ic}</span></span>`; }
-function vitrina(bl, unl, pins) { // insignele din vitrină: cele alese de om, altfel cele mai rare și mai noi
-  const isOn = b => !!(unl[b.id] || b.cur >= b.max);
-  const got = bl.filter(isOn), by = Object.fromEntries(got.map(b => [b.id, b]));
-  const chosen = (Array.isArray(pins) ? pins : []).map(id => by[id]).filter(Boolean).slice(0, 3);
-  if (chosen.length) return { list: chosen, auto: false };
-  return { list: got.slice().sort((x, y) => (y.tier || 1) - (x.tier || 1) || String(unl[y.id] || '').localeCompare(String(unl[x.id] || ''))).slice(0, 3), auto: true };
-}
 const PLV = [['public', _t('Public')], ['friends', _t('Prieteni')], ['private', _t('Doar eu')]];
 const RESERVED = new Set(['admin', 'admini', 'root', 'lada', 'discografie', 'discografii', 'api', 'u', 'null', 'undefined', 'support', 'help', 'login', 'settings', 'setari', 'profil']);
 const VCHK = `<svg class="vchk" viewBox="0 0 24 24" aria-label="${_t('Verificat')}"><title>${_t('Email verificat')}</title><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9L21.5 12l-1.2 2.7.7 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 16l.7-2.9L2.5 12l1.2-2.7L3 6.4l2.6-1.6 1-2.8 3 .2z"/><path d="m8 12.2 2.7 2.7L16.2 9.4" class="ck"/></svg>`;
@@ -1859,7 +1858,7 @@ function withState(o, fn) { const saved = S; S = o; try { return fn(); } finally
 async function renderProfile(uname) {
   app.innerHTML = `<section class="prof"><div class="phead sk"><span class="avh xl"><span class="av xl"></span><i class="hat" aria-hidden="true"></i></span><div><h1>&nbsp;</h1><p>&nbsp;</p></div></div></section>`;
   if (!SB) { app.innerHTML = `<section class="prof"><p class="d">${_t('Profilurile au nevoie de conexiune.')}</p></section>`; return; }
-  const tok = ++renderProfile.t;
+  dDefs(); const tok = ++renderProfile.t;
   const { data: P, error } = await SB.rpc('profile_view', { uname });
   if (tok !== renderProfile.t || !location.hash.startsWith('#/u/')) return;
   if (error || !P) { app.innerHTML = `<section class="prof"><div class="pempty"><b>${_t('Profil negăsit')}</b><p>${error ? _t('Nu există niciun profil @{u} (sau nu s-a putut încărca).', { u: esc(uname) }) : _t('Nu există niciun profil @{u}.', { u: esc(uname) })}</p><a class="btn" href="#/">${_t('Înapoi acasă')}</a></div></section>`; return; }
@@ -1874,29 +1873,26 @@ async function renderProfile(uname) {
     const showT = mine || !!P.tiers;
     const R = withState(O, () => {
       const g = gStats(), arts = L.artists.map(a => [a, aStats(a)]).filter(x => x[1].pd || x[1].sd || x[1].fd).sort((x, y) => y[1].pd / y[1].p - x[1].pd / x[1].p);
-      const bl = badgeList(), got = bl.filter(b => (O.unl || {})[b.id] || b.cur >= b.max);
+      const X = dCalc(), dl = dToate(X);
       const recent = uq(Object.keys(O.checks).map(id => ITEM[id]).filter(it => it && it.kind === 'p' && (O.checks[CK(it.id)] || {}).done)).sort((x, y) => (O.checks[CK(y.id)].ts || 0) - (O.checks[CK(x.id)].ts || 0)).slice(0, 12);
       const tiers = showT ? TIERS.map(([t, c]) => [t, c, uq(Object.keys(O.tiers).filter(id => O.tiers[id] === t).map(id => ITEM[id]).filter(Boolean))]) : null;
       const notes = uq(Object.keys(O.checks).filter(id => O.checks[id].note && ITEM[id]).map(id => ITEM[id])).map(it => [it, O.checks[CK(it.id)]]).sort((x, y) => (y[1].ts || 0) - (x[1].ts || 0)).slice(0, 6);
-      const vit = vitrina(bl, O.unl || {}, (O.meta || {}).pins);
-      return { g, arts, bl, got, recent, tiers, notes, vit };
+      const vit = dVitrina(X, (O.meta || {}).pins);
+      return { g, arts, dl, recent, tiers, notes, vit };
     });
     const g = R.g;
     body += `<div class="kpis pk4">
       <div class="kpi"><b>${g.pd}<small>/${g.p}</small></b><span>${_t('proiecte ascultate')}</span></div>
       <div class="kpi"><b>${fmtMin(g.min) || '0 min'}</b><span>${_t('de muzică (proiecte)')}</span></div>
       <div class="kpi"><b>${g.sd + g.fd}</b><span>${_t('single-uri și featuring-uri')}</span></div>
-      <div class="kpi"><b>${R.got.length}<small>/${R.bl.length}</small></b><span>${_t('insigne')}</span></div></div>`;
+      <div class="kpi"><b>${dNr(R.dl)}</b><span>${_t('discuri pe raft')}</span></div></div>`;
     if (R.vit.list.length) body += `<div class="pvit"><div class="pvh"><h2 class="sec">${_t('Vitrina')}</h2>${mine ? `<button class="btn sm ghost" data-pa="pins">${R.vit.auto ? _t('📌 Alege ce arăți') : _t('📌 Schimbă')}</button>` : ''}</div>
-      <div class="pvg">${R.vit.list.map(b => `<div class="pvb t${b.tier || 1}" style="--c:${b.c || pc}">${medal(b, true, 'xl')}<b>${esc(b.t)}</b><span>${esc(b.d)}</span><em>${BTIER[b.tier || 1]}</em></div>`).join('')}</div></div>`;
+      <div class="rame">${R.vit.list.map(o => rama(o)).join('')}</div></div>`;
     if (R.recent.length && (mine || can.activity)) body += `<h2 class="sec">${_t('Ascultate recent')}</h2><div class="prec">${R.recent.map(it => `<a class="prc" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 200)}</span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span></a>`).join('')}</div>`;
     if (R.tiers) body += `<h2 class="sec">Tier list</h2>${R.tiers.some(x => x[2].length) ? `<div class="ptiers">${R.tiers.map(([t, c, L2]) => `<div class="ptr" style="--tc:${c}"><b>${t}</b><div>${L2.map(it => `<a href="#/al/${esc(it.id)}" title="${esc(it.t)} · ${esc(A[it.a].name)}">${cover(it, 120)}</a>`).join('') || '<em>—</em>'}</div></div>`).join('')}</div>` : `<p class="d">${_t('Încă nimic în tier list.')}</p>`}`;
     else body += lockCard(_t('Tier list-ul și scorurile'), P, can.tiers, true);
     if (R.notes.length) body += `<h2 class="sec">${_t('Note')}</h2><div class="pnotes">${R.notes.map(([it, c]) => `<a class="pnote" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 120)}</span><span><b>${esc(it.t)}</b><small>${esc(A[it.a].name)}</small><q>${esc(c.note)}</q></span></a>`).join('')}</div>`;
-    if (R.got.length) {
-      const byT = [4, 3, 2, 1].map(t => [t, R.got.filter(b => (b.tier || 1) === t)]).filter(x => x[1].length);
-      body += `<h2 class="sec">${_t('Insigne')} <small>${_t('{a} din {b}', { a: R.got.length, b: R.bl.length })}</small></h2><div class="pcol2">${byT.map(([t, L2]) => `<div class="pct t${t}"><h4><i></i>${BTIER[t]} <small>${L2.length}</small></h4><div class="pcm">${L2.map((b, i) => `<span class="pcb ${i >= 10 ? 'x' : ''}" title="${esc(b.d)}">${medal(b, true)}<b>${esc(b.t)}</b></span>`).join('')}${L2.length > 10 ? `<button class="pcmore" data-pa="bmore">+${L2.length - 10}</button>` : ''}</div></div>`).join('')}</div>`;
-    }
+    if (R.dl.length) body += `<h2 class="sec">${_t('Discuri')} <small>${mine ? `<a href="#/discuri">${_t('vezi raftul întreg')}</a>` : _t('{n} pe raft', { n: dNr(R.dl) })}</small></h2><div class="dsh dpr">${R.dl.slice(0, 40).map((o, i) => `<div class="dit ${i >= 14 ? 'x' : ''}">${dSvg(o)}<b>${esc(o.name)}</b><small>${dName(o)}</small></div>`).join('')}${R.dl.length > 14 ? `<button class="btn sm" data-pa="bmore">${_t('Arată toate ({n})', { n: Math.min(40, R.dl.length) })}</button>` : ''}</div>`;
     if (!g.pd && !g.sd && !g.fd) body += `<div class="pempty"><b>${_t('Lada e goală deocamdată')}</b><p>${mine ? _t('Bifează primele albume și apar aici.') : _t('{n} n-a bifat încă nimic.', { n: esc(P.name) })}</p></div>`;
   } else body += lockCard(_t('Progresul'), P, can.progress);
   app.innerHTML = `<section class="prof" style="--ac:${pc}">
@@ -1909,12 +1905,13 @@ async function renderProfile(uname) {
         ${!mine && USER && PROF && P.rel ? frBtns(P.rel, P.id, P.username) : ''}
         ${!mine && USER && !PROF ? `<button class="btn sm pri" data-act="editprof">${_t('Fă-ți profil ca să-l adaugi')}</button>` : ''}
         ${P.instagram ? `<a class="btn sm ig" href="${igLink(P.instagram)}" target="_blank" rel="noopener nofollow">${IGI}<span>@${esc(P.instagram)}</span></a>` : ''}
+        ${!mine && USER && P.checks ? `<button class="btn sm pri" data-pa="match">${_t('Cât vă potriviți?')}</button>` : ''}
         <button class="btn sm" data-pa="share"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg> ${_t('Distribuie')}</button>
         ${!mine && USER ? `<button class="btn sm ghost" data-pa="report">${_t('⚑ Raportează')}</button>` : ''}
         ${ADMIN && !mine ? `<button class="btn sm ghost danger" data-pa="${P.banned ? 'unban' : 'ban'}">${P.banned ? _t('Ridică ban-ul') : 'Ban'}</button>` : ''}</div>
     </div></div>
     ${mine ? `<div class="pmine">${_t('Tu vezi tot. Ceilalți văd:')} ${PRIV.map(([k, t]) => `<span>${_t(({ progress: 'Progres', tiers: 'Tier', activity: 'Activitate', notes: 'Notele', insta: 'Instagram' })[k] || k)}: <b>${PLV.find(x => x[0] === ((P.privacy || PDEF)[k] || PDEF[k]))[1]}</b></span>`).join('')} <a href="#" data-pa="edit">${_t('schimbă')}</a></div>` : ''}
-    ${!USER ? `<div class="pcta"><span>${_t('Și tu poți avea lada ta: bifezi albume, faci tier list, deblochezi insigne.')}</span><button class="btn pri sm" data-pa="join">${_t('Fă-ți cont gratuit')}</button></div>` : ''}
+    ${!USER ? `<div class="pcta"><span>${_t('Și tu poți avea lada ta: bifezi albume, faci tier list, strângi discuri.')}</span><button class="btn pri sm" data-pa="join">${_t('Fă-ți cont gratuit')}</button></div>` : ''}
     ${body}</section>`;
   app.onclick = async e => {
     if (!location.hash.startsWith('#/u/')) return;
@@ -1924,9 +1921,10 @@ async function renderProfile(uname) {
     const k = b.dataset.pa;
     if (k === 'edit') return openProfileEdit(false);
     if (k === 'pins') return openPins(P);
-    if (k === 'bmore') { b.closest('.pcm').classList.add('open'); b.remove(); return; }
+    if (k === 'bmore') { b.closest('.dpr').classList.add('open'); b.remove(); return; }
     if (k === 'join') return onboarding('up');
     if (k === 'share') return openShare(P);
+    if (k === 'match') return extra('potrivire', { ...P, ...norm({ checks: P.checks, tiers: P.tiers || {} }) });
     if (k === 'link') { try { await navigator.clipboard.writeText(profLink(P.username)); toast(_t('Link copiat')); } catch (err) { prompt(_t('Copiază link-ul:'), profLink(P.username)); } return; }
     if (k === 'report') {
       const why = prompt(_t('De ce raportezi profilul @{u}? (poză nepotrivită, nume jignitor…)', { u: P.username })); if (why == null) return;
@@ -1943,20 +1941,17 @@ async function renderProfile(uname) {
   };
 }
 renderProfile.t = 0;
-function openPins(P) { // alege până la 3 insigne pentru vitrină (se salvează în progres, la meta.pins)
-  const bl = badgeList(), unl = S.unl || {}, got = bl.filter(b => unl[b.id] || b.cur >= b.max);
-  let sel = (vitrina(bl, unl, (S.meta || {}).pins).auto ? [] : (S.meta.pins || []).filter(id => got.some(b => b.id === id)));
-  const o = openLayer(`<div class="dlg pins" style="width:min(720px,100%)"><button class="ib x" data-close>${ic.x}</button>
-    <h2>${_t('Vitrina ta')}</h2><p class="d">${_t('Alege până la 3 insigne pe care le văd ceilalți primele pe profilul tău. Dacă nu alegi, arăt automat cele mai rare.')}</p>
-    <div class="pin-g">${got.sort((x, y) => (y.tier || 1) - (x.tier || 1)).map(b => `<button class="pin ${sel.includes(b.id) ? 'on' : ''}" data-pin="${b.id}">${medal(b, true)}<b>${esc(b.t)}</b><small>${BTIER[b.tier || 1]}</small></button>`).join('')}</div>
+function openPins(P) { // alege până la 3 discuri pentru vitrină (se salvează în progres, la meta.pins)
+  dDefs(); const X = dCalc(), got = dToate(X), v0 = dVitrina(X, (S.meta || {}).pins); let sel = v0.auto ? [] : v0.list.map(o => o.id);
+  const o = openLayer(`<div class="dlg pins" style="width:min(820px,100%)"><button class="ib x" data-close>${ic.x}</button>
+    <h2>${_t('Vitrina ta')}</h2><p class="d">${_t('Alege până la 3 discuri de pus în ramă pe profilul tău. Dacă nu alegi, le pun eu pe cele mai bune.')}</p>
+    <div class="dsh">${got.map(d => `<button class="dit ${sel.includes(d.id) ? 'sel' : ''}" data-pin="${esc(d.id)}">${dSvg(d)}<b>${esc(d.name)}</b><small>${dName(d)}</small></button>`).join('')}</div>
     <div class="pfb"><button class="btn ghost" data-pin-auto>${_t('Automat')}</button><button class="btn pri" data-pin-ok>${_t('Salvează')}</button></div></div>`, okCol(P.color) || HOMEC);
-  const upd = () => $$('[data-pin]', o).forEach(x => x.classList.toggle('on', sel.includes(x.dataset.pin)));
-  o.addEventListener('click', e => {
-    const b = e.target.closest('[data-pin]');
-    if (b) { const id = b.dataset.pin; if (sel.includes(id)) sel = sel.filter(x => x !== id); else { if (sel.length >= 3) return toast(_t('Maxim 3 insigne în vitrină')); sel.push(id); } return upd(); }
-    const auto = e.target.closest('[data-pin-auto]');
+  o.onclick = e => {
+    const b = e.target.closest('[data-pin]'), auto = e.target.closest('[data-pin-auto]');
+    if (b) { const id = b.dataset.pin; if (sel.includes(id)) sel = sel.filter(x => x !== id); else { if (sel.length >= 3) return toast(_t('Maxim 3 discuri în vitrină')); sel.push(id); } $$('[data-pin]', o).forEach(x => x.classList.toggle('sel', sel.includes(x.dataset.pin))); return; }
     if (auto || e.target.closest('[data-pin-ok]')) { S.meta = S.meta || {}; S.meta.pins = auto ? [] : sel.slice(0, 3); S.meta.pinsTs = Date.now(); save(); closeLayer(); toast(_t('Vitrina e salvată')); renderProfile(P.username); }
-  });
+  };
 }
 function lockCard(what, P, open, pl) {
   if (open) return '';
@@ -2307,115 +2302,307 @@ function openRemoved() {
   </div></div>`, HOMEC);
 }
 
-/* ---------- insigne ---------- */
-function badgeList() {
-  const g = gStats();
-  const pd = uq(L.artists.flatMap(a => a.projects.filter(p => done(p.id))));
-  const pcts = pd.map(pct).filter(x => x != null);
-  const tiers = Object.keys(S.tiers).filter(id => ITEM[id]);
-  const B = S.blind || {}, M = S.meta || {};
-  const ck = Object.entries(S.checks).filter(([id, c]) => c.done && ITEM[id]);
-  const night = ck.filter(([, c]) => c.ts && new Date(c.ts).getHours() < 5).length;
-  const perDay = {}; ck.filter(([id, c]) => ITEM[id].kind === 'p' && (c.date || c.ts)).forEach(([, c]) => { const k = c.date || ymd(new Date(c.ts)); perDay[k] = (perDay[k] || 0) + 1; });
-  const binge = Math.max(0, ...Object.values(perDay));
-  const perArt = Math.max(0, ...L.artists.map(a => a.projects.filter(p => done(p.id)).length));
-  const tourist = L.artists.filter(a => a.projects.some(p => done(p.id))).length;
-  // [id, icon, titlu, descriere, curent, țintă, categorie, raritate(1-4), secretă]
-  const list = [
-    ['first', '🎧', 'Primul disc', 'Bifează primul proiect', g.pd, 1, 'asc', 1],
-    ['p10', '💿', 'Colecționar', '10 proiecte ascultate', g.pd, 10, 'asc', 1],
-    ['p25', '📀', 'Raft plin', '25 de proiecte ascultate', g.pd, 25, 'asc', 2],
-    ['p50', '🗄️', 'Arhivar', '50 de proiecte ascultate', g.pd, 50, 'asc', 2],
-    ['p100', '🏛️', 'Muzeu', '100 de proiecte ascultate', g.pd, 100, 'asc', 3],
-    ['p250', '🌌', 'Biblioteca din Alexandria', '250 de proiecte ascultate', g.pd, 250, 'asc', 4],
-    ['h10', '⏱️', '10 ore', '10 ore de proiecte ascultate', Math.floor(g.min / 60), 10, 'ore', 1],
-    ['h24', '🌙', 'O zi întreagă', '24 de ore de proiecte ascultate', Math.floor(g.min / 60), 24, 'ore', 2],
-    ['h50', '🔋', 'Maratonist', '50 de ore de proiecte ascultate', Math.floor(g.min / 60), 50, 'ore', 3],
-    ['h100', '🌍', 'Turneu mondial', '100 de ore de proiecte ascultate', Math.floor(g.min / 60), 100, 'ore', 4],
-    ['perf1', '💯', 'Fără skip', 'Un album cu toate piesele păstrate', pcts.filter(x => x >= 1).length, 1, 'gust', 1],
-    ['perf5', '✨', 'Gust impecabil', '5 albume cu toate piesele păstrate', pcts.filter(x => x >= 1).length, 5, 'gust', 3],
-    ['critic', '🧊', 'Critic dur', 'Un album cu sub 40% piese păstrate', pcts.filter(x => x < .4).length, 1, 'gust', 2],
-    ['tier10', '🏆', 'Tier master', '10 albume puse în tier list', tiers.length, 10, 'gust', 2],
-    ['tierS', '👑', 'Doar legende', '3 albume în tier S', tiers.filter(id => S.tiers[CK(id)] === 'S').length, 3, 'gust', 2],
-    ['sf50', '🎯', 'Vânător de single-uri', '50 de single-uri și featuring-uri bifate', g.sd + g.fd, 50, 'sf', 2],
-    ['sf200', '📻', 'Radio ambulant', '200 de single-uri și featuring-uri bifate', g.sd + g.fd, 200, 'sf', 3],
-    ['sf500', '🛰️', 'Antena satelit', '500 de single-uri și featuring-uri bifate', g.sd + g.fd, 500, 'sf', 4],
-    ['old', '🦕', 'Arheolog', 'Un proiect de dinainte de 2012', pd.filter(p => p.y < 2012).length, 1, 'expl', 2],
-    ['fresh', '📅', 'La zi', 'Toate proiectele din {y} ale unui artist', L.artists.filter(a => { const n = a.projects.filter(p => p.y === YEAR); return n.length && n.every(p => done(p.id)); }).length, 1, 'expl', 2],
-    ['tour', '🧳', 'Turistul', 'Câte un proiect de la fiecare din cei {n} artiști', tourist, L.artists.length, 'expl', 3],
-    ['pick3', '🎲', 'Lasă soarta', 'Folosește „Alege-mi ce să ascult” de 3 ori', M.picks || 0, 3, 'expl', 1],
-    ['vs', '⚔️', 'Duelist', 'Compară doi artiști', M.vs || 0, 1, 'expl', 1],
-    ['bl10', '👂', 'Ureche fină', '10 răspunsuri corecte în blind test', B.correct || 0, 10, 'blind', 1],
-    ['bl50', '🎼', 'Shazam uman', '50 de răspunsuri corecte în blind test', B.correct || 0, 50, 'blind', 2],
-    ['st5', '🔥', 'În formă', '5 răspunsuri corecte la rând', B.streakBest || 0, 5, 'blind', 2],
-    ['st10', '☄️', 'De neoprit', '10 răspunsuri corecte la rând', B.streakBest || 0, 10, 'blind', 3],
-    ['bl6k', '🧠', 'Enciclopedie', 'Peste 6.000 de puncte într-un joc', B.best || 0, 6000, 'blind', 4],
-    ['night', '🦉', 'Bufnița', 'Ai bifat ceva între miezul nopții și 5 dimineața', night, 1, 'sec', 2, 1],
-    ['binge', '🍿', 'Binge', '3 proiecte ascultate în aceeași zi', binge, 3, 'sec', 2, 1],
-    ['loyal', '🫡', 'Fan devotat', '10 proiecte de la același artist', perArt, 10, 'sec', 3, 1],
-  ].map(([id, ic2, t, d, cur, max, cat, tier, secret]) => ({ id, ic: ic2, t: _t(t), d: _t(d, { n: L.artists.length, y: YEAR }), cur: Math.min(cur, max), max, cat, tier, secret: !!secret }));
-  L.artists.forEach(a => {
-    const s = aStats(a);
-    list.push({ id: 'half-' + a.key, ic: '🌗', t: _t('Jumătate din {a}', { a: a.name }), d: _t('50% din proiectele lui {a}', { a: a.name }), cur: Math.min(s.pd, Math.ceil(s.p / 2)), max: Math.ceil(s.p / 2), c: a.color, cat: 'art', a: a.key, tier: 2 });
-    list.push({ id: 'all-' + a.key, ic: '🏁', t: _t('Discografia lui {a}', { a: a.name }), d: _t('Ai ascultat toate proiectele lui {a}', { a: a.name }), cur: s.pd, max: s.p, c: a.color, cat: 'art', a: a.key, tier: 4 });
-  });
-  return list;
+/* ---------- discuri (fostele insigne) ----------
+   Fiecare disc trece din vinil în argint, aur, platină și diamant. Desenul e în discuri.js; aici sunt regulile și pagina.
+   Nivelurile câștigate se țin în S.unl ca „d-<disc>-<nivel>”: „YYYY-MM-DD”. Insignele vechi rămân în S.unl și se transformă o dată, în discMigr(). */
+const LD = window.LadaDisc, DLV = [_t('Neînceput'), _t('Vinil'), _t('Argint'), _t('Aur'), _t('Platină'), _t('Diamant')];
+const DNM = l => l < 2 ? DLV[l] : [_t('Disc de argint'), _t('Disc de aur'), _t('Disc de platină'), _t('Disc de diamant')][l - 2];
+const DIN = [_t('vinil'), _t('argint'), _t('aur'), _t('platină'), _t('diamant')];
+// [id, nume, ce numără, praguri, desen, grup]. h = pornește cu ce știai deja, a = doar de când ești pe Lada, j = jocuri
+const DISCS = [
+  ['colectia', _t('Colecția'), _t('proiecte ascultate'), [1, 10, 50, 150, 400], 'colectia', 'h'],
+  ['turistul', _t('Turistul'), _t('artiști din care ai ascultat ceva'), [3, 8, 20, 45, 75], 'turistul', 'h'],
+  ['epoci', _t('Epoci'), _t('decenii din care ai măcar 3 proiecte'), [1, 2, 3, 4, 5], 'epoci', 'h'],
+  ['vanatorul', _t('Vânătorul'), _t('single-uri și featuring-uri bifate'), [10, 50, 150, 400, 1000], 'vanatorul', 'h'],
+  ['legaturi', _t('Legături'), _t('featuring-uri între doi artiști din ladă'), [1, 10, 30, 70, 150], 'legaturi', 'h'],
+  ['faraskip', _t('Fără skip'), _t('proiecte de minimum 7 piese, păstrate toate'), [1, 5, 15, 30, 60], 'faraskip', 'h'],
+  ['arhitectul', _t('Arhitectul'), _t('artiști cu tier list-ul complet (minimum 5 proiecte)'), [1, 3, 7, 15, 30], 'arhitectul', 'h'],
+  ['orele', _t('Orele'), _t('ore ascultate de când ai Discul zero'), [5, 25, 75, 200, 500], 'orele', 'a'],
+  ['prima', _t('Prima săptămână'), _t('proiecte ascultate în săptămâna lansării'), [1, 3, 8, 15, 30], 'prima', 'a'],
+  ['capcoada', _t('Cap-coadă'), _t('discografii ascultate în ordinea apariției'), [1, 3, 5, 10, 20], 'capcoada', 'a'],
+  ['ureche', _t('Ureche fină'), _t('răspunsuri corecte la blind test'), [10, 50, 150, 400, 1000], 'ureche', 'j'],
+  ['dinprima', _t('Din prima'), _t('piese ghicite în mai puțin de 3 secunde'), [1, 5, 15, 40, 100], 'dinprima', 'j']
+];
+const DSEC = [
+  ['noapte', _t('Bufnița'), _t('Ai bifat 3 lucruri între miezul nopții și 5 dimineața.'), _t('Unele albume sună altfel după miezul nopții.')],
+  ['maraton', _t('Maraton'), _t('3 proiecte ascultate în aceeași zi.'), _t('Două într-o zi e poftă. Trei e deja altceva.')],
+  ['intoarcere', _t('Întoarcerea'), _t('Te-ai întors la primul proiect pe care l-ai bifat, după cel puțin o lună.'), _t('Mai știi cu ce ai început?')],
+  ['prima_editie', _t('Prima ediție'), _t('Ai strâns insigne înainte să devină discuri. Nu se mai dă nimănui.'), _t('Ăsta nu se mai poate lua. Era pentru cei care au fost aici de la început.')]
+];
+const DGR = [['h', _t('Ce știai deja'), _t('Pornesc cu tot ce bifezi din trecut, deci nu începi de la zero.')], ['a', _t('De acum încolo'), _t('Numără doar ce asculți după Discul zero, bifat cu data la care l-ai ascultat. Nu se iau într-o seară.')], ['j', _t('Jocuri'), _t('Se iau din blind test.')]];
+// Bifă „de acum”: are dată, e după Discul zero și a fost pusă cam atunci când ai ascultat
+const DVIU = c => !!(c && c.done && c.date && c.date > LD.ZERO_PANA && (!c.ts || Math.abs(new Date(c.date + 'T12:00:00').getTime() - c.ts) < 8 * 864e5));
+// Miezul discografiei: albumele de studio; la cine are sub 3, se adaugă mixtape-uri, colaborări, apoi EP-uri
+const DCORE = {};
+function dCore(a) {
+  if (DCORE[a.key]) return DCORE[a.key];
+  const vis = a.projects.filter(p => p.av !== 'uk'), c = vis.filter(p => p.ty === 'album');
+  for (const t of ['mixtape', 'collab', 'ep']) { if (c.length >= 3) break; c.push(...vis.filter(p => p.ty === t)); }
+  if (!c.length) c.push(...vis);
+  return DCORE[a.key] = { core: c, main: vis.filter(p => p.ty !== 'other'), all: vis };
 }
+function dCalc() { // toate cifrele, din progresul curent (S)
+  const g = gStats(), v = {}, art = {}, B = S.blind || {}, nm = dCalc.nm || (dCalc.nm = Object.fromEntries(L.artists.map(a => [a.name.toLowerCase(), a.key])));
+  const pd = uq(L.artists.flatMap(a => a.projects.filter(p => done(p.id)))), dec = {};
+  pd.forEach(p => { const d = Math.floor(p.y / 10); dec[d] = (dec[d] || 0) + 1; });
+  v.colectia = pd.length; v.epoci = Object.values(dec).filter(n => n >= 3).length; v.vanatorul = g.sd + g.fd;
+  v.turistul = L.artists.filter(a => a.projects.some(p => done(p.id))).length;
+  v.legaturi = uq(L.artists.flatMap(a => a.features.filter(f => done(f.id) && String(f.lead || '').toLowerCase().split(/\s*(?:,|&| x )\s*/).some(n => nm[n] && nm[n] !== a.key)))).length;
+  v.faraskip = pd.filter(p => { const c = st(p.id), t = c.total || p.n; return t >= 7 && c.kept != null && c.kept >= t; }).length;
+  v.arhitectul = L.artists.filter(a => { const d = a.projects.filter(p => done(p.id)); return d.length >= 5 && d.every(p => S.tiers[CK(p.id)]); }).length;
+  const viu = pd.filter(p => DVIU(st(p.id)));
+  v.orele = Math.floor(viu.reduce((s, p) => s + (p.min || 0), 0) / 60);
+  v.prima = viu.filter(p => p.d && (x => x >= -1 && x < 8)((new Date(st(p.id).date) - new Date(p.d)) / 864e5)).length;
+  v.capcoada = L.artists.filter(a => { const c = dCore(a).core.slice().sort((x, y) => String(x.d || x.y).localeCompare(String(y.d || y.y))); return c.length >= 3 && c.every((p, i) => DVIU(st(p.id)) && (!i || st(p.id).date >= st(c[i - 1].id).date)); }).length;
+  v.ureche = B.correct || 0; v.dinprima = B.fast || 0;
+  L.artists.forEach(a => {
+    const { core, main, all } = dCore(a), n = L2 => L2.filter(p => done(p.id)).length, c = n(core), m = n(main), t = n(all), full = c === core.length;
+    art[a.key] = { c, core: core.length, m, main: main.length, t, all: all.length, now: t < 1 ? 0 : t === all.length ? 5 : full && m * 4 >= main.length * 3 ? 4 : full ? 3 : c * 2 >= core.length ? 2 : 1 };
+  });
+  const zi = {}; viu.forEach(p => { const c = st(p.id); (zi[c.date] = zi[c.date] || []).push(c.ts || 0); });
+  const sec = { maraton: Object.entries(zi).some(([d, t]) => t.length >= 3 && ((S.meta || {}).azi === d || Math.max(...t) - Math.min(...t) > 90 * 6e4)), noapte: Object.entries(S.checks).filter(([id, c]) => DVIU(c) && ITEM[id] && c.ts && new Date(c.ts).getHours() < 5).length >= 3, intoarcere: !!(S.meta || {}).back, prima_editie: false };
+  const pr = LD.prese(S.checks, id => { const it = ITEM[id]; return it && { color: A[it.a].color, min: it.min, a: it.a }; });
+  return { v, art, sec, pr };
+}
+const dUnl = (id, l) => (S.unl || {})['d-' + id + '-' + l];
+function dLv(id, now) { for (let i = 5; i > now; i--) if (dUnl(id, i)) return i; return now; } // un nivel luat rămâne luat
+const luna = k => { const [y, m] = k.split('-'); const n = new Date(+y, +m - 1, 15).toLocaleDateString(LOC, { month: 'long' }); return n[0].toUpperCase() + n.slice(1) + ' ' + y; };
+const dIds = X => [...(X.pr.zero.length ? ['m:zero'] : []), ...Object.keys(X.pr).filter(k => k !== 'zero').sort().map(k => 'm:' + k), ...DISCS.map(d => 'd:' + d[0]), ...L.artists.map(a => 'a:' + a.key), ...LD.TRASEE.map(t => 't:' + t[0]), ...DSEC.map(s => 's:' + s[0])];
+function dGet(id, X) { // tot ce trebuie ca să desenez un disc: nivel, progres, nume, desen
+  const i = id.indexOf(':'), k = id[0], key = id.slice(i + 1);
+  if (k === 'd') { const d = DISCS.find(x => x[0] === key); if (!d) return null; const cur = X.v[key] || 0, l = dLv(key, d[3].filter(t => cur >= t).length), p = l ? d[3][l - 1] : 0;
+    return { id, k, key, name: d[1], unit: d[2], th: d[3], cur, l, f: l > 4 ? 1 : Math.max(0, Math.min(1, (cur - p) / (d[3][l] - p))), art: LD.ART[d[4]], g: d[5], c: '#ffd84c' }; }
+  if (k === 'a') { const a = A[key], q = X.art[key]; if (!a || !q) return null; const l = dLv('a-' + key, q.now);
+    const [n, t] = l < 1 ? [0, 1] : l < 2 ? [q.c, Math.ceil(q.core / 2)] : l < 3 ? [q.c, q.core] : l < 4 ? [q.m, Math.ceil(q.main * .75)] : [q.t, q.all];
+    return { id, k, key, name: a.name, l, f: l > 4 ? 1 : Math.min(1, n / Math.max(1, t)), art: LD.own(a.name, a.color), q, c: a.color }; }
+  if (k === 't') { const t = LD.TRASEE.find(x => x[0] === key); if (!t) return null; const n = t[6].filter(done).length, g = n === t[6].length, l = dLv('t-' + key, g ? 3 : 0);
+    return { id, k, key, name: LANG === 'en' ? t[2] : t[1], l, f: l > 2 ? 1 : n / t[6].length, art: LD.own(t[1], t[5]), n, nt: t[6].length, c: t[5] }; }
+  if (k === 'm') { const L2 = /^(zero|\d{4}-\d\d)$/.test(key) && X.pr[key]; if (!L2 || !L2.length) return null; const T = LD.topArt(L2), top = A[T[0]], now = key === (today() > LD.ZERO_PANA ? today().slice(0, 7) : 'zero');
+    return { id, k, key, name: key === 'zero' ? _t('Discul zero') : luna(key), l: 1, f: 1, press: [L2.map(x => [x[0], x[1]]), LD.bazaPresei(key), 'p' + key + (L2[0] || [])[3]], art: LD.own(top.name, top.color), top: T, n: L2.length, np: L2.filter(x => ITEM[x[3]].kind === 'p').length, now, c: top.color }; }
+  const s = DSEC.find(x => x[0] === key); if (!s) return null; const on = X.sec[key] || !!dUnl('s-' + key, 1);
+  return { id, k, key, name: s[1], unit: s[2], hint: s[3], l: on ? 1 : 0, f: 1, art: LD.ART[key], c: '#c08cff' };
+}
+const dName = o => o.k === 'm' ? (o.key === 'zero' ? _t('Tot ce știai înainte') : o.now ? _t('Se presează acum') : _t('Discul lunii')) : o.k === 's' ? _t('Disc secret') : DNM(o.l);
+const dSvg = (o, x = {}) => `<span class="dsk">${LD.disc({ l: o.l, art: o.art, f: o.f, press: o.press || null, k: o.press ? .44 : .67, sh: 'use', ...x })}</span>`;
+function dDefs() { if ($('#dmats')) return; const d = document.createElement('div'); d.id = 'dmats'; d.innerHTML = `<svg width="0" height="0" aria-hidden="true"><defs>${LD.LUCIU}</defs></svg>`; document.body.appendChild(d); }
+const dRing = (a, b) => { const u = 'dr' + (dRing.n = (dRing.n || 0) + 1); return `<path id="${u}a" d="M7.5 50A42.5 42.5 0 0 1 92.5 50" fill="none"/><path id="${u}b" d="M4.5 50A45.5 45.5 0 0 0 95.5 50" fill="none"/><text class="drt"><textPath href="#${u}a" startOffset="50%" text-anchor="middle">${esc(a)}</textPath></text><text class="drt"><textPath href="#${u}b" startOffset="50%" text-anchor="middle">${esc(b)}</textPath></text>`; };
+
+/* insignele vechi devin niveluri, o singură dată; nimeni nu pierde nimic */
+const DVECHI = { first: 'colectia-1', p10: 'colectia-2', p50: 'colectia-3', p100: 'colectia-3', p250: 'colectia-4', sf50: 'vanatorul-2', sf200: 'vanatorul-3', sf500: 'vanatorul-4', bl10: 'ureche-1', bl50: 'ureche-2', tour: 'turistul-5', perf1: 'faraskip-1', perf5: 'faraskip-2', night: 's-noapte-1', binge: 's-maraton-1' };
+function discMigr() {
+  const U = S.unl, old = Object.keys(U).filter(k => !k.startsWith('d-')); if (!old.length || U['d-s-prima_editie-1']) return;
+  const put = (id, d) => { const m = id.match(/^(.*)-(\d)$/); for (let i = 1; i <= +m[2]; i++) { const k = `d-${m[1]}-${i}`; if (!U[k] || U[k] > d) U[k] = d; } };
+  old.forEach(k => { if (DVECHI[k]) put(DVECHI[k], U[k]); const h = k.match(/^(half|all)-(.+)$/); if (h && A[h[2]]) put(`a-${h[2]}-${h[1] === 'all' ? 5 : 2}`, U[k]); });
+  U['d-s-prima_editie-1'] = old.map(k => U[k]).sort()[0];
+}
+const plicK = () => 'lada-plic:' + (USER ? USER.id : 'x');
+const plicuri = () => { try { const l = JSON.parse(localStorage.getItem(plicK()) || '[]'); return Array.isArray(l) ? l.filter(x => typeof x === 'string') : []; } catch (e) { return []; } };
+const plicSet = l => { try { l.length ? localStorage.setItem(plicK(), JSON.stringify(l)) : localStorage.removeItem(plicK()); } catch (e) {} };
 let bT = null;
 function queueBadges() { clearTimeout(bT); bT = setTimeout(checkBadges, 350); }
 function checkBadges() {
   if (!me()) return;
-  const list = badgeList(), first = !S.unl;
-  S.unl = S.unl || {};
-  const fresh = list.filter(b => b.cur >= b.max && b.max > 0 && !S.unl[b.id]);
-  if (!fresh.length) { if (first) save(); return; }
-  fresh.forEach(b => S.unl[b.id] = today());
-  save();
-  if (!first) fresh.slice(0, 3).forEach((b, i) => setTimeout(() => badgePop(b), i * 2600));
+  S.unl = S.unl || {}; const primaOara = !Object.keys(S.unl).some(k => k.startsWith('d-')), n0 = Object.keys(S.unl).length;
+  discMigr();
+  const X = dCalc(), t = today(), noi = [];
+  if (X.pr.zero.length >= 3 && !S.unl['d-m-zero-1']) { S.unl['d-m-zero-1'] = t; noi.push('m:zero'); }
+  dIds(X).forEach(id => {
+    if (id[0] === 'm') return;
+    const o = dGet(id, X), key = o.k === 'd' ? o.key : o.k + '-' + o.key; let nou = false;
+    for (let i = 1; i <= o.l; i++) if (!dUnl(key, i)) { S.unl[`d-${key}-${i}`] = t; nou = true; }
+    if (nou) noi.push(id);
+  });
+  // lunile încheiate: discul s-a presat
+  Object.keys(X.pr).filter(k => k !== 'zero' && k < t.slice(0, 7) && !S.unl['d-m-' + k + '-1']).forEach(k => { S.unl['d-m-' + k + '-1'] = t; noi.push('m:' + k); });
+  if (Object.keys(S.unl).length !== n0) save();
+  if (!noi.length) return;
+  const r = id => { const o = dGet(id, X); return (id === 'm:zero' ? 90 : id[0] === 'm' ? 80 : 0) + o.l * 10 + (o.k === 'd' ? 3 : o.k === 's' ? 5 : 0); };
+  if (primaOara) noi.push(...dToate(X).filter(o => !o.now || o.key === 'zero').map(o => o.id)); // prima dată intră în plicuri cele mai bune, nu doar cele nou calculate
+  noi.splice(0, noi.length, ...new Set(noi));
+  const l = [...new Set([...plicuri(), ...noi])].filter(id => dGet(id, X)).sort((x, y) => r(y) - r(x)); plicSet(primaOara ? l.slice(0, 6) : l.slice(0, 12));
+  if (location.hash.startsWith('#/discuri')) { if (!layer.innerHTML) renderDiscs(); return; }
+  if (primaOara && S.unl['d-s-prima_editie-1']) discPop(_t('Insignele tale au devenit discuri'), _t('Intră să le vezi pe toate'), dGet('m:zero', X) || dGet(noi[0], X));
+  else if (noi.length === 1) { const o = dGet(noi[0], X); discPop(o.name, o.k === 'm' ? _t('Discul s-a presat') : dName(o), o); }
+  else discPop(_t('Ai {n} discuri noi', { n: noi.length }), _t('Apasă ca să le deschizi'), dGet(l[0], X));
 }
-function badgePop(b) {
-  const el = document.createElement('div'); el.className = 'bpop'; el.style.setProperty('--c', b.c || 'var(--ac)');
-  el.innerHTML = `<span class="bi">${b.ic}</span><span><small>${_t('Insignă nouă')}</small><b>${esc(b.t)}</b><em>${esc(b.d)}</em></span>`;
-  el.onclick = () => { location.hash = '#/insigne'; el.remove(); };
+function discPop(t, d, o) {
+  if ($('.dask')) return; // întâi întrebarea; discurile așteaptă în plic
+  dDefs(); $$('.bpop').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'bpop dpop'; el.style.setProperty('--c', o.c);
+  el.innerHTML = `${dSvg(o)}<span><small>${_t('Discurile tale')}</small><b>${esc(t)}</b><em>${esc(d)}</em></span>`;
+  el.onclick = () => { location.hash = '#/discuri'; el.remove(); };
   document.body.appendChild(el);
   const r = el.getBoundingClientRect(); confetti(r.left + 40, r.top + 30, '#ffd84c');
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 500); }, 4200);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 500); }, 5200);
 }
-const BCATS = [['asc', 'Ascultare', 'Câte proiecte ai bifat'], ['ore', 'Ore', 'Cât timp ai stat cu căștile pe urechi'], ['gust', 'Gust', 'Scoruri și tier list'], ['sf', 'Single-uri', 'Single-uri și featuring-uri'], ['expl', 'Explorare', 'Prin toată lada'], ['blind', 'Blind test', 'Cât de bine recunoști piesele'], ['sec', 'Secrete', 'Le afli doar când le deblochezi']].map(([k, t, d]) => [k, _t(t), _t(d)]);
-const BTIER = ['', _t('Bronz'), _t('Argint'), _t('Aur'), _t('Diamant')];
-let bFilter = 'all';
-function renderBadges() {
-  const list = badgeList(); S.unl = S.unl || {};
-  const isOn = b => !!(S.unl[b.id] || b.cur >= b.max);
-  const main = list.filter(b => b.cat !== 'art'), arts = list.filter(b => b.cat === 'art');
-  const got = list.filter(isOn), share = got.length / list.length;
-  const near = main.filter(b => !isOn(b) && !b.secret && b.cur > 0).sort((x, y) => y.cur / y.max - x.cur / x.max).slice(0, 3);
-  const tierCnt = [1, 2, 3, 4].map(t => got.filter(b => b.tier === t).length);
-  const show = b => bFilter === 'all' || (bFilter === 'on' ? isOn(b) : !isOn(b));
-  const cardH = (b, i) => { const on = isOn(b), hid = b.secret && !on; return `<div class="bdg t${b.tier || 1} ${on ? 'on' : ''} ${hid ? 'hid' : ''}" data-b="${b.id}" style="--c:${b.c || 'var(--ac)'};--i:${Math.min(i, 30)}"><div class="bin">
-      <div class="bf">${medal(b, on, 'lg')}<b>${hid ? '???' : esc(b.t)}</b><span class="bd">${hid ? _t('Insignă secretă. Continuă să asculți.') : esc(b.d)}</span>
-        ${on ? `<span class="bdt">${_t('deblocată')}${S.unl[b.id] ? ' · ' + fmtDate(S.unl[b.id]) : ''}</span>` : hid ? `<span class="bdt">${_t('secretă')}</span>` : `<span class="bar"><i style="width:${b.cur / b.max * 100}%"></i></span><span class="bdt">${b.cur.toLocaleString(LOC)}/${b.max.toLocaleString(LOC)}</span>`}<span class="rar">${BTIER[b.tier || 1]}</span></div>
-      <div class="bk">${medal(b, on)}<b>${hid ? '???' : esc(b.t)}</b><p>${hid ? _t('Nu-ți spun cum se ia. Asta e ideea.') : esc(b.d)}</p><p class="bk2">${on ? (S.unl[b.id] ? _t('Ai luat-o pe {d}.', { d: fmtDate(S.unl[b.id]) }) : _t('Ai luat-o.')) + ' ' + _t('Raritate: <b>{r}</b>.', { r: BTIER[b.tier || 1] }) : hid ? _t('Raritate: {r}.', { r: BTIER[b.tier || 1] }) : _t('Mai ai <b>{n}</b> până la ea.', { n: fmtN(b.max - b.cur) }) + ' ' + _t('Raritate: <b>{r}</b>.', { r: BTIER[b.tier || 1] })}</p></div>
-    </div></div>`; };
-  app.innerHTML = `<section class="ins">
-    <div class="ins-hero">
-      <div class="ins-ring">${ringSvg(share, '#ffd84c')}<div class="rc"><b>${got.length}</b><span>${_t('din {n}<br>insigne', { n: list.length })}</span></div></div>
-      <div class="ins-txt"><h1 class="pt" style="margin:0">${_t('Insigne')}</h1><p>${_t('Se deblochează singure când bifezi, dai scoruri sau joci blind test. Apasă pe o insignă ca s-o întorci.')}</p>
-        <div class="ins-tiers">${tierCnt.map((n, i) => `<span class="tt t${i + 1}"><i></i>${n} ${BTIER[i + 1].toLowerCase()}</span>`).join('')}</div></div>
-      ${near.length ? `<div class="ins-near"><h4 class="bh">${_t('Aproape')}</h4>${near.map(b => `<div class="nr" data-b="${b.id}"><span>${b.ic}</span><div><b>${esc(b.t)}</b><span class="bar"><i style="width:${b.cur / b.max * 100}%"></i></span><small>${b.cur}/${b.max} · ${esc(b.d)}</small></div></div>`).join('')}</div>` : ''}
-    </div>
-    <div class="ins-f"><div class="seg">${[['all', _t('Toate')], ['on', _t('Deblocate')], ['off', _t('De deblocat')]].map(([k, l]) => `<button data-bfl="${k}" class="${bFilter === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
-    ${BCATS.map(([c, t, d]) => { const L2 = main.filter(b => b.cat === c && show(b)); return L2.length ? `<h2 class="sec">${t} <small>${d} · ${main.filter(b => b.cat === c && isOn(b)).length}/${main.filter(b => b.cat === c).length}</small></h2><div class="bgrid">${L2.map(cardH).join('')}</div>` : ''; }).join('')}
-    <h2 class="sec">${_t('Artiști')} <small>${_t('jumătate din discografie, apoi toată')}</small></h2>
-    <div class="artb">${L.artists.map(a => { const h = arts.find(b => b.id === 'half-' + a.key), f = arts.find(b => b.id === 'all-' + a.key); if ((bFilter === 'on' && !isOn(h)) || (bFilter === 'off' && isOn(f))) return ''; const pc2 = f.max ? f.cur / f.max : 0; return `<a class="abr ${isOn(f) ? 'full' : isOn(h) ? 'half' : ''}" href="#/a/${a.key}" style="--c:${a.color}"><span class="th">${aThumb(a)}</span><div><b>${esc(a.name)}</b><div class="trk2"><i style="width:${pc2 * 100}%"></i><em class="n1 ${isOn(h) ? 'on' : ''}" title="${esc(h.t)}">🌗</em><em class="n2 ${isOn(f) ? 'on' : ''}" title="${esc(f.t)}">🏁</em></div><small>${_t('{a}/{b} proiecte', { a: f.cur, b: f.max })}</small></div></a>`; }).join('')}</div>
+function openPlicuri() {
+  const X = dCalc(), l = plicuri().map(id => dGet(id, X)).filter(o => o && o.l).slice(0, 6); if (!l.length) return;
+  plicSet([]); dDefs();
+  layer.innerHTML = `<div class="ovl plic"><div class="plb"><h3>${_n(l.length, 'Ai un disc nou', 'Ai {n} discuri noi', 'Ai {n} de discuri noi')}</h3><p>${_t('Apasă pe fiecare plic.')}</p><div class="plg">${l.map((o, i) => `<button class="plk" data-pk="${i}" style="--c:${o.c}" aria-label="${_t('Deschide plicul')}">${dSvg(o, { f: 1 })}<i><span>${_t('Apasă')}</span></i></button>`).join('')}</div><button class="btn pri" data-plx>${_t('Pune-le pe raft')}</button></div></div>`;
+  document.body.style.overflow = 'hidden';
+  const o = $('.ovl', layer);
+  o.onclick = e => {
+    if (e.target === o || e.target.closest('[data-plx]')) return closeLayer();
+    const b = e.target.closest('.plk'); if (!b || b.classList.contains('o')) return;
+    const d = l[+b.dataset.pk]; b.classList.add('o'); $('i', b).innerHTML = `<span>${esc(d.name)}<small>${esc(dName(d))}</small></span>`;
+    const r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top, d.c);
+  };
+}
+/* pagina: platanul, lunile, raftul, artiștii, secretele */
+let DSEL = null, dRot = 0, dVel = .25, dDrag = null, dRaf = 0, dB = 0;
+const dHash = id => '#/discuri/' + id.replace(':', '-');
+function renderDiscs(sel) {
+  dDefs(); $$('.dpop').forEach(x => x.remove());
+  const X = dCalc(), get = id => dGet(id, X);
+  if (sel) DSEL = sel.replace('-', ':');
+  let cur = DSEL && get(DSEL); if (!cur) cur = get('m:zero') || get('d:colectia'); DSEL = cur.id;
+  const noi = Math.min(6, plicuri().filter(id => (get(id) || {}).l).length), arts = L.artists.map(a => get('a:' + a.key)), on = arts.filter(o => o.l).sort((x, y) => y.l - x.l || y.f - x.f), off = arts.filter(o => !o.l);
+  const it = (o, sub) => `<button class="dit ${o.id === DSEL ? 'sel' : ''}" data-d="${esc(o.id)}">${dSvg(o)}<b>${esc(o.name)}</b><small>${sub}</small></button>`;
+  const subD = o => DLV[o.l] + (o.l < 5 ? ` · ${fmtN(o.cur)}/${fmtN(o.th[o.l])}` : '');
+  const luni = Object.keys(X.pr).filter(k => k !== 'zero').sort().reverse().map(k => get('m:' + k)), z = get('m:zero');
+  const got = dNr(dToate(X));
+  app.innerHTML = `<section class="dpg">
+    <div class="dtop"><div><h1 class="pt" style="margin:0">${_t('Discurile tale')}</h1><p>${_t('Fiecare disc trece din vinil în argint, aur, platină și diamant, pe măsură ce asculți.')}</p></div>${got ? `<span class="dcount"><b>${got}</b> ${_t('pe raft')}</span>` : ''}</div>
+    ${noi ? `<button class="dnoi" data-dx="plic"><span><b>${_n(noi, 'Ai un disc nou', 'Ai {n} discuri noi', 'Ai {n} de discuri noi')}</b><small>${_t('Stau în plic până le deschizi.')}</small></span><i>${_t('Deschide')}</i></button>` : ''}
+    <div class="dstage" id="dst"></div>
+    <h2 class="sec">${_t('Discul lunii')}</h2><p class="dd">${_t('Fiecare album pe care îl asculți lasă stropi în culoarea artistului. Pe întâi ale lunii discul se presează și rămâne al tău. Nu există două la fel.')}</p>
+    <div class="dsh">${luni.map(o => it(o, o.now ? _t('se presează acum') : _n(o.n, '{n} bifă', '{n} bife', '{n} de bife'))).join('')}${z ? it(z, _n(z.n, '{n} bifă', '{n} bife', '{n} de bife')) : ''}${!luni.length ? `<div class="dit gol"><span class="dsk"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8"/><circle cx="100" cy="100" r="42" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/></svg></span><b>${luna(today() > LD.ZERO_PANA ? today().slice(0, 7) : '2027-01')}</b><small>${today() > LD.ZERO_PANA ? _t('bifează ceva ascultat luna asta') : _t('începe pe 1 ianuarie')}</small></div>` : ''}</div>
+    <h2 class="sec">${_t('Raftul')}</h2>
+    <div class="dgr">${DGR.map(([g, t, p]) => `<div><h3 class="dg">${t}</h3><p class="dd">${p}</p><div class="dsh">${DISCS.filter(d => d[5] === g).map(d => { const o = get('d:' + d[0]); return it(o, subD(o)); }).join('')}</div></div>`).join('')}</div>
+    <h2 class="sec">${_t('Trasee')} <small><a href="#/trasee">${_t('vezi listele')}</a></small></h2><p class="dd">${_t('Termini lista de albume, iei discul de aur.')}</p>
+    <div class="dsh">${LD.TRASEE.map(t => get('t:' + t[0])).map(o => it(o, `${o.n}/${o.nt}`)).join('')}</div>
+    <h2 class="sec">${_t('Peretele artiștilor')} <small>${_t('{a} din {b}', { a: on.length, b: arts.length })}</small></h2><p class="dd">${_t('Argintul se ia cu jumătate din albumele de studio, aurul cu toate, diamantul cu tot ce a scos artistul.')}</p>
+    <div class="dsh dar">${on.map(o => it(o, DLV[o.l])).join('')}</div>
+    ${off.length ? `<details class="doff"${on.length ? '' : ' open'}><summary>${_n(off.length, 'Încă {n} artist te așteaptă', 'Încă {n} artiști te așteaptă', 'Încă {n} de artiști te așteaptă')}</summary><div class="dsh dar">${off.map(o => it(o, _n(o.q.all, '{n} proiect', '{n} proiecte', '{n} de proiecte'))).join('')}</div></details>` : ''}
+    <h2 class="sec">${_t('Discuri secrete')}</h2><p class="dd">${_t('Stau în plic. Apasă pentru un indiciu, nu pentru răspuns.')}</p>
+    <div class="dsh">${DSEC.map(s => { const o = get('s:' + s[0]); return o.l ? it(o, _t('găsit')) : `<button class="dit slip" data-hint="${esc(o.hint)}"><span class="slv"><em>?</em></span><b>${_t('Plic închis')}</b><small>${_t('apasă pentru indiciu')}</small></button>`; }).join('')}</div>
   </section>`;
-  $$('.bdg').forEach(el => {
-    el.onclick = () => el.classList.toggle('flip');
-    el.onpointermove = e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty('--rx', (-y * 14).toFixed(1) + 'deg'); el.style.setProperty('--ry', (x * 16).toFixed(1) + 'deg'); el.style.setProperty('--mx', ((x + .5) * 100).toFixed(0) + '%'); };
-    el.onpointerleave = () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
-  });
-  $$('.nr').forEach(el => el.onclick = () => { const t = $(`.bdg[data-b="${el.dataset.b}"]`); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('pulse'); setTimeout(() => t.classList.remove('pulse'), 1400); } });
-  $$('[data-bfl]').forEach(b => b.onclick = () => { bFilter = b.dataset.bfl; renderBadges(); });
+  dStage(cur, X);
+  $('.dpg').onclick = e => {
+    const h = e.target.closest('[data-hint]'); if (h) { $('small', h).textContent = h.dataset.hint; h.classList.add('sh'); return; }
+    if (e.target.closest('[data-dx=plic]')) { openPlicuri(); e.target.closest('.dnoi').remove(); return; }
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    DSEL = b.dataset.d; dB = 0; $$('.dit.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); history.replaceState(null, '', dHash(DSEL));
+    dStage(get(DSEL), X); const s = $('#dst'); if (s.getBoundingClientRect().top < 60 || s.getBoundingClientRect().bottom > innerHeight) s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  };
+}
+function dPlay(o) { // ce pune acul: preview din cel mai iubit proiect de pe disc
+  const T = { S: 5, A: 4, B: 3, C: 2, D: 1 }, sc = p => (T[S.tiers[CK(p.id)]] || 0) * 10 + (pct(p) || 0) * 9 + (done(p.id) ? 1 : 0);
+  let P = o.k === 'a' ? A[o.key].projects : o.k === 'm' ? dCalc().pr[o.key].map(x => ITEM[x[3]]).filter(x => x && x.kind === 'p') : [];
+  if (o.k === 'm' && !P.length) P = dCalc().pr[o.key].map(x => ITEM[x[3]]).filter(x => x && hasPv(x));
+  P = P.filter(hasPv).sort((x, y) => sc(y) - sc(x)); return P[0] || null;
+}
+function dStage(o, X) {
+  const box = $('#dst'); if (!box) return;
+  const k = o.press ? .46 : .57, f = o.press ? 1 : o.f, R = (97 - (97 - 100 * k - 2) * f) / 2, ax = 50 + R * Math.cos(-.75), ay = 50 + R * Math.sin(-.75), nx = o.k === 'd' && o.l < 5 ? o.th[o.l] : null, pl = o.k === 'a' || o.k === 'm' ? dPlay(o) : null;
+  const jos = o.k === 'm' ? (o.key === 'zero' ? _t('Înainte de Lada') : 'Lada cu discografii') : o.k === 's' ? _t('Disc secret') : o.l > 1 ? DNM(o.l) : 'Lada cu discografii';
+  const key = o.k === 'd' ? o.key : o.k + '-' + o.key;
+  let B = '', I = '';
+  if (o.k === 'd') B = o.th.map((t, i) => `<li class="${o.l > i ? '' : 'no'}"><span>${DLV[i + 1]}</span><span>${o.l > i ? (d => d && d > '2001' ? fmtDate(d) : '✓')(dUnl(o.key, i + 1)) : fmtN(t)}</span></li>`).join('');
+  else if (o.k === 'a') { const q = o.q; B = [[_t('Vinil'), _t('primul proiect'), 1], [_t('Argint'), _t('albume principale: {n}', { n: Math.ceil(q.core / 2) }), 2], [_t('Aur'), _t('toate cele principale: {n}', { n: q.core }), 3], [_t('Platină'), _t('{n} proiecte', { n: Math.ceil(q.main * .75) }), 4], [_t('Diamant'), _t('toate: {n}', { n: q.all }), 5]].map(([n, t, i]) => `<li class="${o.l >= i ? '' : 'no'}"><span>${n}</span><span>${o.l >= i ? (d => d && d > '2001' ? fmtDate(d) : '✓')(dUnl(key, i)) : t}</span></li>`).join(''); }
+  else if (o.k === 'm') { const n = {}; X.pr[o.key].forEach(x => { n[x[2]] = (n[x[2]] || 0) + 1; }); B = o.top.slice(0, 6).map(a => `<li><span>${esc(A[a].name)}</span><span>${n[a]}</span></li>`).join(''); }
+  if (o.k === 'd') I = `<p class="dn"><b>${fmtN(o.cur)}</b> ${o.unit}</p><ol class="dsteps">${o.th.map((t, i) => { const p = i ? o.th[i - 1] : 0; return `<li class="${o.l > i ? 'on' : ''}"><i><b style="width:${o.l > i ? 100 : Math.max(0, Math.min(1, (o.cur - p) / (t - p))) * 100}%"></b></i>${DLV[i + 1]}<em>${fmtN(t)}</em></li>`; }).join('')}</ol><p class="dd">${nx ? _t('Mai ai {n} până la {l}.', { n: fmtN(Math.max(1, nx - o.cur)), l: DIN[o.l] }) : _t('Ai dus discul până la capăt.')}</p>`;
+  if (o.k === 'a') { const q = o.q; I = `<p class="dn">${_t('<b>{a}</b> din {b} proiecte ascultate', { a: q.t, b: q.all })}</p><p class="dd">${o.l < 1 ? _t('Bifează un proiect și discul începe să se graveze.') : o.l < 3 ? _t('Albume principale până la aur: {n}.', { n: q.core - q.c }) : o.l < 4 ? _t('Proiecte până la platină: {n}.', { n: Math.max(1, Math.ceil(q.main * .75) - q.m) }) : o.l < 5 ? _t('Proiecte până la diamant: {n}, cu tot cu ediții extinse.', { n: Math.max(1, q.all - q.t) }) : _t('Ai ascultat tot ce a scos.')}</p>`; }
+  if (o.k === 'm') I = `<p class="dn">${o.key === 'zero' ? _t('<b>{n}</b> lucruri pe care le știai deja, topite într-un singur disc.', { n: fmtN(o.n) }) : _t('<b>{n}</b> lucruri ascultate, cel mai mult {a}.', { n: fmtN(o.n), a: esc(A[o.top[0]].name) })}</p><p class="dd">${o.key === 'zero' ? _t('Tot aici intră și bifele fără dată („Nu țin minte”), oricând le adaugi.') : o.now ? _t('Se mai schimbă până la sfârșitul lunii.') : _t('Discul e presat. Rămâne al tău.')}</p>`;
+  if (o.k === 's') I = `<p class="dn">${o.unit}</p>`;
+  if (o.k === 't') I = `<p class="dn">${_t('<b>{a}</b> din {b} albume de pe traseu', { a: o.n, b: o.nt })}</p><p class="dd">${o.l > 2 ? _t('Ai dus discul până la capăt.') : _t('Aurul vine când le asculți pe toate.')}</p>`;
+  box.innerHTML = `<div class="dflip"><div class="dfin ${dB ? 'b' : ''}"><div class="dbig" id="dbig" style="--k:${k}"><div class="drot">${LD.disc({ l: Math.max(1, o.l), art: o.art, f, press: o.press || null, k, sh: 0, ring: dRing(o.name.toUpperCase(), jos.toUpperCase()) })}</div><svg class="dlux" viewBox="0 0 200 200" ${o.press ? 'opacity=".5"' : ''} aria-hidden="true"><use href="#sh${Math.max(1, o.l)}"/></svg><svg class="darm" viewBox="0 0 100 100" aria-hidden="true"><path d="M97 1L${ax + 3} ${ay - 6}L${ax} ${ay}"/><circle cx="97" cy="1" r="4"/><circle class="ac" cx="${ax}" cy="${ay}" r="1.8"/></svg></div>
+    <div class="dsv"><h3>${esc(o.name)}</h3><small>${_t('Fața B')}</small><ol>${B}</ol></div></div></div>
+    <div class="dinf"><span class="dnv" style="--c:${o.k === 'd' ? 'var(--ac)' : o.c}">${dName(o)}</span><h2>${esc(o.name)}</h2>${I}
+      <div class="dbt">${pl ? `<button class="btn pri" data-dp="play">${ic.play} ${_t('Pune acul')}</button>` : ''}${o.k === 'a' ? `<a class="btn" href="#/a/${o.key}">${_t('Discografia')}</a>` : o.k === 't' ? `<a class="btn" href="#/trasee/${o.key}">${_t('Vezi albumele')}</a>` : ''}${B ? `<button class="btn" data-dp="b">${dB ? _t('Fața A') : _t('Fața B')}</button>` : ''}${o.l && USER && PROF ? `<button class="btn" data-dp="st">${_t('Card de story')}</button>` : ''}</div>${pl ? `<p class="dpl">${_t('Acul cântă din {t}.', { t: `<a href="#/al/${esc(pl.id)}">${esc(pl.t)}</a>` })}</p>` : ''}</div>`;
+  box.onclick = e => {
+    const b = e.target.closest('[data-dp]'); if (!b) return;
+    if (b.dataset.dp === 'play') { if (nowId === pl.id && !au.paused) return au.pause(); dVel = 6; return playItem(pl.id, Math.max(0, (pl.tr || []).findIndex(t => t[2]))); }
+    if (b.dataset.dp === 'b') { dB = 1 - dB; $('.dfin', box).classList.toggle('b', !!dB); b.textContent = dB ? _t('Fața A') : _t('Fața B'); return; }
+    if (b.dataset.dp === 'st') shareDisc(o);
+  };
+  const g = $('#dbig'), an = e => { const c = g.getBoundingClientRect(); return Math.atan2(e.clientY - c.top - c.height / 2, e.clientX - c.left - c.width / 2) * 57.3; };
+  g.onpointerdown = e => { dDrag = an(e); dVel = 0; g.setPointerCapture(e.pointerId); };
+  g.onpointermove = e => { if (dDrag == null) return; const a = an(e); let x = a - dDrag; if (x > 180) x -= 360; if (x < -180) x += 360; dRot += x; dVel = x; dDrag = a; };
+  g.onpointerup = g.onpointercancel = () => { dDrag = null; };
+  cancelAnimationFrame(dRaf); const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function tick() { const r = $('.drot'); if (!r || !location.hash.startsWith('#/discuri')) return; const tinta = document.body.classList.contains('playing') ? 2.4 : .22; if (dDrag == null && !calm) { dRot += dVel; dVel += (tinta - dVel) * .03; } r.style.transform = `rotate(${dRot}deg)`; dRaf = requestAnimationFrame(tick); })();
+}
+/* fereastra cu un card de story: „ia” întoarce poza (de pe server sau desenată în browser) */
+async function arataCard({ t, alt, d, c, fn, link, ia }) {
+  let blob = null, url = null;
+  layer.innerHTML = `<div class="ovl"><div class="shr shr2"><button class="ib shx" data-sx="x" title="${_t('Închide')}">${ic.x}</button><h3>${esc(t)}</h3><div class="shc2 busy" data-f="story"><img alt="${esc(alt)}"><span class="ldg"><span></span><span></span><span></span></span></div><p class="d">${d}</p><div class="shb"><button class="btn pri" data-sx="send">${_t('Trimite')}</button><button class="btn" data-sx="dl">${_t('Descarcă')}</button><button class="btn" data-sx="copy">${_t('Copiază link-ul')}</button></div></div></div>`;
+  document.body.style.overflow = 'hidden';
+  const ov = $('.ovl', layer), bx = $('.shc2', ov); ov.style.setProperty('--ac', c);
+  ov.onclick = async e => {
+    if (e.target === ov || e.target.closest('[data-sx=x]')) { if (url) URL.revokeObjectURL(url); layer.innerHTML = ''; document.body.style.overflow = ''; return; }
+    const b = e.target.closest('[data-sx]'); if (!b) return;
+    if (b.dataset.sx === 'copy') { try { await navigator.clipboard.writeText(link); toast(_t('Link copiat')); } catch (err) { prompt(_t('Copiază link-ul:'), link); } return; }
+    if (!blob) return toast(_t('Cardul încă se încarcă'));
+    if (b.dataset.sx === 'dl') { const a = document.createElement('a'); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); return; }
+    try { const file = new File([blob], fn, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: t }); else { await navigator.clipboard.writeText(link); toast(_t('Link copiat (browserul nu are meniu de trimis)')); } } catch (err) {}
+  };
+  try { blob = await ia(); url = URL.createObjectURL(blob); $('img', bx).src = url; bx.classList.remove('busy'); }
+  catch (e) { bx.classList.remove('busy'); bx.classList.add('err'); }
+}
+/* cardul de story al unui disc: îl desenează serverul (api/og?d=...), din același discuri.js */
+function shareDisc(o) {
+  arataCard({ t: o.name, alt: _t('Cardul discului {n}', { n: o.name }), d: _t('Pentru story pe Instagram sau TikTok. Pune și link-ul profilului ca sticker.'), c: o.c, fn: `lada-${PROF.username}-${o.key}.png`, link: profLink(PROF.username), ia: async () => {
+    clearTimeout(pushT); await push(); // serverul citește progresul din cont, deci întâi îl trimit
+    const { data } = await SB.auth.getSession(), h = data && data.session ? { 'x-lada-token': data.session.access_token } : {};
+    const r = await fetch(`/api/og?u=${encodeURIComponent(PROF.username)}&f=story&d=${encodeURIComponent(o.id)}${LANG === 'en' ? '&l=en' : ''}&t=${Date.now() >> 14}`, { headers: h }); if (!r.ok) throw new Error(r.status);
+    return r.blob();
+  } });
+}
+/* vitrina de pe profil: 3 discuri în ramă, alese de om; altfel Discul zero, cel mai bun artist și cel mai bun disc */
+function dVitrina(X, pins) {
+  const ok = (Array.isArray(pins) ? pins : []).filter(id => typeof id === 'string' && /^[damst]:/.test(id)).map(id => dGet(id, X)).filter(o => o && o.l).slice(0, 3);
+  if (ok.length) return { list: ok, auto: false };
+  const best = L2 => L2.filter(o => o && o.l).sort((x, y) => y.l - x.l || y.f - x.f)[0], z = dGet('m:zero', X);
+  return { list: [z && z.n >= 3 ? z : null, best(L.artists.map(a => dGet('a:' + a.key, X))), best(DISCS.map(d => dGet('d:' + d[0], X)))].filter(Boolean), auto: true };
+}
+const dToate = X => dIds(X).map(id => dGet(id, X)).filter(o => o && o.l).sort((x, y) => (y.k === 'm') - (x.k === 'm') || y.l - x.l || y.f - x.f);
+const dNr = l => l.filter(o => !o.now || o.key === 'zero').length; // luna în curs încă nu e pe raft
+const rama = (o, tag = 'div', at = '') => `<${tag} class="rama" ${at}>${dSvg(o)}<span><b>${esc(o.name)}</b><small>${dName(o)}</small></span></${tag}>`;
+/* „Le știai deja?”: cine bifează multe deodată își trece de obicei trecutul în ladă, deci nu trebuie să pară ascultate azi */
+let DTREC = false, dAsk = false;
+const dataBifa = () => DTREC ? null : today();
+function dBurst() {
+  if (DTREC || dAsk || !USER) return;
+  const t = today(), n = Object.entries(S.checks).filter(([id, c]) => c.done && c.date === t && c.ts > Date.now() - 20 * 6e4 && ITEM[id]), p = n.filter(([id]) => ITEM[id].kind === 'p').length;
+  if (p < 3 && n.length < 10) return;
+  dAsk = true; $$('.bpop').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'dask'; el.setAttribute('role', 'dialog');
+  el.innerHTML = `<b>${_t('Bifezi repede!')}</b><p>${_t('Le-ai ascultat azi sau le știai deja? Dacă le știai, intră în Discul zero, nu în discul lunii.')}</p><div><button class="btn sm pri" data-v="1">${_t('Le știam deja')}</button><button class="btn sm" data-v="0">${_t('Le-am ascultat azi')}</button></div>`;
+  document.body.appendChild(el);
+  el.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; if (b.dataset.v === '1') { DTREC = true; n.forEach(([id]) => { if (S.checks[id]) S.checks[id] = { ...S.checks[id], date: null, ts: Date.now() }; }); ['maraton', 'noapte'].forEach(k => { if (S.unl['d-s-' + k + '-1'] === t && !dCalc().sec[k]) delete S.unl['d-s-' + k + '-1']; }); save(); toast(_t('Gata. Până închizi site-ul, le trec ca știute deja.')); refresh(); } else { S.meta = S.meta || {}; S.meta.azi = t; save(); } el.remove(); };
+}
+
+/* ---------- Joacă, trasee, hartă, potrivire (public/extra.js, încărcat doar când e nevoie) ---------- */
+const XT = {
+  get S() { return S; }, get USER() { return USER; }, get VOL() { return VOL; }, en: LANG === 'en', L, A, ITEM, app, layer, $, $$, _t, _n, esc, cover, aThumb, ic, CK, uq, done, st, pct, today, fmtDate, fmtN, fmtMin, toast, confetti, loadA, unlockAudio, LD, dSvg, dDefs, hasPv, dCore, okCol, LOC, au, accent, save, openLayer,
+  stiute(ids) { ids.forEach(id => { if (ITEM[id] && !done(id)) setCheck(id, { done: true, date: null }); }); },
+  puneTier(T) { for (const id in T) S.tiers[CK(id)] = T[id]; save(); },
+  cont(why) { onboarding('up', why); },
+  arataCard(blob, fn, t, c, link) { arataCard({ t, alt: t, d: _t('Pentru story pe Instagram sau TikTok. Pune și link-ul ca sticker.'), c, fn, link, ia: async () => blob }); }
+};
+let XI = null, xP = null;
+function extraLoad() {
+  if (xP) return xP;
+  const js = f => new Promise((ok, no) => { const e = document.createElement('script'); e.src = '/' + f; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+  const css = new Promise((ok, no) => { const e = document.createElement('link'); e.rel = 'stylesheet'; e.href = '/extra.css'; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+  return xP = Promise.all([js('cunoscute.js').then(() => js('extra.js')), css]).then(() => { XI = window.LADA_EXTRA(XT); }).catch(e => { xP = null; throw e; });
+}
+function extra(fn, ...a) {
+  if (XI) return XI[fn](...a);
+  const h0 = location.hash; if (fn !== 'potrivire') app.innerHTML = `<div class="ldg" role="status" aria-label="${_t('Se încarcă')}"><span></span><span></span><span></span></div>`;
+  extraLoad().then(() => { if (location.hash === h0) XI[fn](...a); }, () => { if (location.hash !== h0) return; if (fn === 'potrivire') return toast(_t('Nu am putut încărca datele. Ești online?')); app.innerHTML = `<div class="ldg err"><p>${_t('Nu am putut încărca datele. Ești online?')}</p><button class="btn pri" data-act="retry">${_t('Încearcă din nou')}</button></div>`; });
+}
+function cateDupaCont() { // „Câte din 10” făcut înainte de cont: bifele aleg acum lada
+  let j = null; try { j = JSON.parse(localStorage.getItem('lada-cate') || 'null'); localStorage.removeItem('lada-cate'); } catch (e) {}
+  if (!USER || !j || !Array.isArray(j.ids) || Date.now() - j.t > 14 * 864e5) return;
+  const ids = j.ids.filter(id => typeof id === 'string' && ITEM[id] && !done(id)); if (!ids.length) return;
+  XT.stiute(ids); toast(_n(ids.length, 'Albumul din „Câte din 10” e bifat', 'Cele {n} albume din „Câte din 10” sunt bifate', 'Cele {n} de albume din „Câte din 10” sunt bifate')); refresh();
+}
+const HX10 = ['kendrick-lamar', 'drake', 'travis-scott', 'eminem', 'kanye-west', 'yeat', 'playboi-carti', 'future'];
+function homeX() { // rândul de sub titlu: pentru vizitatori „Câte din 10”, pentru toți piesa zilei și restul
+  const nou = !Object.keys(S.checks).length, l = [['#/zi', '#ffd84c', _t('Piesa zilei'), _t('Ghicește-o din câteva secunde. Mâine e alta.')], nou ? ['#/harta', '#b09bff', _t('Harta colaborărilor'), _t('Cine a cântat cu cine.')] : ['#/duel', '#ff6a9a', _t('Duel de albume'), _t('Alegi între două. Iese tier list-ul tău.')], ['#/trasee', '#ff9a3c', _t('Trasee'), _t('Liste scurte, cu un disc de aur la capăt.')]];
+  return `${nou ? `<section class="hx10"><div><h2>${_t('Câte din 10 ai ascultat?')}</h2><p>${_t('Alege un artist și atinge albumele pe care le știi. Durează 20 de secunde, fără cont.')}</p></div><div class="hxa">${HX10.filter(k => A[k]).map(k => `<a href="#/cate/${k}" style="--c:${A[k].color}">${aThumb(A[k], 160)}<b>${esc(A[k].name)}</b></a>`).join('')}<a href="#/cate" class="tot"><i>+</i><b>${_t('Toți artiștii')}</b></a></div></section>` : ''}<div class="hx3">${l.map(([h, c, t, d]) => `<a href="${h}" style="--c:${c}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`;
 }
 
 /* ---------- blind test ---------- */
@@ -2517,7 +2704,7 @@ function bAnswer(k) {
   let pts = 0;
   if (ok) { G.streak++; pts = Math.round((100 + 900 * (1 - el / 25000)) * (1 + Math.min(G.streak - 1, 5) * .1)); G.score += pts; G.best = Math.max(G.best, G.streak); }
   else G.streak = 0;
-  G.res.push({ p: R.p, t: R.t, ok, pts });
+  G.res.push({ p: R.p, t: R.t, ok, pts, el });
   $$('.bo').forEach((b, i) => { b.disabled = true; if (R.opts[i].ok) b.classList.add('good'); else if (i === k) b.classList.add('bad'); });
   const d = $('#bDisc'); d.classList.remove('spin'); d.innerHTML = `<span class="lbl">${cover(p, 300)}</span>`;
   $('#bScore').textContent = G.score.toLocaleString(LOC);
@@ -2531,9 +2718,9 @@ function bEnd() {
   const c = G.res.filter(r => r.ok).length;
   const B = S.blind = S.blind || {};
   const rec = G.score > (B.best || 0);
-  B.best = Math.max(B.best || 0, G.score); B.games = (B.games || 0) + 1; B.correct = (B.correct || 0) + c; B.streakBest = Math.max(B.streakBest || 0, G.best);
+  B.best = Math.max(B.best || 0, G.score); B.games = (B.games || 0) + 1; B.correct = (B.correct || 0) + c; B.fast = (B.fast || 0) + G.res.filter(r => r.ok && r.el < 3000).length; B.streakBest = Math.max(B.streakBest || 0, G.best);
   save();
-  setTimeout(() => { if (!USER && SB) app.insertAdjacentHTML('afterbegin', gnote(_t('Ca să-ți păstrezi recordul și să deblochezi insignele de blind test, ai nevoie de cont.'))); });
+  setTimeout(() => { if (!USER && SB) app.insertAdjacentHTML('afterbegin', gnote(_t('Ca să-ți păstrezi recordul și să iei discurile de blind test, ai nevoie de cont.'))); });
   app.innerHTML = `<section class="bgame"><h1 class="pt">${rec ? _t('Record nou!') : _t('Gata jocul')}</h1>
     <div class="kpis"><div class="kpi"><b>${G.score.toLocaleString(LOC)}</b><span>${_t('puncte')}${rec ? ' · ' + _t('record') : ''}</span></div><div class="kpi"><b>${c}/${G.res.length}</b><span>${_t('răspunsuri corecte')}</span></div><div class="kpi"><b>${G.best}</b><span>${_t('cea mai lungă serie')}</span></div><div class="kpi"><b>${(B.best).toLocaleString(LOC)}</b><span>${_t('recordul tău')}</span></div></div>
     <div class="rows">${G.res.map((r, i) => { const p = ITEM[r.p]; return `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color};grid-template-columns:28px 48px 1fr auto"><span class="rk" style="font:20px var(--disp);color:var(--dim)">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 120))}" alt="" data-fb="${esc(p.id)}">` : `<span class="ph">${gen(p)}</span>`}<div class="rt"><b>${esc(p.tr[r.t][0])}</b><span>${esc(p.t)} · ${esc(A[p.a].name)}</span></div><span class="yr" style="color:${r.ok ? 'var(--ok)' : 'var(--bad)'}">${r.ok ? '+' + r.pts : '✗'}</span></div>`; }).join('')}</div>
@@ -2615,6 +2802,8 @@ document.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (e.key === ' ' && !$('#player').hidden) { e.preventDefault(); au.paused ? au.play() : au.pause(); return; }
   if (layer.innerHTML && k !== '?') return;
+  if (XT.tasta && XT.tasta(e)) return;
+  if (k === 'j') { location.hash = '#/joaca'; return; }
   if (G && document.body.dataset.page === 'blind') { if (/^[1-4]$/.test(k)) return bAnswer(+k - 1); if (k === 'enter' && $('[data-act="bnext"]')) return bNext(); }
   if (document.body.dataset.page === 'al' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const b = $$('.alp-nav .nb')[e.key === 'ArrowLeft' ? 0 : 1] || null; const all = $$('.alp-nav .nb'); const tgt = all.find(x => x.textContent.includes(e.key === 'ArrowLeft' ? _t('Mai nou') : _t('Mai vechi'))); if (tgt) location.hash = tgt.getAttribute('href'); return; }
   if (k === '/') { e.preventDefault(); openSearch(); }
@@ -2624,7 +2813,7 @@ document.addEventListener('keydown', e => {
   else if (k === 't') location.hash = '#/top';
   else if (k === 'c') location.hash = '#/vs';
   else if (k === 'b') location.hash = '#/blind';
-  else if (k === 'i') location.hash = '#/insigne';
+  else if (k === 'd' || k === 'i') location.hash = '#/discuri';
   else if (k === 'a') openArtists();
   else if (k === 'l') toggleTheme();
   else if (k === '?') openHelp();
@@ -2663,7 +2852,7 @@ async function onUser(u, ev) {
     if ((ml === 'en' || ml === 'ro') && ml !== LANG) return setLang(ml, false);
     loadState(); if ($('.onb', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; }
     if (ev === 'SIGNED_IN') backGo();
-    await loadProfile(); route(); loadFriends(); await pull(true); checkBadges();
+    await loadProfile(); route(); loadFriends(); await pull(true); cateDupaCont(); checkBadges();
     if (!PROF && loadProfile.ok) openProfileEdit(true); else if (!was && ev === 'SIGNED_IN') toast(_t('Salut, {n}!', { n: me().name }));
   }
   else nav(document.body.dataset.page === 'a' ? view.artist : '');

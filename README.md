@@ -40,11 +40,12 @@ Most music sites put a community average next to every album and a wall of publi
 | 🏆 **Ranking and tier list** | Your own ranking by score and an S–D tier list with drag & drop. |
 | ⚔️ **Head to head** | Two artists side by side: how much you've heard, scores, hours, what they made together. |
 | 👂 **Blind test** | 30 seconds of a track and 4 options, filtered by artist, project type and era. |
-| 🏅 **Badges** | Bronze, silver, gold and diamond, plus a few secret ones. They unlock on their own. |
+| 💿 **Discs** | Every disc goes from vinyl to silver, gold, platinum and diamond as you listen: 12 for the whole crate, one per artist, one per listening path, plus a few secret ones. Disc Zero holds what you already knew, and each month presses its own disc out of what you played. |
+| 🎮 **Play** | Song of the day, album duels that build your tier list, how many of an artist's 10 best-known projects you've heard, listening paths and a map of who worked with whom. |
 | 📊 **Stats** | Progress per artist, hours month by month, score distribution, fun facts. |
 | ☁️ **Account and sync** | Email/password or Google. Progress syncs across laptop, phone and tablet, and works offline. |
-| 👤 **Profile** | Username, picture, bio, profile colour, favourite artist and album, an optional Instagram button, a showcase of 3 badges you pick, and a `/u/username` page showing only what you chose to share. |
-| 🤝 **Friends** | Friend requests with approval, a feed of what friends listened to, a leaderboard between friends. |
+| 👤 **Profile** | Username, picture, bio, profile colour, favourite artist and album, an optional Instagram button, a showcase of 3 discs you pick, and a `/u/username` page showing only what you chose to share. |
+| 🤝 **Friends** | Friend requests with approval, a feed of what friends listened to, a leaderboard between friends, and a match score with each of them. |
 | 🌍 **Two languages** | English and Romanian, picked from your browser and saved in your account. |
 | 🎄 **Themes by date** | The site dresses up on its own for Christmas and New Year's Eve, with more days of the year coming. |
 | 🔗 **Share cards** | A link preview for WhatsApp or Discord, plus Instagram post (4:5) and story (9:16) cards where you choose what goes on them. |
@@ -54,7 +55,7 @@ Most music sites put a community average next to every album and a wall of publi
 <div align="center">
 <img src="docs/acasa.png" width="49%" alt="Home page with your progress"> <img src="docs/artist.png" width="49%" alt="An artist's discography">
 <img src="docs/album.png" width="49%" alt="Album page with your score"> <img src="docs/statistici.png" width="49%" alt="Stats">
-<img src="docs/clasament.png" width="49%" alt="Tier list"> <img src="docs/insigne.png" width="49%" alt="Badges">
+<img src="docs/clasament.png" width="49%" alt="Tier list"> <img src="docs/discuri.png" width="49%" alt="Your discs">
 <img src="docs/blindtest.png" width="49%" alt="Blind test"> <img src="docs/comparatii.png" width="49%" alt="Head to head">
 <br><br>
 <img src="docs/telefon.png" width="100%" alt="On a phone: home, discography, album and profile">
@@ -94,8 +95,11 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 ├── public/                     everything the site serves (Vercel publishes only this folder, plus api/)
 │   ├── index.html              the app shell (Romanian)
 │   ├── en.html                 the same shell in English, served at /en (generated)
-│   ├── app.js                  the whole app (routing, lists, album, player, blind test, badges, account, social)
+│   ├── app.js                  the whole app (routing, lists, album, player, blind test, discs, account, social)
 │   ├── style.css               styles (dark and light theme, mobile, up to 2560×1440)
+│   ├── discuri.js              how every disc is drawn, plus the listening paths (also used by the share cards)
+│   ├── extra.js, extra.css     games, paths, collab map and friend match, loaded only when opened
+│   ├── cunoscute.js            hand-picked well-known songs and projects for the games
 │   ├── i18n/en.js              English interface texts (generated from tools/traduceri/interfata-en.json)
 │   ├── data.js                 discography index, loaded on every visit (generated)
 │   ├── date/                   tracklists and previews per artist, loaded on demand (generated)
@@ -140,6 +144,6 @@ The code is released under the MIT License (see `LICENSE`).
 <details>
 <summary><b>🇷🇴 Pe scurt, în română</b></summary>
 
-Lada cu discografii e trackerul tău pentru discografiile de hip-hop, rap și trap: bifezi ce ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne. Nu există note publice sau review-uri, deci nimeni nu te influențează și nimeni nu te judecă pentru ce asculți. Partea de comunitate e mică și opțională (prieteni, feed, clasament), iar ce arăți altora alegi tu. Momentan e pentru hip-hop, rap și trap; alte genuri vin cât mai curând. Un proiect-hobby românesc, făcut și actualizat de [Luca Zima](https://zimaluca.ro/).
+Lada cu discografii e trackerul tău pentru discografiile de hip-hop, rap și trap: bifezi ce ai ascultat, îți dai propriile note, vezi statistici, joci blind test și strângi discuri de aur. Nu există note publice sau review-uri, deci nimeni nu te influențează și nimeni nu te judecă pentru ce asculți. Partea de comunitate e mică și opțională (prieteni, feed, clasament), iar ce arăți altora alegi tu. Momentan e pentru hip-hop, rap și trap; alte genuri vin cât mai curând. Un proiect-hobby românesc, făcut și actualizat de [Luca Zima](https://zimaluca.ro/).
 
 </details>

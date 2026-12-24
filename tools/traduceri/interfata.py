@@ -1,6 +1,6 @@
 """Textele interfeței în engleză (meniuri, butoane, mesaje).
 
-  python interfata.py check  -> spune ce texte din app.js / index.html n-au încă engleză (și ce traduceri nu mai sunt folosite)
+  python interfata.py check  -> spune ce texte din app.js / extra.js / index.html n-au încă engleză (și ce traduceri nu mai sunt folosite)
   python interfata.py build  -> scrie public/i18n/en.js din interfata-en.json (apoi rulează gen_seo.py, ca să se refacă și en.html)
 
 Cum funcționează: în app.js fiecare text e scris în română într-un _t('...') sau _n(n, '...', '...', '...').
@@ -15,7 +15,7 @@ LIT = r"'((?:\\.|[^'\\])*)'"
 
 
 def keys():
-    src = open(os.path.join(WEB, 'app.js'), encoding='utf-8').read()
+    src = ''.join(open(os.path.join(WEB, f), encoding='utf-8').read() for f in ('app.js', 'extra.js'))
     idx = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
     cal = open(os.path.join(WEB, 'teme', 'calendar.js'), encoding='utf-8').read()
     out = []
@@ -27,10 +27,6 @@ def keys():
     for m in re.finditer(r"_n\([^,]+,\s*" + LIT + r"\s*,\s*" + LIT + r"(?:\s*,\s*" + LIT + r")?", src):
         for g in m.groups():
             if g is not None: add(g)
-    blk = src[src.index('const list = ['):src.index('].map(([id, ic2, t, d'):]  # insignele
-    for m in re.finditer(r"\['\w+', '[^']*', " + LIT + r", " + LIT, blk): add(m.group(1)); add(m.group(2))
-    blk = src[src.index('const BCATS = ['):]; blk = blk[:blk.index('\n')]
-    for m in re.finditer(r"\['\w+', " + LIT + r", " + LIT + r"\]", blk): add(m.group(1)); add(m.group(2))
     blk = src[src.index("${[[_t('/ sau Ctrl+K')"):]; blk = blk[:blk.index('.map(r =>')]  # scurtăturile
     for m in re.finditer(r"\[(?:_t\()?'[^']*'\)?, " + LIT + r"\]", blk): add(m.group(1))
     blk = src[src.index("_t({ ok: "):]; blk = blk[:blk.index('}[syncSt]')]

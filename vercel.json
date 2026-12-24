@@ -112,7 +112,7 @@
   ],
   "functions": {
     "api/og.js": {
-      "includeFiles": "{public/fonts/**,public/data.js}"
+      "includeFiles": "{public/fonts/**,public/data.js,public/discuri.js}"
     }
   }
 }
