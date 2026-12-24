@@ -216,7 +216,9 @@ function setCheck(id, patch) {
 const pct = it => { const c = st(it.id); const tot = c.total || it.n; return c.done && c.kept != null && tot ? c.kept / tot : null; };
 
 /* ---------- utilitare ---------- */
-const today = () => new Date().toISOString().slice(0, 10);
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // data locală; toISOString dă data UTC, adică ziua (sau luna) de dinainte în România
+const today = () => ymd(new Date());
+const YEAR = new Date().getFullYear(); // anul curent, pentru insigna „La zi” și filtrul de la blind test
 const fmtMin = m => m == null ? '' : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `${m} min`;
 const fmtSec = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
 const fmtDate = d => { if (!d) return ''; const [y, m, dd] = d.split('-'); return !dd ? y : LANG === 'en' ? `${MONTHS[+m - 1]} ${+dd}, ${y}` : `${+dd} ${MONTHS[+m - 1]} ${y}`; };
@@ -874,7 +876,7 @@ function renderStats() {
   const projDone = uq(L.artists.flatMap(a => a.projects.filter(p => done(p.id))));
   // lună de lună (ultimele 12 luni)
   const now = new Date(); const months = [];
-  for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ k: d.toISOString().slice(0, 7), l: MONTHS[d.getMonth()], y: d.getFullYear() }); }
+  for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ k: ymd(d).slice(0, 7), l: MONTHS[d.getMonth()], y: d.getFullYear() }); }
   const byM = {}; projDone.forEach(p => { const d = st(p.id).date; if (d) { const k = d.slice(0, 7); (byM[k] = byM[k] || []).push(p); } });
   const maxM = Math.max(1, ...months.map(m => (byM[m.k] || []).reduce((s, p) => s + (p.min || 0), 0)));
   const W = 720, H = 210, bw = W / 12;
@@ -2107,7 +2109,7 @@ function evHtml(e) {
     <a class="fev-cv" href="#/al/${esc(e.it.id)}">${cover(e.it, 160)}</a></div>`;
 }
 function lbRows() {
-  const now = new Date(), mk = now.toISOString().slice(0, 7), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const now = new Date(), mk = ymd(now).slice(0, 7), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
   return feedPeople().filter(p => p.prog).map(p => {
     const seen = new Set(); let n = 0, min = 0;
     for (const id in p.checks) {
@@ -2314,7 +2316,7 @@ function badgeList() {
   const B = S.blind || {}, M = S.meta || {};
   const ck = Object.entries(S.checks).filter(([id, c]) => c.done && ITEM[id]);
   const night = ck.filter(([, c]) => c.ts && new Date(c.ts).getHours() < 5).length;
-  const perDay = {}; ck.filter(([id, c]) => ITEM[id].kind === 'p' && (c.date || c.ts)).forEach(([, c]) => { const k = c.date || new Date(c.ts).toISOString().slice(0, 10); perDay[k] = (perDay[k] || 0) + 1; });
+  const perDay = {}; ck.filter(([id, c]) => ITEM[id].kind === 'p' && (c.date || c.ts)).forEach(([, c]) => { const k = c.date || ymd(new Date(c.ts)); perDay[k] = (perDay[k] || 0) + 1; });
   const binge = Math.max(0, ...Object.values(perDay));
   const perArt = Math.max(0, ...L.artists.map(a => a.projects.filter(p => done(p.id)).length));
   const tourist = L.artists.filter(a => a.projects.some(p => done(p.id))).length;
@@ -2339,7 +2341,7 @@ function badgeList() {
     ['sf200', '📻', 'Radio ambulant', '200 de single-uri și featuring-uri bifate', g.sd + g.fd, 200, 'sf', 3],
     ['sf500', '🛰️', 'Antena satelit', '500 de single-uri și featuring-uri bifate', g.sd + g.fd, 500, 'sf', 4],
     ['old', '🦕', 'Arheolog', 'Un proiect de dinainte de 2012', pd.filter(p => p.y < 2012).length, 1, 'expl', 2],
-    ['fresh', '📅', 'La zi', 'Toate proiectele din 2026 ale unui artist', L.artists.filter(a => { const n = a.projects.filter(p => p.y === 2026); return n.length && n.every(p => done(p.id)); }).length, 1, 'expl', 2],
+    ['fresh', '📅', 'La zi', 'Toate proiectele din {y} ale unui artist', L.artists.filter(a => { const n = a.projects.filter(p => p.y === YEAR); return n.length && n.every(p => done(p.id)); }).length, 1, 'expl', 2],
     ['tour', '🧳', 'Turistul', 'Câte un proiect de la fiecare din cei {n} artiști', tourist, L.artists.length, 'expl', 3],
     ['pick3', '🎲', 'Lasă soarta', 'Folosește „Alege-mi ce să ascult” de 3 ori', M.picks || 0, 3, 'expl', 1],
     ['vs', '⚔️', 'Duelist', 'Compară doi artiști', M.vs || 0, 1, 'expl', 1],
@@ -2351,7 +2353,7 @@ function badgeList() {
     ['night', '🦉', 'Bufnița', 'Ai bifat ceva între miezul nopții și 5 dimineața', night, 1, 'sec', 2, 1],
     ['binge', '🍿', 'Binge', '3 proiecte ascultate în aceeași zi', binge, 3, 'sec', 2, 1],
     ['loyal', '🫡', 'Fan devotat', '10 proiecte de la același artist', perArt, 10, 'sec', 3, 1],
-  ].map(([id, ic2, t, d, cur, max, cat, tier, secret]) => ({ id, ic: ic2, t: _t(t), d: _t(d, { n: L.artists.length }), cur: Math.min(cur, max), max, cat, tier, secret: !!secret }));
+  ].map(([id, ic2, t, d, cur, max, cat, tier, secret]) => ({ id, ic: ic2, t: _t(t), d: _t(d, { n: L.artists.length, y: YEAR }), cur: Math.min(cur, max), max, cat, tier, secret: !!secret }));
   L.artists.forEach(a => {
     const s = aStats(a);
     list.push({ id: 'half-' + a.key, ic: '🌗', t: _t('Jumătate din {a}', { a: a.name }), d: _t('50% din proiectele lui {a}', { a: a.name }), cur: Math.min(s.pd, Math.ceil(s.p / 2)), max: Math.ceil(s.p / 2), c: a.color, cat: 'art', a: a.key, tier: 2 });
@@ -2420,7 +2422,7 @@ function renderBadges() {
 const bau = new Audio(); bau.preload = 'auto'; bau.volume = typeof VOL === 'number' ? VOL : 1;
 let BL = { mode: 'album', easy: true, arts: null, rounds: 10, types: 'all', era: 'all' };
 const BTYPES = [['all', _t('Tot')], ['album', _t('Albume de studio')], ['mixtape', _t('Mixtape-uri')], ['ep', _t('EP-uri')], ['collab', _t('Colaborări')]];
-const BERAS = [['all', _t('Toți anii'), 0, 9999], ['new', '2024–2026', 2024, 9999], ['mid', '2020–2023', 2020, 2023], ['old', '2015–2019', 2015, 2019], ['og', _t('Înainte de 2015'), 0, 2014]];
+const BERAS = [['all', _t('Toți anii'), 0, 9999], ['new', '2024–' + YEAR, 2024, 9999], ['mid', '2020–2023', 2020, 2023], ['old', '2015–2019', 2015, 2019], ['og', _t('Înainte de 2015'), 0, 2014]];
 let G = null;
 function blindPool() {
   const arts = BL.arts || new Set(L.artists.map(a => a.key));
