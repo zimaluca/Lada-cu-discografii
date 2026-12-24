@@ -239,8 +239,15 @@ function gen(it) {
 function cover(it, n = 300) {
   return it.art ? `<img src="${esc(size(it.art, n))}" alt="" loading="lazy" decoding="async" data-fb="${esc(it.id)}">` : gen(it);
 }
+// Poza artistului: cea de profil de pe Spotify (a.img, linkul ținut la zi de tools/actualizari/lansari.py), altfel coperta celui mai nou proiect
+function artPic(a, n, attr = '') {
+  const p = a.projects.find(x => x.art), c = p ? size(p.art, n) : '';
+  if (a.img) return `<img src="${esc(a.img)}" alt="" ${attr} data-alt="${esc(c)}">`;
+  return p ? `<img src="${esc(c)}" alt="" ${attr} data-fb="${esc(p.id)}">` : '';
+}
 document.addEventListener('error', e => {
   const t = e.target;
+  if (t.tagName === 'IMG' && t.dataset.alt) { const c = t.dataset.alt; delete t.dataset.alt; t.src = c; return; } // poza artistului nu merge: coperta
   if (t.tagName === 'IMG' && t.dataset.fb && ITEM[t.dataset.fb]) {
     const w = document.createElement('span'); w.style.cssText = 'display:block;width:100%;height:100%';
     w.innerHTML = gen(ITEM[t.dataset.fb]); t.replaceWith(w);
@@ -348,8 +355,8 @@ function openArtists() {
   const r = $('#top').getBoundingClientRect();
   layer.innerHTML = `<div class="ovl mg"><div class="mega" style="top:${r.bottom + 6}px">
     <div class="mh"><input id="mq" placeholder="${_t('Caută un artist…')}" autocomplete="off"><span class="mc">${_n(L.artists.length, '{n} artist', '{n} artiști', '{n} de artiști')}</span></div>
-    <div class="mgrid">${L.artists.map((a, i) => { const s = aStats(a), p = a.projects.find(x => x.art); return `<a class="ma" href="#/a/${a.key}" data-n="${esc(a.name.toLowerCase())}" style="--c:${a.color}">
-      <span class="mi">${p ? `<img src="${esc(size(p.art, 160))}" alt="" data-fb="${esc(p.id)}">` : ''}</span>
+    <div class="mgrid">${L.artists.map((a, i) => { const s = aStats(a); return `<a class="ma" href="#/a/${a.key}" data-n="${esc(a.name.toLowerCase())}" style="--c:${a.color}">
+      <span class="mi">${artPic(a, 160, 'loading="lazy"')}</span>
       <span class="mt2"><b>${esc(a.name)}</b><span>${_t('{a}/{b} proiecte', { a: s.pd, b: s.p })} · ${s.avg != null ? Math.round(s.avg * 100) + '%' : '—'}</span><span class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></span></span>
       </a>`; }).join('')}</div></div></div>`;
   const o = $('.ovl', layer); o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); });
@@ -1358,7 +1365,7 @@ function coverColor(it, cb) {
 /* ---------- comparații ---------- */
 
 /* ---------- selector de artiști (popover) ---------- */
-function aThumb(a, n = 120) { const p = a.projects.find(x => x.art) ; return p ? `<img src="${esc(size(p.art, n))}" alt="" loading="lazy">` : `<i style="background:${a.color}"></i>`; }
+const aThumb = (a, n = 120) => artPic(a, n, 'loading="lazy"') || `<i style="background:${a.color}"></i>`;
 function artPop(anchor, opt) {
   document.querySelectorAll('.apop').forEach(x => x.remove());
   const multi = !!opt.multi, sel = opt.sel || new Set();

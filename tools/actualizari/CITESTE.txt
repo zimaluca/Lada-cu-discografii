@@ -19,6 +19,8 @@ Surse:
   GitHub -> Settings -> Secrets and variables -> Actions secretele SPOTIFY_CLIENT_ID și SPOTIFY_CLIENT_SECRET
   (din aplicația ta de pe developer.spotify.com; Spotify cere Premium pe contul care are aplicația).
   Fără Spotify, featuring-urile noi le adaugi cu Claude, ca până acum.
+  Tot de aici vine poza de profil a artiștilor: la fiecare rulare se verifică toți, iar unde poza s-a schimbat
+  se schimbă și pe site. Se ține doar linkul, poza rămâne pe serverele Spotify.
 
 stare.json:
   "automat": true   -> sare peste issue și pune direct pe site tot ce găsește

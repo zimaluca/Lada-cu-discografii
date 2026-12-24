@@ -16,7 +16,7 @@ function data() { // public/data.js (indexul site-ului): titluri, coperți, minu
   const L = lada();
   const A = {}, ITEM = {};
   for (const a of L.artists) {
-    A[a.key] = { name: a.name, color: a.color, art: (a.projects.find(p => p.art) || {}).art };
+    A[a.key] = { name: a.name, color: a.color, art: (a.projects.find(p => p.art) || {}).art, img: a.img };
     for (const [k, kind] of [['projects', 'p'], ['singles', 's'], ['features', 'f']])
       for (const it of a[k]) ITEM[it.id] = { t: it.t, a: a.key, art: it.art, min: it.min || 0, kind, y: it.y };
   }
@@ -71,7 +71,7 @@ export async function shareTree(p, fmt, inc, lang) {
   // poze în paralel
   const need = new Set();
   S.forEach(([t, v]) => { if (t === 't' || t === 'r') v.forEach(id => need.add(ITEM[id].art)); });
-  if (S.some(x => x[0] === 'f')) { if (A[p.fav_artist]) need.add(A[p.fav_artist].art); if (ITEM[p.fav_album]) need.add(ITEM[p.fav_album].art); }
+  if (S.some(x => x[0] === 'f')) { if (A[p.fav_artist]) { need.add(A[p.fav_artist].img); need.add(A[p.fav_artist].art); } if (ITEM[p.fav_album]) need.add(ITEM[p.fav_album].art); }
   const P = {}; await Promise.all([...need].filter(Boolean).map(async u => { P[u] = await pic(u); }));
   const av = await avatarData(p.avatar);
   const cov = (u, s, r = 18) => P[u] ? img(P[u], { width: s, height: s, borderRadius: r, objectFit: 'cover' }) : h('div', { width: s, height: s, borderRadius: r, background: '#22222a', display: 'flex' });
@@ -87,7 +87,7 @@ export async function shareTree(p, fmt, inc, lang) {
           h('div', { fontFamily: 'Anton', fontSize: 44 * k, lineHeight: 1.05, textTransform: 'uppercase', display: 'flex', marginTop: 6, overflow: 'hidden', maxHeight: 96 * k }, title.length > 26 ? title.slice(0, 25) + '…' : title),
           sub ? h('div', { fontSize: 22 * k, color: '#9a98a3', fontWeight: 800, display: 'flex', marginTop: 4 }, sub) : null));
       return h('div', { display: 'flex', flexDirection: story ? 'column' : 'row', gap: 20 * k },
-        fa ? tile(fa.art, true, T('ARTIST PREFERAT'), fa.name, null, fa.color) : null,
+        fa ? tile(P[fa.img] ? fa.img : fa.art, true, T('ARTIST PREFERAT'), fa.name, null, fa.color) : null,
         fl ? tile(fl.art, false, T('ALBUM PREFERAT'), fl.t, A[fl.a].name + ' · ' + fl.y, A[fl.a].color) : null); }
     if (t === 'b') return h('div', { display: 'flex', flexDirection: 'column' }, label(T('VITRINA')), h('div', { display: 'flex', gap: 22 * k }, v.map(b => h('div', { display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, padding: `${24 * k}px 12px`, borderRadius: 26, background: '#17171c', border: '2px solid #26262e' },
       h('div', { width: 128 * k, height: 128 * k, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: `linear-gradient(135deg, ${TIERC[b.tier][1]}, ${TIERC[b.tier][0]} 55%, ${TIERC[b.tier][1]})` },

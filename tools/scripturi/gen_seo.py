@@ -148,7 +148,7 @@ _lm = json.load(open(_LMF, encoding='utf-8')) if os.path.exists(_LMF) else {}
 LASTMOD = {}
 _first = not _lm   # prima rulare: toți pornesc de la data datelor, nu de la azi
 for _a in ARTS:
-    _h = hashlib.sha1(json.dumps(_a, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    _h = hashlib.sha1(json.dumps({k: v for k, v in _a.items() if k != 'img'}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
     _old = _lm.get(_a['key'])
     LASTMOD[_a['key']] = _old['d'] if _old and _old['h'] == _h else (BUILT_ISO if _first else TODAY)
     _lm[_a['key']] = {'h': _h, 'd': LASTMOD[_a['key']]}

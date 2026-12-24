@@ -6,7 +6,8 @@ Rulează singur din GitHub Actions (.github/workflows/lansari.yml):
 
 Surse:
   Apple Music (API-ul public iTunes, fără cheie): albume, EP-uri, mixtape-uri, single-uri, cu piese și preview-uri.
-  Spotify (opțional, doar dacă există secretele SPOTIFY_CLIENT_ID și SPOTIFY_CLIENT_SECRET): featuring-uri și link-uri Spotify.
+  Spotify (opțional, doar dacă există secretele SPOTIFY_CLIENT_ID și SPOTIFY_CLIENT_SECRET): featuring-uri, link-uri Spotify
+  și linkul pozei de profil a fiecărui artist.
 
 Starea (id-urile Apple ale artiștilor, ce ai respins, modul automat) stă în tools/actualizari/stare.json.
 Doar Python 3, fără pachete în plus.
@@ -409,12 +410,41 @@ def adauga(D, props, sp):
     return puse, erori
 
 
+def poze(sp, D):
+    """Poza de profil a fiecărui artist, prin API-ul oficial Spotify. Păstrăm doar linkul (câmpul „img”), nu și o copie
+    a pozei: termenii Spotify nu permit copii permanente. Se verifică la fiecare rulare, deci linkul e mereu cel de acum.
+    Fără poză sau dacă Spotify nu răspunde, site-ul arată coperta celui mai nou proiect, ca înainte."""
+    if not sp.tok: log('Poze artiști: sar peste, nu am Spotify.'); return 0
+    noi, la_rand = [], 0
+    for a in D['artists']:
+        if not a.get('sp'): continue
+        try:
+            im = [x for x in sp.get('artists/' + a['sp']).get('images') or [] if str(x.get('url', '')).startswith('https://i.scdn.co/image/')]
+            la_rand = 0
+        except Exception as e:
+            log(f"  {a['name']}: nu am putut verifica poza ({e})"); la_rand += 1
+            if la_rand >= 3: log('Poze artiști: Spotify nu răspunde, mai încerc la următoarea rulare.'); break
+            continue
+        # cea mai mică poză de cel puțin 300 px (de obicei cea de 320)
+        im.sort(key=lambda x: ((x.get('width') or 0) < 300, abs((x.get('width') or 0) - 320)))
+        url = im[0]['url'] if im else None
+        if url != a.get('img'):
+            if url: a['img'] = url
+            else: a.pop('img', None)
+            noi.append(a['name'])
+        time.sleep(.15)
+    log(f"Poze artiști: {len(noi)} schimbate" + (': ' + ', '.join(noi) if noi else '.'))
+    if noi: date_lada.save(D)
+    return len(noi)
+
+
 def cauta():
     st, D = stare(), date_lada.load()
     today = azi().isoformat()
     cutoff = (azi() - datetime.timedelta(days=ZILE)).isoformat()
     sp = Spotify()
     log(f'Caut lansări între {cutoff} și {today}. Spotify: {"da" if sp.tok else "nu"}. Mod automat: {st["automat"]}.')
+    poze(sp, D)
     deja = set()
     if not st['automat'] and os.environ.get('GITHUB_TOKEN'):
         for iss in gh(f'issues?state=open&labels={LABEL}&per_page=50'):
