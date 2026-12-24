@@ -5,7 +5,7 @@
   if (location.hostname !== 'ladacudiscografii.com') return; // nu și local sau pe preview
   var off = function () { try { return localStorage.getItem('lada-nenumarat') === '1'; } catch (e) { return false; } };
   if (off()) return;
-  var PAG = { al: 'album', gen: 'generatie', stats: 'statistici', top: 'top', vs: 'comparatii', discuri: 'discuri', insigne: 'discuri', prieteni: 'prieteni', u: 'profil', blind: 'blind-test', joaca: 'joaca', zi: 'piesa-zilei', duel: 'duel', cate: 'cate-din-10', trasee: 'trasee', harta: 'harta' };
+  var PAG = { al: 'album', gen: 'generatie', stats: 'statistici', top: 'top', vs: 'comparatii', discuri: 'discuri', insigne: 'discuri', prieteni: 'prieteni', u: 'profil', blind: 'blind-test', joaca: 'joaca', zi: 'piesa-zilei', duel: 'duel', trasee: 'trasee', harta: 'harta' };
   function pagina() {
     var p = location.pathname.replace(/\/+$/, '') || '/';
     if (/^\/u(\/|$)/.test(p)) return '/app/profil';

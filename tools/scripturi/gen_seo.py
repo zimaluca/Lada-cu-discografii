@@ -46,6 +46,16 @@ def size(u, n):
     return re.sub(r'\d+x\d+bb', f'{n}x{n}bb', u) if u else ''
 
 
+def poza(a, cov, n, cls='', extra='loading="lazy"'):
+    # poza artistului (linkul de profil Spotify din lada.json); fără ea, coperta. Coperta stă și ca fundal, dacă poza nu se mai încarcă
+    c = size(cov['art'], n) if cov and cov.get('art') else ''
+    src = a.get('img') or c
+    if not src: return ''
+    alt = a['name'] if a.get('img') else f"{cov['t']}, {a['name']}"
+    st = f' style="background:#16161b url({e(c)}) center/cover"' if a.get('img') and c else ''
+    return f'<img{cls} src="{e(src)}" alt="{e(alt)}" {extra} width="320" height="320"{st}>'
+
+
 def mmss(s):
     return f"{s // 60}:{s % 60:02d}" if s else ''
 
@@ -310,7 +320,7 @@ def artist_page(a, L):
     artist = {'@type': 'MusicGroup', '@id': f'{url}#artist', 'name': name,
               **({'alternateName': real} if real else {}),
               **({'foundingLocation': {'@type': 'Place', 'name': frm}} if frm else {}),
-              'genre': ['Hip hop', 'Rap', 'Trap'], 'url': url, 'image': img,
+              'genre': ['Hip hop', 'Rap', 'Trap'], 'url': url, 'image': a.get('img') or img,
               **({'description': tx(a, 'bio', L)} if tx(a, 'bio', L) else {}),
               **({'sameAs': [f"https://open.spotify.com/artist/{a['sp']}"]} if a.get('sp') and not a['sp'].startswith('http') else {}),
               'album': [mk_album(p) for p in P]}
@@ -334,7 +344,7 @@ def artist_page(a, L):
     h.append(f'''<main>
 <nav class="bc"><a href="{APP[L]}">{T['home']}</a> / <a href="{base}">{T['disc']}</a> / <span>{e(name)}</span></nav>
 <section class="hero">
-  {f'<img class="hcov" src="{e(size(latest["art"], 600))}" alt="{e(latest["t"])}, {e(name)}" width="300" height="300" fetchpriority="high">' if latest and latest.get('art') else ''}
+  {poza(a, latest, 600, ' class="hcov"', 'fetchpriority="high"')}
   <div><h1>{h1}</h1>
   <p class="real">{e(real or '')}{' · ' if real and frm else ''}{e(frm or '')}</p>
   <p class="sum">{e(summ)}</p>
@@ -476,7 +486,7 @@ def hub_page(L):
             P = sorted(a['projects'], key=year_sort, reverse=True)
             cov = next((p for p in P if p.get('art') and p['ty'] in ('album', 'mixtape')), None)
             h.append(f'''<a class="ac" href="{base}/{a['key']}" style="--c:{a.get('color') or '#5fd4ff'}">
-{f'<img src="{e(size(cov["art"], 300))}" alt="{e(cov["t"])}, {e(a["name"])}" loading="lazy" width="300" height="300">' if cov else ''}
+{poza(a, cov, 300)}
 <b>{e(a['name'])}</b><span>{len(a['projects'])} {T['proj']} · {len(a['singles'])} {T['sing']} · {len(a['features'])} feat.</span></a>''')
         h.append('</div></section>')
     h.append(about)

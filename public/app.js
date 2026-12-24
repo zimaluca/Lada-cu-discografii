@@ -313,7 +313,7 @@ function navFit() {
   void n.offsetWidth; hd.classList.remove('fit');
   if (hd.classList.contains('t5')) { const on = $('#nav .on'); if (on) n.scrollLeft = Math.max(0, on.offsetLeft - n.clientWidth / 2); }
 }
-const JOC = ['joaca', 'blind', 'zi', 'duel', 'cate', 'trasee', 'harta'];
+const JOC = ['joaca', 'blind', 'zi', 'duel', 'trasee', 'harta'];
 function nav(cur) {
   const ca = A[cur];
   $('#nav').innerHTML = `<a href="#/" class="${cur === 'home' ? 'on' : ''}">${_t('Acasă')}</a>
@@ -399,12 +399,11 @@ function route() {
 window.addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && USER && PROF && Date.now() - frT > 60000) loadFriends(); });
 function setTitle(h) {
-  const T = 'Lada cu discografii', P = { stats: _t('Statistici'), top: 'Top', vs: _t('Comparații'), discuri: _t('Discuri'), blind: _t('Blind test'), prieteni: _t('Prieteni'), joaca: _t('Joacă'), zi: _t('Piesa zilei'), duel: _t('Duel de albume'), cate: _t('Câte din 10'), trasee: _t('Trasee'), harta: _t('Harta colaborărilor') };
+  const T = 'Lada cu discografii', P = { stats: _t('Statistici'), top: 'Top', vs: _t('Comparații'), discuri: _t('Discuri'), blind: _t('Blind test'), prieteni: _t('Prieteni'), joaca: _t('Joacă'), zi: _t('Piesa zilei'), duel: _t('Duel de albume'), trasee: _t('Trasee'), harta: _t('Harta colaborărilor') };
   let t = T + _t(': discografii rap complete, bifate album cu album');
   if (h[0] === 'a' && A[h[1]]) t = `${_t('{a}: discografie completă', { a: A[h[1]].name })} | ${T}`;
   else if (h[0] === 'al') { const it = ITEM[decodeURIComponent(h[1] || '')]; if (it) t = `${it.t} – ${A[it.a].name} | ${T}`; }
   else if (h[0] === 'gen') { const g = GENS.find(x => x[0] === +h[1]); if (g) t = `${_t('Artiști rap din {g}', { g: g[1].toLowerCase() })} | ${T}`; }
-  else if (h[0] === 'cate' && A[h[1]]) t = `${_t('Câte din 10: {a}', { a: A[h[1]].name })} | ${T}`;
   else if (P[h[0]]) t = `${P[h[0]]} | ${T}`;
   else if (h[0] === 'u') return;
   document.title = t;
@@ -2374,11 +2373,11 @@ function dGet(id, X) { // tot ce trebuie ca să desenez un disc: nivel, progres,
     return { id, k, key, name: d[1], unit: d[2], th: d[3], cur, l, f: l > 4 ? 1 : Math.max(0, Math.min(1, (cur - p) / (d[3][l] - p))), art: LD.ART[d[4]], g: d[5], c: '#ffd84c' }; }
   if (k === 'a') { const a = A[key], q = X.art[key]; if (!a || !q) return null; const l = dLv('a-' + key, q.now);
     const [n, t] = l < 1 ? [0, 1] : l < 2 ? [q.c, Math.ceil(q.core / 2)] : l < 3 ? [q.c, q.core] : l < 4 ? [q.m, Math.ceil(q.main * .75)] : [q.t, q.all];
-    return { id, k, key, name: a.name, l, f: l > 4 ? 1 : Math.min(1, n / Math.max(1, t)), art: LD.own(a.name, a.color), q, c: a.color }; }
+    return { id, k, key, name: a.name, l, f: l > 4 ? 1 : Math.min(1, n / Math.max(1, t)), art: LD.own(a.name, a.color, a.key), q, c: a.color }; }
   if (k === 't') { const t = LD.TRASEE.find(x => x[0] === key); if (!t) return null; const n = t[6].filter(done).length, g = n === t[6].length, l = dLv('t-' + key, g ? 3 : 0);
-    return { id, k, key, name: LANG === 'en' ? t[2] : t[1], l, f: l > 2 ? 1 : n / t[6].length, art: LD.own(t[1], t[5]), n, nt: t[6].length, c: t[5] }; }
+    return { id, k, key, name: LANG === 'en' ? t[2] : t[1], l, f: l > 2 ? 1 : n / t[6].length, art: LD.own(t[1], t[5], 't-' + t[0]), n, nt: t[6].length, c: t[5] }; }
   if (k === 'm') { const L2 = /^(zero|\d{4}-\d\d)$/.test(key) && X.pr[key]; if (!L2 || !L2.length) return null; const T = LD.topArt(L2), top = A[T[0]], now = key === (today() > LD.ZERO_PANA ? today().slice(0, 7) : 'zero');
-    return { id, k, key, name: key === 'zero' ? _t('Discul zero') : luna(key), l: 1, f: 1, press: [L2.map(x => [x[0], x[1]]), LD.bazaPresei(key), 'p' + key + (L2[0] || [])[3]], art: LD.own(top.name, top.color), top: T, n: L2.length, np: L2.filter(x => ITEM[x[3]].kind === 'p').length, now, c: top.color }; }
+    return { id, k, key, name: key === 'zero' ? _t('Discul zero') : luna(key), l: 1, f: 1, press: [L2.map(x => [x[0], x[1]]), LD.bazaPresei(key), 'p' + key + (L2[0] || [])[3]], art: LD.own(top.name, top.color, top.key), top: T, n: L2.length, np: L2.filter(x => ITEM[x[3]].kind === 'p').length, now, c: top.color }; }
   const s = DSEC.find(x => x[0] === key); if (!s) return null; const on = X.sec[key] || !!dUnl('s-' + key, 1);
   return { id, k, key, name: s[1], unit: s[2], hint: s[3], l: on ? 1 : 0, f: 1, art: LD.ART[key], c: '#c08cff' };
 }
@@ -2509,7 +2508,7 @@ function dStage(o, X) {
   box.innerHTML = `<div class="dflip"><div class="dfin ${dB ? 'b' : ''}"><div class="dbig" id="dbig" style="--k:${k}"><div class="drot">${LD.disc({ l: Math.max(1, o.l), art: o.art, f, press: o.press || null, k, sh: 0, ring: dRing(o.name.toUpperCase(), jos.toUpperCase()) })}</div><svg class="dlux" viewBox="0 0 200 200" ${o.press ? 'opacity=".5"' : ''} aria-hidden="true"><use href="#sh${Math.max(1, o.l)}"/></svg><svg class="darm" viewBox="0 0 100 100" aria-hidden="true"><path d="M97 1L${ax + 3} ${ay - 6}L${ax} ${ay}"/><circle cx="97" cy="1" r="4"/><circle class="ac" cx="${ax}" cy="${ay}" r="1.8"/></svg></div>
     <div class="dsv"><h3>${esc(o.name)}</h3><small>${_t('Fața B')}</small><ol>${B}</ol></div></div></div>
     <div class="dinf"><span class="dnv" style="--c:${o.k === 'd' ? 'var(--ac)' : o.c}">${dName(o)}</span><h2>${esc(o.name)}</h2>${I}
-      <div class="dbt">${pl ? `<button class="btn pri" data-dp="play">${ic.play} ${_t('Pune acul')}</button>` : ''}${o.k === 'a' ? `<a class="btn" href="#/a/${o.key}">${_t('Discografia')}</a>` : o.k === 't' ? `<a class="btn" href="#/trasee/${o.key}">${_t('Vezi albumele')}</a>` : ''}${B ? `<button class="btn" data-dp="b">${dB ? _t('Fața A') : _t('Fața B')}</button>` : ''}${o.l && USER && PROF ? `<button class="btn" data-dp="st">${_t('Card de story')}</button>` : ''}</div>${pl ? `<p class="dpl">${_t('Acul cântă din {t}.', { t: `<a href="#/al/${esc(pl.id)}">${esc(pl.t)}</a>` })}</p>` : ''}</div>`;
+      <div class="dbt">${pl ? `<button class="btn pri" data-dp="play">${ic.play} ${_t('Pune acul')}</button>` : ''}${o.k === 'a' ? `<a class="btn" href="#/a/${o.key}">${_t('Discografia')}</a>` : o.k === 't' ? `<a class="btn" href="#/trasee/${o.key}">${_t('Vezi albumele')}</a>` : ''}${B ? `<button class="btn" data-dp="b">${dB ? _t('Fața A') : _t('Fața B')}</button>` : ''}${o.l && USER && PROF ? `<button class="btn" data-dp="st">${_t('Card de story')}</button>` : ''}</div>${pl ? `<p class="dpl">${_t('Acul cântă din {t}.', { t: `<a href="#/al/${esc(pl.id)}">${esc(pl.t)}</a>` })}</p>` : ''}${o.k === 'a' && LD.ETI[o.key] ? `<p class="dpl det"><b>${_t('Pe etichetă:')}</b> ${esc(LD.ETI[o.key][LANG === 'en' ? 1 : 0])}</p>` : ''}</div>`;
   box.onclick = e => {
     const b = e.target.closest('[data-dp]'); if (!b) return;
     if (b.dataset.dp === 'play') { if (nowId === pl.id && !au.paused) return au.pause(); dVel = 6; return playItem(pl.id, Math.max(0, (pl.tr || []).findIndex(t => t[2]))); }
@@ -2575,7 +2574,7 @@ function dBurst() {
 
 /* ---------- Joacă, trasee, hartă, potrivire (public/extra.js, încărcat doar când e nevoie) ---------- */
 const XT = {
-  get S() { return S; }, get USER() { return USER; }, get VOL() { return VOL; }, en: LANG === 'en', L, A, ITEM, app, layer, $, $$, _t, _n, esc, cover, aThumb, ic, CK, uq, done, st, pct, today, fmtDate, fmtN, fmtMin, toast, confetti, loadA, unlockAudio, LD, dSvg, dDefs, hasPv, dCore, okCol, LOC, au, accent, save, openLayer,
+  get S() { return S; }, get USER() { return USER; }, get VOL() { return VOL; }, en: LANG === 'en', L, A, ITEM, app, layer, $, $$, _t, _n, esc, cover, aThumb, ic, CK, uq, done, st, pct, today, fmtDate, fmtN, fmtMin, toast, confetti, loadA, unlockAudio, LD, dSvg, dDefs, hasPv, dCore, okCol, LOC, au, accent, save, openLayer, coverColor, size,
   stiute(ids) { ids.forEach(id => { if (ITEM[id] && !done(id)) setCheck(id, { done: true, date: null }); }); },
   puneTier(T) { for (const id in T) S.tiers[CK(id)] = T[id]; save(); },
   cont(why) { onboarding('up', why); },
@@ -2593,16 +2592,10 @@ function extra(fn, ...a) {
   const h0 = location.hash; if (fn !== 'potrivire') app.innerHTML = `<div class="ldg" role="status" aria-label="${_t('Se încarcă')}"><span></span><span></span><span></span></div>`;
   extraLoad().then(() => { if (location.hash === h0) XI[fn](...a); }, () => { if (location.hash !== h0) return; if (fn === 'potrivire') return toast(_t('Nu am putut încărca datele. Ești online?')); app.innerHTML = `<div class="ldg err"><p>${_t('Nu am putut încărca datele. Ești online?')}</p><button class="btn pri" data-act="retry">${_t('Încearcă din nou')}</button></div>`; });
 }
-function cateDupaCont() { // „Câte din 10” făcut înainte de cont: bifele aleg acum lada
-  let j = null; try { j = JSON.parse(localStorage.getItem('lada-cate') || 'null'); localStorage.removeItem('lada-cate'); } catch (e) {}
-  if (!USER || !j || !Array.isArray(j.ids) || Date.now() - j.t > 14 * 864e5) return;
-  const ids = j.ids.filter(id => typeof id === 'string' && ITEM[id] && !done(id)); if (!ids.length) return;
-  XT.stiute(ids); toast(_n(ids.length, 'Albumul din „Câte din 10” e bifat', 'Cele {n} albume din „Câte din 10” sunt bifate', 'Cele {n} de albume din „Câte din 10” sunt bifate')); refresh();
-}
-const HX10 = ['kendrick-lamar', 'drake', 'travis-scott', 'eminem', 'kanye-west', 'yeat', 'playboi-carti', 'future'];
-function homeX() { // rândul de sub titlu: pentru vizitatori „Câte din 10”, pentru toți piesa zilei și restul
-  const nou = !Object.keys(S.checks).length, l = [['#/zi', '#ffd84c', _t('Piesa zilei'), _t('Ghicește-o din câteva secunde. Mâine e alta.')], nou ? ['#/harta', '#b09bff', _t('Harta colaborărilor'), _t('Cine a cântat cu cine.')] : ['#/duel', '#ff6a9a', _t('Duel de albume'), _t('Alegi între două. Iese tier list-ul tău.')], ['#/trasee', '#ff9a3c', _t('Trasee'), _t('Liste scurte, cu un disc de aur la capăt.')]];
-  return `${nou ? `<section class="hx10"><div><h2>${_t('Câte din 10 ai ascultat?')}</h2><p>${_t('Alege un artist și atinge albumele pe care le știi. Durează 20 de secunde, fără cont.')}</p></div><div class="hxa">${HX10.filter(k => A[k]).map(k => `<a href="#/cate/${k}" style="--c:${A[k].color}">${aThumb(A[k], 160)}<b>${esc(A[k].name)}</b></a>`).join('')}<a href="#/cate" class="tot"><i>+</i><b>${_t('Toți artiștii')}</b></a></div></section>` : ''}<div class="hx3">${l.map(([h, c, t, d]) => `<a href="${h}" style="--c:${c}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`;
+function homeX() { // rândul de sub titlu: piesa zilei, un joc și traseul început (sau lista de trasee)
+  const nou = !Object.keys(S.checks).length, T = LD.TRASEE.map(t => [t, t[6].filter(done).length]).filter(x => x[1] && x[1] < x[0][6].length).sort((x, y) => y[1] / y[0][6].length - x[1] / x[0][6].length)[0], u = T && ITEM[T[0][6].find(id => !done(id))];
+  const l = [['#/zi', '#ffd84c', _t('Piesa zilei'), _t('Ghicește-o din câteva secunde. Mâine e alta.')], nou ? ['#/blind', '#7ee08a', _t('Blind test'), _t('30 de secunde, 4 variante.')] : ['#/duel', '#ff6a9a', _t('Duel de albume'), _t('Alegi între două. Iese tier list-ul tău.')], u ? ['#/trasee/' + T[0][0], T[0][5], esc(LANG === 'en' ? T[0][2] : T[0][1]), _t('{a} din {b}. Urmează {t}.', { a: T[1], b: T[0][6].length, t: esc(u.t) })] : ['#/trasee', '#ff9a3c', _t('Trasee'), _t('Liste scurte, cu un disc de aur la capăt.')]];
+  return `<div class="hx3">${l.map(([h, c, t, d]) => `<a href="${h}" style="--c:${c}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`;
 }
 
 /* ---------- blind test ---------- */
@@ -2852,7 +2845,7 @@ async function onUser(u, ev) {
     if ((ml === 'en' || ml === 'ro') && ml !== LANG) return setLang(ml, false);
     loadState(); if ($('.onb', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; }
     if (ev === 'SIGNED_IN') backGo();
-    await loadProfile(); route(); loadFriends(); await pull(true); cateDupaCont(); checkBadges();
+    await loadProfile(); route(); loadFriends(); await pull(true); checkBadges();
     if (!PROF && loadProfile.ok) openProfileEdit(true); else if (!was && ev === 'SIGNED_IN') toast(_t('Salut, {n}!', { n: me().name }));
   }
   else nav(document.body.dataset.page === 'a' ? view.artist : '');

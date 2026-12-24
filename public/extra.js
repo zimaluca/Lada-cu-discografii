@@ -1,8 +1,8 @@
-/* Lada cu discografii: Joacă (Câte din 10, Piesa zilei, Duel, Trasee, Harta) și „Cât vă potriviți”.
+/* Lada cu discografii: Joacă (Piesa zilei, Duel, Trasee), Harta și „Cât vă potriviți”.
    Se încarcă doar când intri pe una din paginile astea. Primește din app.js tot ce folosește, prin X; X.S e progresul curent. */
 window.LADA_EXTRA = X => {
   const { L, A, ITEM, app, layer, $, $$, _t, _n, esc, cover, aThumb, ic, CK, uq, done, st, pct, today, fmtDate, fmtN, toast, confetti, loadA, unlockAudio, LD, dSvg, dDefs, hasPv, dCore, okCol, LOC, en } = X;
-  const H = window.LADA_HIT || {}, TOP = window.LADA_TOP || {}, ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; };
+  const H = window.LADA_HIT || {}, DE = window.LADA_DE || {}, ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; };
   const nk = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s*[([](feat|with|ft)\.?[^)\]]*[)\]]/g, '').replace(/[^a-z0-9*]+/g, '');
   const link = h => `${location.origin}${en ? '/en' : '/'}${h}`;
   const head = (t, p, sus) => `<a class="xback" href="${sus || '#/joaca'}">← ${sus ? _t('Înapoi') : _t('Joacă')}</a><h1 class="pt">${t}</h1><p class="xd">${p}</p>`;
@@ -16,54 +16,9 @@ window.LADA_EXTRA = X => {
     app.innerHTML = `<section class="xp"><h1 class="pt">${_t('Joacă')}</h1><p class="xd">${_t('Jocuri scurte cu artiștii din ladă. Fără serii de pierdut și fără clasament public.')}</p><div class="xg">
       ${c('#/zi', '#ffd84c', _t('Piesa zilei'), _t('Șase încercări, o secundă la început. Aceeași piesă pentru toată lumea.'), z.gata ? (z.ok ? _t('Ai ghicit-o pe cea de azi') : _t('Ai jucat-o pe cea de azi')) : _t('Piesa de azi te așteaptă'))}
       ${c('#/blind', '#7ee08a', _t('Blind test'), _t('30 de secunde dintr-o piesă și 4 variante. Cu cât răspunzi mai repede, cu atât iei mai mult.'), (X.S.blind || {}).best ? _t('Recordul tău: {n}', { n: fmtN(X.S.blind.best) }) : _t('Încă n-ai jucat'))}
-      ${c('#/duel', '#ff6a9a', _t('Duel de albume'), _t('Două coperți, alegi una. La final ai tier list-ul gata făcut.'), _t('Doar pentru tine'))}
-      ${c('#/cate', '#5fd4ff', _t('Câte din 10'), _t('Alegi un artist și vezi câte din cele mai cunoscute 10 proiecte ale lui ai ascultat.'), _t('Merge și fără cont'))}
+      ${c('#/duel', '#ff6a9a', _t('Duel de albume'), _t('Două albume intră în ring, tu alegi câștigătorul. La final ai podiumul și tier list-ul.'), _t('Doar pentru tine'))}
       ${c('#/trasee', '#ff9a3c', _t('Trasee'), _t('Liste scurte de albume, cu un disc de aur la capăt.'), _t('{a} din {b} terminate', { a: gata, b: T.length }))}
-      ${c('#/harta', '#b09bff', _t('Harta colaborărilor'), _t('Cine a cântat cu cine, pe o singură hartă.'), _n(L.artists.length, '{n} artist', '{n} artiști', '{n} de artiști'))}
     </div></section>`;
-  }
-
-  /* ---------- câte din 10 ---------- */
-  const zece = k => { const l = (TOP[k] || '').split(' ').map(x => ITEM[k + '-p-' + x] || ITEM[x]).filter(Boolean); return l.length ? l : dCore(A[k]).core.slice(0, 10); };
-  function cate(k) {
-    if (!A[k]) {
-      const av = L.artists.filter(a => zece(a.key).length >= 5);
-      app.innerHTML = `<section class="xp">${head(_t('Câte din 10 ai ascultat?'), _t('Alege un artist. Îți arăt cele mai cunoscute proiecte ale lui, iar tu le atingi pe cele pe care le știi.'))}<div class="xa">${av.map(a => `<a href="#/cate/${a.key}" style="--c:${a.color}">${aThumb(a, 160)}<b>${esc(a.name)}</b></a>`).join('')}</div></section>`; return;
-    }
-    const a = A[k], P = zece(k), n = P.length, sel = new Set(P.filter(p => done(p.id)).map(p => p.id)); X.accent(a.color);
-    app.innerHTML = `<section class="xp" style="--c:${a.color}">${head(_t('Câte din {n} ai ascultat?', { n }), _t('{a}: atinge coperțile pe care le-ai ascultat cap-coadă.', { a: `<b>${esc(a.name)}</b>` }), '#/cate')}
-      <div class="xz">${P.map(p => `<button data-z="${esc(p.id)}" aria-pressed="${sel.has(p.id)}">${cover(p, 300)}<i>${ic.check || '✓'}</i><b>${esc(p.t)}</b><small>${p.y}</small></button>`).join('')}</div>
-      <div class="xbar"><span id="zn"></span><button class="btn pri" id="zg">${_t('Gata')}</button></div><div id="zr"></div></section>`;
-    const cnt = () => { $('#zn').innerHTML = _t('<b>{a}</b> din {b}', { a: sel.size, b: n }); }; cnt();
-    $('.xz').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; const id = b.dataset.z; sel.has(id) ? sel.delete(id) : sel.add(id); b.setAttribute('aria-pressed', sel.has(id)); cnt(); $('#zr').innerHTML = ''; };
-    $('#zg').onclick = () => {
-      const s = sel.size, r = s / n, lv = s === n ? 5 : r >= .8 ? 4 : r >= .6 ? 3 : r >= .3 ? 2 : s ? 1 : 0;
-      const v = s === n ? _t('Le știi pe toate. Respect.') : r >= .8 ? _t('Aproape tot. Ești fan, nu te mai ascunde.') : r >= .6 ? _t('Știi bine ce asculți.') : r >= .3 ? _t('Ai prins baza. Mai ai ce descoperi.') : s ? _t('Abia ai început. Urmează partea bună.') : _t('Niciunul? Atunci ai noroc: le asculți pe toate prima dată.');
-      const nou = [...sel].filter(id => !done(id)), miss = P.filter(p => !sel.has(p.id));
-      dDefs();
-      $('#zr').innerHTML = `<div class="xr">${dSvg({ l: lv, art: LD.own(a.name, a.color), f: 1 })}<div><h2>${s}/${n}</h2><p>${v}</p>${miss.length ? `<p class="xd">${_t('Începe cu {t}.', { t: `<a href="#/al/${esc(miss[0].id)}">${esc(miss[0].t)}</a>` })}</p>` : ''}
-        <div class="dbt">${nou.length ? `<button class="btn pri" data-zk="save">${X.USER ? _n(nou.length, 'Bifează-l în ladă', 'Bifează-le în ladă', 'Bifează-le în ladă') : _t('Păstrează-le în lada mea')}</button>` : ''}<button class="btn" data-zk="card">${_t('Card de story')}</button><button class="btn" data-zk="send">${_t('Trimite unui prieten')}</button></div>
-        ${nou.length && !X.USER ? `<p class="xd">${_t('Îți faci cont gratuit și le găsești deja bifate.')}</p>` : ''}</div></div>`;
-      $('#zr').scrollIntoView({ behavior: 'smooth', block: 'center' }); if (r >= .6) confetti(innerWidth / 2, innerHeight / 2, a.color);
-      $('#zr').onclick = e => {
-        const b = e.target.closest('[data-zk]'); if (!b) return;
-        if (b.dataset.zk === 'send') return send(_t('Am ascultat {a} din {b} proiecte de la {c}. Tu câte?', { a: s, b: n, c: a.name }), link('#/cate/' + k));
-        if (b.dataset.zk === 'card') return cardCate(a, s, n, lv);
-        if (X.USER) { X.stiute(nou); b.remove(); toast(_n(nou.length, 'Bifat, fără dată. E în Discul zero.', '{n} bifate, fără dată. Sunt în Discul zero.', '{n} de bifate, fără dată. Sunt în Discul zero.')); return; }
-        ls('lada-cate', { ids: nou, t: Date.now() }); X.cont(_n(nou.length, 'Fă-ți cont și albumul e deja bifat.', 'Fă-ți cont și cele {n} albume sunt deja bifate.', 'Fă-ți cont și cele {n} de albume sunt deja bifate.'));
-      };
-    };
-  }
-  async function cardCate(a, s, n, lv) { // cardul se desenează în browser, ca să meargă și fără cont
-    const W = 1080, Hh = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const c = cv.getContext('2d');
-    c.fillStyle = '#0b0b0d'; c.fillRect(0, 0, W, Hh); const g = c.createRadialGradient(W / 2, 760, 60, W / 2, 760, 900); g.addColorStop(0, a.color + '70'); g.addColorStop(1, a.color + '00'); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
-    try { await Promise.all([document.fonts.load('100px Anton'), document.fonts.load('800 40px Manrope')]); } catch (e) {}
-    const im = new Image(); im.width = im.height = 860; const svg = LD.disc({ l: Math.max(1, lv), art: LD.own(a.name, a.color), f: 1, k: .6 }).replace('<svg ', '<svg width="860" height="860" ');
-    await new Promise(r => { im.onload = im.onerror = r; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }); try { c.drawImage(im, 110, 330, 860, 860); } catch (e) {}
-    const tx = (t, y, f, col, max) => { c.font = f; c.fillStyle = col; c.textAlign = 'center'; let z = parseFloat(/(\d+)px/.exec(f)[1]); while (c.measureText(t).width > (max || 940) && z > 24) { z -= 4; c.font = f.replace(/\d+px/, z + 'px'); } c.fillText(t, W / 2, y); };
-    tx('LADA CU DISCOGRAFII', 210, '44px Anton', '#f1efe9'); tx(`${s}/${n}`, 1450, '230px Anton', '#f1efe9'); tx(a.name.toUpperCase(), 1570, '92px Anton', okCol(a.color) || '#ffd84c'); tx(_t('Tu câte ai ascultat?'), 1660, '500 44px Manrope', '#c9c7cf'); tx('ladacudiscografii.com', 1770, '800 40px Manrope', '#f1efe9');
-    const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) return toast(_t('Nu am putut face cardul'));
-    X.arataCard(blob, `lada-${a.key}-${s}-din-${n}.png`, _t('Câte din {n}: {a}', { n, a: a.name }), a.color, link('#/cate/' + a.key));
   }
 
   /* ---------- piesa zilei ---------- */
@@ -124,49 +79,104 @@ window.LADA_EXTRA = X => {
     if (D && D.on) return dRund();
     const mine = uq(L.artists.flatMap(a => a.projects)).filter(p => p.ty !== 'other' && done(p.id)), per = L.artists.map(a => [a, uq(a.projects.filter(p => p.ty !== 'other' && done(p.id)))]).filter(x => x[1].length >= 4).sort((x, y) => y[1].length - x[1].length);
     X.accent('#ff6a9a');
-    app.innerHTML = `<section class="xp">${head(_t('Duel de albume'), _t('Îți arăt câte două albume și îl alegi pe cel mai bun. După câteva duele ai ordinea ta și un tier list propus. Nu îl vede nimeni decât dacă vrei tu.'))}
-      ${mine.length < 4 ? `<div class="pempty"><b>${_t('Îți trebuie măcar 4 proiecte bifate')}</b><p>${_t('Bifează ce ai ascultat și întoarce-te.')}</p><a class="btn pri" href="#/cate">${_t('Bifează repede')}</a></div>` : `<div class="xa"><a href="#" data-du="*" style="--c:#ff6a9a"><span class="xs">${mine.slice(0, 4).map(p => cover(p, 100)).join('')}</span><b>${_t('Un amestec')}</b><small>${Math.min(12, mine.length)}</small></a>${per.map(([a, l]) => `<a href="#" data-du="${a.key}" style="--c:${a.color}">${aThumb(a, 160)}<b>${esc(a.name)}</b><small>${Math.min(16, l.length)}</small></a>`).join('')}</div>`}</section>`;
-    app.onclick = e => { const b = e.target.closest('[data-du]'); if (!b) return; e.preventDefault(); const k = b.dataset.du; let l = k === '*' ? mine.slice().sort((x, y) => !!X.S.tiers[CK(x.id)] - !!X.S.tiers[CK(y.id)] || Math.random() - .5).slice(0, 12) : per.find(x => x[0].key === k)[1].slice().sort(() => Math.random() - .5).slice(0, 16); D = { on: 1, k, ord: [l[0]], rest: l.slice(1), lo: 0, hi: 1, n: 0, ist: [] }; dRund(); };
+    app.innerHTML = `<section class="xp">${head(_t('Duel de albume'), _t('Două albume în ring, tu alegi câștigătorul. După câteva dueluri ai podiumul, ordinea ta și un tier list propus. Dă sunetul mai tare.'))}
+      ${mine.length < 4 ? `<div class="pempty"><b>${_t('Îți trebuie măcar 4 proiecte bifate')}</b><p>${_t('Bifează ce ai ascultat și întoarce-te.')}</p><button class="btn pri" data-act="artists">${_t('Alege un artist')}</button></div>` : `<div class="xa"><a href="#" data-du="*" style="--c:#ff6a9a"><span class="xs">${mine.slice(0, 4).map(p => cover(p, 100)).join('')}</span><b>${_t('Un amestec')}</b><small>${_n(Math.min(10, mine.length), '{n} album', '{n} albume', '{n} de albume')}</small></a>${per.map(([a, l]) => `<a href="#" data-du="${a.key}" style="--c:${a.color}">${aThumb(a, 160)}<b>${esc(a.name)}</b><small>${_n(Math.min(10, l.length), '{n} album', '{n} albume', '{n} de albume')}</small></a>`).join('')}</div>`}</section>`;
+    app.onclick = e => { const b = e.target.closest('[data-du]'); if (!b) return; e.preventDefault(); const k = b.dataset.du; let l = k === '*' ? mine.slice().sort((x, y) => !!X.S.tiers[CK(x.id)] - !!X.S.tiers[CK(y.id)] || Math.random() - .5).slice(0, 10) : per.find(x => x[0].key === k)[1].slice().sort(() => Math.random() - .5).slice(0, 10); D = { on: 1, k, ord: [l[0]], rest: l.slice(1), lo: 0, hi: 1, n: 0, ist: [] }; dRund(); };
   }
-  function dRund() { // inserare binară: puține duele și o ordine completă
+  /* sunetele duelului sunt făcute pe loc cu Web Audio, deci nu se descarcă nimic */
+  let AC = null, OUT = null, mut = !!ls('lada-fara-sunet');
+  const son = (() => {
+    const ctx = () => { if (mut) return null; try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); OUT = AC.createDynamicsCompressor(); OUT.connect(AC.destination); } if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; } };
+    const vol = v => v * Math.min(1, .25 + (X.VOL ?? 1) * .75);
+    const ton = (f0, f1, d, v, t = 0, tip = 'sine') => { const c = ctx(); if (!c) return; const o = c.createOscillator(), g = c.createGain(), a = c.currentTime + t; o.type = tip; o.frequency.setValueAtTime(f0, a); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), a + d); g.gain.setValueAtTime(.0001, a); g.gain.exponentialRampToValueAtTime(vol(v), a + .008); g.gain.exponentialRampToValueAtTime(.0001, a + d); o.connect(g).connect(OUT); o.start(a); o.stop(a + d + .02); };
+    const zg = (f0, f1, d, v, t = 0, q = 1.2) => { const c = ctx(); if (!c) return; const n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = Math.random() * 2 - 1; const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), a = c.currentTime + t; s.buffer = b; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, a); f.frequency.exponentialRampToValueAtTime(f1, a + d); g.gain.setValueAtTime(vol(v), a); g.gain.exponentialRampToValueAtTime(.0001, a + d); s.connect(f).connect(g).connect(OUT); s.start(a); };
+    return {
+      intra() { zg(300, 2400, .22, .16); ton(110, 42, .3, .5, .2); zg(900, 200, .12, .2, .2); },
+      lovitura(p) { ton(190, 45, .22, .7); zg(2600, 500, .1, .35); const b = 392 * Math.pow(2, p); [1, 1.25, 1.5].forEach((m, i) => ton(b * m, b * m, .22, .12, .08 + i * .06, 'triangle')); },
+      inapoi() { ton(300, 520, .14, .15, 0, 'triangle'); },
+      tobe() { for (let i = 0; i < 26; i++) zg(1500, 700, .06, .1 + i * .008, i * .05, .8); },
+      loc(i) { ton(160, 50, .25, .6); [523, 659, 784].slice(0, i).forEach((f, k) => ton(f, f, .35, .12, k * .05, 'triangle')); },
+      final() { ton(140, 40, .5, .8); zg(5000, 1500, 1.1, .16, 0, .5); [523, 659, 784, 1047].forEach((f, k) => { ton(f, f, 1.1, .13, k * .07, 'triangle'); ton(f / 2, f / 2, 1.1, .06, k * .07, 'sawtooth'); }); }
+    };
+  })();
+  const linist = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const sunB = () => `<button class="btn sm" data-dk="sunet" aria-pressed="${!mut}">${mut ? _t('Sunet: oprit') : _t('Sunet: pornit')}</button>`;
+  const sunet = b => { mut = !mut; ls('lada-fara-sunet', mut ? 1 : 0); b.textContent = mut ? _t('Sunet: oprit') : _t('Sunet: pornit'); b.setAttribute('aria-pressed', !mut); if (!mut) son.inapoi(); };
+  function dRund(back) { // inserare binară: puține dueluri și o ordine completă
     if (!D.rest.length) return dGata();
-    const a = D.rest[0], m = (D.lo + D.hi) >> 1, b = D.ord[m], fl = D.n % 2, P = fl ? [b, a] : [a, b], tot = D.ord.length + D.rest.length;
-    app.innerHTML = `<section class="xp xdu">${`<div class="bhud"><span>${_t('Așezate: {a} din {b}', { a: D.ord.length, b: tot })}</span><span>${D.ist.length ? `<button class="btn sm" data-dk="undo">${_t('Înapoi')}</button> ` : ''}<button class="btn sm" data-dk="quit">${_t('Ieși')}</button></span></div>`}
-      <h1>${_t('Care e mai bun?')}</h1><div class="xvs">${P.map((p, i) => `<button data-dv="${i}" style="--c:${A[p.a].color}">${cover(p, 600)}<b>${esc(p.t)}</b><span>${esc(A[p.a].name)} · ${p.y}</span></button>`).join(`<i>${_t('sau')}</i>`)}</div><p class="xd tst">${_t('Merge și cu săgețile stânga și dreapta.')}</p></section>`;
+    const a = D.rest[0], m = (D.lo + D.hi) >> 1, b = D.ord[m], P = D.n % 2 ? [b, a] : [a, b], tot = D.ord.length + D.rest.length, fin = D.rest.length === 1; let gata = false;
+    const lat = (p, i) => `<div class="dl ${i ? 'dr' : ''}" style="--c:${A[p.a].color}"><button class="dc" data-dv="${i}">${cover(p, 600)}<b>${esc(p.t)}</b><span>${esc(A[p.a].name)} · ${p.y}</span></button>${hasPv(p) ? `<button class="btn sm dpv" data-play="${esc(p.id)}">${ic.play} ${_t('Ascultă')}</button>` : ''}</div>`;
+    app.innerHTML = `<section class="xp xdu"><div class="bhud"><span>${fin ? _t('Ultimul album') : _t('Albumul {a} din {b}', { a: D.ord.length + 1, b: tot })}</span><span>${D.ist.length ? `<button class="btn sm" data-dk="undo">${_t('Înapoi')}</button> ` : ''}${sunB()} <button class="btn sm" data-dk="quit">${_t('Ieși')}</button></span></div>
+      <div class="becuri" aria-hidden="true">${Array.from({ length: tot }, (_, i) => `<i class="${i < D.ord.length ? 'on' : i === D.ord.length ? 'cur' : ''}"></i>`).join('')}</div>
+      <div class="arena ${back ? 'fara' : ''}" id="dring"><u class="rf r1"></u><u class="rf r2"></u>${lat(P[0], 0)}<em class="vs"><span>VS</span></em>${lat(P[1], 1)}</div>
+      <h1>${_t('Care e mai bun?')}</h1><p class="xd tst">${_t('Merge și cu săgețile stânga și dreapta.')}</p></section>`;
+    const R = $('#dring'); R.style.setProperty('--l', A[P[0].a].color); R.style.setProperty('--r', A[P[1].a].color);
+    P.forEach((p, i) => X.coverColor(p, c => { if (c && R.isConnected) { R.style.setProperty(i ? '--r' : '--l', c); $$('.dl', R)[i].style.setProperty('--c', c); } }));
+    if (!back) son.intra(); [P[0], P[1]].concat(D.rest.slice(1, 2)).forEach(p => { if (p.art) new Image().src = X.size(p.art, 600); });
     app.onclick = e => {
-      const q = e.target.closest('[data-dk]'); if (q) { if (q.dataset.dk === 'quit') { D = null; return duel(); } D = D.ist.pop(); return dRund(); }
-      const v = e.target.closest('[data-dv]'); if (!v) return; const w = P[+v.dataset.dv];
+      const q = e.target.closest('[data-dk]');
+      if (q) { const k = q.dataset.dk; if (k === 'sunet') return sunet(q); if (gata) return; if (k === 'quit') { D = null; return duel(); } son.inapoi(); D = D.ist.pop(); return dRund(true); }
+      const v = e.target.closest('[data-dv]'); if (!v || gata) return; gata = true; const i = +v.dataset.dv, w = P[i], c = getComputedStyle(v.parentNode).getPropertyValue('--c').trim();
       const ist = [...D.ist, { ...D, ord: D.ord.slice(), rest: D.rest.slice() }]; D = { ...D, ist, n: D.n + 1 };
       if (w === a) D.hi = m; else D.lo = m + 1;
       if (D.lo >= D.hi) { D.ord = D.ord.slice(); D.ord.splice(D.lo, 0, a); D.rest = D.rest.slice(1); D.lo = 0; D.hi = D.ord.length; }
-      dRund();
+      X.au.pause(); son.lovitura(D.ord.length / tot); const L2 = $$('.dl', R); L2[i].classList.add('win'); L2[1 - i].classList.add('out'); R.classList.add('gata');
+      if (!linist()) { const z = v.getBoundingClientRect(); confetti(z.left + z.width / 2, z.top + z.width / 2, okCol(c) || '#ffd84c'); }
+      const h0 = location.hash, n0 = D.n; setTimeout(() => { if (location.hash === h0 && D && D.on && D.n === n0) dRund(); }, linist() ? 150 : 780);
     };
   }
   X.tasta = e => { if (location.hash.startsWith('#/duel') && D && D.on && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const b = $(`[data-dv="${e.key === 'ArrowLeft' ? 0 : 1}"]`); if (b) { b.click(); return true; } } };
   function dGata() {
-    const l = D.ord, n = l.length, T = {}, prag = [.15, .4, .7, .9, 1]; l.forEach((p, i) => { T[p.id] = TI[prag.findIndex(x => (i + .5) / n <= x)]; }); D.on = 0;
-    const are = l.filter(p => X.S.tiers[CK(p.id)] && X.S.tiers[CK(p.id)] !== T[p.id]).length;
-    app.innerHTML = `<section class="xp">${head(_t('Ordinea ta'), _t('Apasă pe literă ca să schimbi tier-ul, apoi pune-le în tier list.'), '#/duel')}
-      <ol class="xo">${l.map((p, i) => `<li style="--c:${A[p.a].color}"><em>${i + 1}</em>${cover(p, 100)}<a href="#/al/${esc(p.id)}"><b>${esc(p.t)}</b><span>${esc(A[p.a].name)} · ${p.y}</span></a><button class="xt t${T[p.id]}" data-xt="${esc(p.id)}" aria-label="${_t('Schimbă tier-ul')}">${T[p.id]}</button></li>`).join('')}</ol>
-      <div class="dbt"><button class="btn pri" data-dk="put">${_t('Pune-le în tier list')}</button><button class="btn" data-dk="nou">${_t('Alt duel')}</button></div>${are ? `<p class="xd">${_n(are, 'Un album are deja alt tier și va fi schimbat.', '{n} albume au deja alt tier și vor fi schimbate.', '{n} de albume au deja alt tier și vor fi schimbate.')}</p>` : ''}</section>`;
+    const l = D.ord, n = l.length, T = {}, prag = [.15, .4, .7, .9, 1], k0 = D.k, top = l.slice(0, 3); l.forEach((p, i) => { T[p.id] = TI[prag.findIndex(x => (i + .5) / n <= x)]; }); D.on = 0;
+    const are = l.filter(p => X.S.tiers[CK(p.id)] && X.S.tiers[CK(p.id)] !== T[p.id]).length, tit = k0 === '*' ? _t('Podiumul tău') : _t('Podiumul tău: {a}', { a: esc(A[k0].name) });
+    app.innerHTML = `<section class="xp xdu xpod"><div class="bhud"><a class="xback" href="#/joaca">← ${_t('Joacă')}</a><span>${sunB()}</span></div><h1>${tit}</h1>
+      <div class="arena pod" id="dpod" style="--l:${A[top[0].a].color};--r:#ffd84c"><u class="rf r1"></u><u class="rf r2"></u>${[1, 0, 2].filter(i => top[i]).map(i => `<div class="pl p${i + 1}" data-pl="${i}"><i class="raze"></i>${cover(top[i], 600)}<b>${esc(top[i].t)}</b><em>${i + 1}</em></div>`).join('')}</div>
+      <div class="dbt"><button class="btn pri" data-dk="put">${_t('Pune-le în tier list')}</button><button class="btn" data-dk="card">${_t('Card de story')}</button><button class="btn" data-dk="nou">${_t('Alt duel')}</button></div>
+      ${are ? `<p class="xd">${_n(are, 'Un album are deja alt tier și va fi schimbat.', '{n} albume au deja alt tier și vor fi schimbate.', '{n} de albume au deja alt tier și vor fi schimbate.')}</p>` : ''}
+      <h2 class="sec">${_t('Ordinea ta')}</h2><p class="xd">${_t('Apasă pe literă ca să schimbi tier-ul, apoi pune-le în tier list.')}</p>
+      <ol class="xo">${l.map((p, i) => `<li style="--c:${A[p.a].color}"><em>${i + 1}</em>${cover(p, 100)}<a href="#/al/${esc(p.id)}"><b>${esc(p.t)}</b><span>${esc(A[p.a].name)} · ${p.y}</span></a><button class="xt t${T[p.id]}" data-xt="${esc(p.id)}" aria-label="${_t('Schimbă tier-ul')}">${T[p.id]}</button></li>`).join('')}</ol></section>`;
+    window.scrollTo({ top: 0 });
+    const h0 = location.hash, arata = i => { const e = $(`#dpod [data-pl="${i}"]`); if (e && location.hash === h0) e.classList.add('on'); return !!e; };
+    if (linist()) [2, 1, 0].forEach(arata);
+    else { son.tobe(); setTimeout(() => { if (arata(2)) son.loc(1); }, 500); setTimeout(() => { if (arata(1)) son.loc(2); }, 1000); setTimeout(() => { if (arata(0)) { son.final(); const z = $('#dpod .p1').getBoundingClientRect(); [0, 260, 520].forEach((t, i) => setTimeout(() => location.hash === h0 && confetti(z.left + z.width * (.2 + i * .3), z.top + 40, ['#ffd84c', okCol(A[top[0].a].color) || '#ff6a9a', '#ffffff'][i]), t)); } }, 1700); }
     app.onclick = e => {
       const t = e.target.closest('[data-xt]'); if (t) { const id = t.dataset.xt; T[id] = TI[(TI.indexOf(T[id]) + 1) % 5]; t.textContent = T[id]; t.className = 'xt t' + T[id]; return; }
-      const b = e.target.closest('[data-dk]'); if (!b) return; if (b.dataset.dk === 'nou') { D = null; return duel(); }
+      const b = e.target.closest('[data-dk]'); if (!b) return; const k = b.dataset.dk; if (k === 'sunet') return sunet(b); if (k === 'nou') { D = null; return duel(); } if (k === 'card') return cardPod(top, k0);
       X.puneTier(T); D = null; toast(_t('Tier list actualizat')); location.hash = '#/top/tier';
     };
+  }
+  async function cardPod(top, k0) { // podiumul ca imagine 9:16, desenată în browser
+    const W = 1080, Hh = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const c = cv.getContext('2d'), col = okCol(k0 === '*' ? '#ff6a9a' : A[k0].color) || '#ff6a9a';
+    c.fillStyle = '#0b0b0d'; c.fillRect(0, 0, W, Hh);
+    for (const [x, u] of [[180, .32], [900, -.32]]) { c.save(); c.translate(x, -60); c.rotate(-u); const g = c.createLinearGradient(0, 0, 0, 1700); g.addColorStop(0, col + 'aa'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.beginPath(); c.moveTo(-30, 0); c.lineTo(30, 0); c.lineTo(420, 1700); c.lineTo(-420, 1700); c.fill(); c.restore(); }
+    try { await Promise.all([document.fonts.load('100px Anton'), document.fonts.load('800 40px Manrope')]); } catch (e) {}
+    const im = await Promise.all(top.map(p => new Promise(r => { if (!p.art) return r(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = X.size(p.art, 600); })));
+    const tx = (t, x, y, px, f, col2, max) => { let z = px; c.font = f.replace('#', z); c.fillStyle = col2; c.textAlign = 'center'; while (c.measureText(t).width > max && z > 22) { z -= 3; c.font = f.replace('#', z); } c.fillText(t, x, y); }, AN = '#px Anton', MA = '800 #px Manrope';
+    const cop = (i, x, y, s) => { c.save(); c.shadowColor = '#000c'; c.shadowBlur = 50; c.shadowOffsetY = 18; c.fillStyle = '#26262e'; c.beginPath(); c.roundRect(x, y, s, s, 26); c.fill(); c.shadowColor = 'transparent'; c.clip(); if (im[i]) c.drawImage(im[i], x, y, s, s); c.restore(); };
+    tx('LADA CU DISCOGRAFII', 540, 200, 44, AN, '#f1efe9', 900); tx(_t('Podiumul meu').toUpperCase(), 540, 345, 112, AN, '#ffd84c', 960); if (k0 !== '*') tx(A[k0].name.toUpperCase(), 540, 425, 58, AN, '#f1efe9', 900);
+    cop(0, 260, 500, 560); tx('1', 540, 1168, 96, AN, '#ffd84c', 200); tx(top[0].t, 540, 1236, 50, MA, '#f1efe9', 940);
+    if (top[1]) { cop(1, 110, 1300, 260); tx('2', 460, 1405, 84, AN, '#dfe6ee', 100); tx(top[1].t, 240, 1612, 34, MA, '#f1efe9', 400); }
+    if (top[2]) { cop(2, 710, 1300, 260); tx('3', 630, 1405, 84, AN, '#e0a56b', 100); tx(top[2].t, 840, 1612, 34, MA, '#f1efe9', 400); }
+    tx('ladacudiscografii.com', 540, 1770, 40, MA, '#f1efe9', 900);
+    let blob = null; try { blob = await new Promise(r => cv.toBlob(r, 'image/png')); } catch (e) {} if (!blob) return toast(_t('Nu am putut face cardul'));
+    X.arataCard(blob, `lada-podium-${k0 === '*' ? 'mix' : k0}.png`, k0 === '*' ? _t('Podiumul meu') : `${_t('Podiumul meu')}: ${A[k0].name}`, col, link('#/duel'));
   }
 
   /* ---------- trasee ---------- */
   function trasee(id) {
     const e1 = en ? 1 : 0, T = LD.TRASEE, one = T.find(t => t[0] === id); dDefs(); X.accent(one ? one[5] : '#ff9a3c');
-    const ds = t => { const n = t[6].filter(done).length, g = n === t[6].length; return dSvg({ l: g ? 3 : n ? 1 : 0, art: LD.own(t[1], t[5]), f: g ? 1 : n / t[6].length }); };
-    if (!one) { app.innerHTML = `<section class="xp">${head(_t('Trasee'), _t('Asculți albumele din listă, în ordine sau cum vrei, și la capăt iei un disc de aur. Se pun și cele pe care le știi deja.'))}<div class="xl">${T.map(t => { const n = t[6].filter(done).length; return `<a href="#/trasee/${t[0]}" style="--c:${t[5]}">${ds(t)}<span><b>${esc(t[1 + e1])}</b><small>${esc(t[3 + e1])}</small><i><u style="width:${n / t[6].length * 100}%"></u></i><small>${_t('{a} din {b}', { a: n, b: t[6].length })}</small></span></a>`; }).join('')}</div></section>`; return; }
-    const P = one[6].map(i => ITEM[i]).filter(Boolean), n = P.filter(p => done(p.id)).length, urm = P.find(p => !done(p.id)), min = P.filter(p => !done(p.id)).reduce((s, p) => s + (p.min || 0), 0);
-    app.innerHTML = `<section class="xp" style="--c:${one[5]}">${head(esc(one[1 + e1]), esc(one[3 + e1]), '#/trasee')}<div class="xt0">${ds(one)}<div><h2>${n}/${P.length}</h2><p class="xd">${urm ? _t('Urmează {t}. Ți-au rămas {h}.', { t: `<a href="#/al/${esc(urm.id)}">${esc(urm.t)}</a>`, h: X.fmtMin(min) }) : _t('Gata traseul. Discul de aur e pe raft.')}</p>${urm ? '' : `<a class="btn pri" href="#/discuri/t-${one[0]}">${_t('Vezi discul')}</a>`}</div></div>
-      <ol class="xo xtr">${P.map((p, i) => `<li class="${done(p.id) ? 'gata' : ''}" style="--c:${A[p.a].color}"><em>${done(p.id) ? '✓' : i + 1}</em>${cover(p, 200)}<a href="#/al/${esc(p.id)}"><b>${esc(p.t)}</b><span>${esc(A[p.a].name)} · ${p.y}${p.min ? ' · ' + X.fmtMin(p.min) : ''}</span></a>${hasPv(p) ? `<button class="ib" data-play="${esc(p.id)}" aria-label="${_t('Ascultă')}">${ic.play}</button>` : ''}</li>`).join('')}</ol></section>`;
+    const ds = t => { const n = t[6].filter(done).length, g = n === t[6].length; return dSvg({ l: g ? 3 : 1, art: LD.own(t[1], t[5], 't-' + t[0]), f: g ? 1 : n / t[6].length }); };
+    if (!one) {
+      const O = T.map(t => [t, t[6].filter(done).length]).sort((a, b) => (b[1] > 0 && b[1] < b[0][6].length) - (a[1] > 0 && a[1] < a[0][6].length));
+      app.innerHTML = `<section class="xp">${head(_t('Trasee'), _t('Asculți albumele din listă, în ordine sau cum vrei, și la capăt iei un disc de aur. Se pun și cele pe care le știi deja.'))}<div class="xl">${O.map(([t, n]) => { const g = n === t[6].length, m = t[6].map(i => ITEM[i]).filter(p => p && !done(p.id)).reduce((s, p) => s + (p.min || 0), 0); return `<a href="#/trasee/${t[0]}" style="--c:${t[5]}" class="${g ? 'gata' : ''}">${ds(t)}<span><b>${esc(t[1 + e1])}</b><small>${esc(t[3 + e1])}</small></span><div class="xc6">${t[6].map(i => ITEM[i]).filter(Boolean).map(p => `<i class="${done(p.id) ? 'on' : ''}">${cover(p, 100)}</i>`).join('')}</div><small class="xst">${g ? _t('Terminat') : n ? _t('{a} din {b}, mai ai {h}', { a: n, b: t[6].length, h: X.fmtMin(m) }) : _n(t[6].length, '{n} album, {h}', '{n} albume, {h}', '{n} de albume, {h}').replace('{h}', X.fmtMin(m))}</small></a>`; }).join('')}</div></section>`; return;
+    }
+    const P = one[6].map(i => ITEM[i]).filter(Boolean), n = P.filter(p => done(p.id)).length, urm = P.find(p => !done(p.id)), min = P.filter(p => !done(p.id)).reduce((s, p) => s + (p.min || 0), 0), alt = T[(T.indexOf(one) + 1) % T.length];
+    app.innerHTML = `<section class="xp" style="--c:${one[5]}">${head(esc(one[1 + e1]), esc(one[3 + e1]), '#/trasee')}<div class="xt0">${ds(one)}<div><h2>${n}/${P.length}</h2><p class="xd">${urm ? n ? _t('Ți-au rămas {h} până la discul de aur.', { h: X.fmtMin(min) }) : _t('{h} de muzică și un disc de aur la capăt.', { h: X.fmtMin(min) }) : _t('Gata traseul. Discul de aur e pe raft.')}</p>${urm ? hasPv(urm) ? `<button class="btn pri" data-play="${esc(urm.id)}">${ic.play} ${n ? _t('Continuă cu {t}', { t: esc(urm.t) }) : _t('Începe cu {t}', { t: esc(urm.t) })}</button>` : '' : `<a class="btn pri" href="#/discuri/t-${one[0]}">${_t('Vezi discul')}</a>`}</div></div>
+      <ol class="drum">${P.map((p, i) => { const g = done(p.id), u = p === urm, d = DE[p.id]; return `<li class="${g ? 'gata' : u ? 'urm' : ''}"><em>${g ? '✓' : i + 1}</em><a href="#/al/${esc(p.id)}" class="dcv">${cover(p, 300)}</a><div>${u ? `<small class="ur">${_t('Urmează')}</small>` : ''}<a href="#/al/${esc(p.id)}"><b>${esc(p.t)}</b></a><span>${esc(A[p.a].name)} · ${p.y}${p.min ? ' · ' + X.fmtMin(p.min) : ''}</span>${d ? `<p>${esc(d[e1])}</p>` : ''}</div>${hasPv(p) ? `<button class="ib" data-play="${esc(p.id)}" aria-label="${_t('Ascultă')}">${ic.play}</button>` : ''}</li>`; }).join('')}<li class="cap ${urm ? '' : 'gata'}"><em>★</em>${dSvg({ l: 3, art: LD.own(one[1], one[5], 't-' + one[0]), f: 1 })}<div><b>${_t('Discul de aur')}</b><span>${urm ? _t('Te așteaptă aici.') : _t('E al tău.')}</span></div></li></ol>
+      <p class="xd">${_t('Următorul traseu: {t}', { t: `<a href="#/trasee/${alt[0]}">${esc(alt[1 + e1])}</a>` })}</p></section>`;
   }
 
-  /* ---------- harta colaborărilor ---------- */
+  /* ---------- harta colaborărilor (pe bancă: merge doar pe linkul #/harta, până verificăm featuring-urile fiecărui artist) ---------- */
   let GR = null;
   function graf() {
     if (GR) return GR; const nm = Object.fromEntries(L.artists.map(a => [a.name.toLowerCase(), a.key])), E = {};
@@ -226,5 +236,5 @@ window.LADA_EXTRA = X => {
       <p class="d">${_n(C.length, 'Ați ascultat amândoi {n} proiect.', 'Ați ascultat amândoi {n} proiecte.', 'Ați ascultat amândoi {n} de proiecte.')}${cei.length ? ' ' + _t('Vă întâlniți la {a}.', { a: cei.map(k => esc(A[k].name)).join(', ') }) : ''}${gust == null ? ' ' + _t('Niciun scor în comun încă, deci am ținut cont doar de ce ați bifat.') : ''}</p>
       ${sS.length ? `<h3>${_t('Tier S la amândoi')}</h3>${rnd(sS)}` : ''}${bat ? `<h3>${_t('Aici vă certați')}</h3><p class="d">${_t('{t}: la tine {x}, la {n} {y}.', { t: `<a href="#/al/${esc(bat.p.id)}">${esc(bat.p.t)}</a>`, x: cum(bat.x), y: cum(bat.y), n: esc(P.name) })}</p>` : ''}${imp.length ? `<h3>${_t('De împrumutat de la {n}', { n: esc(P.name) })}</h3>${rnd(imp.map(x => x.p))}` : ''}</div>`, okCol(P.color) || '#5fd4ff');
   }
-  return { joaca, cate, zi, duel, trasee, harta, potrivire };
+  return { joaca, zi, duel, trasee, harta, potrivire };
 };

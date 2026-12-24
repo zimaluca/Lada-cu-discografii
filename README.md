@@ -40,8 +40,8 @@ Most music sites put a community average next to every album and a wall of publi
 | 🏆 **Ranking and tier list** | Your own ranking by score and an S–D tier list with drag & drop. |
 | ⚔️ **Head to head** | Two artists side by side: how much you've heard, scores, hours, what they made together. |
 | 👂 **Blind test** | 30 seconds of a track and 4 options, filtered by artist, project type and era. |
-| 💿 **Discs** | Every disc goes from vinyl to silver, gold, platinum and diamond as you listen: 12 for the whole crate, one per artist, one per listening path, plus a few secret ones. Disc Zero holds what you already knew, and each month presses its own disc out of what you played. |
-| 🎮 **Play** | Song of the day, album duels that build your tier list, how many of an artist's 10 best-known projects you've heard, listening paths and a map of who worked with whom. |
+| 💿 **Discs** | Every disc goes from vinyl to silver, gold, platinum and diamond as you listen: 12 for the whole crate, one per artist with its own drawing, one per listening path, plus a few secret ones. Disc Zero holds what you already knew, and each month presses its own disc out of what you played. |
+| 🎮 **Play** | Song of the day, a blind test, album duels in a ring that end in a podium and a tier list, and listening paths with a gold disc at the end. |
 | 📊 **Stats** | Progress per artist, hours month by month, score distribution, fun facts. |
 | ☁️ **Account and sync** | Email/password or Google. Progress syncs across laptop, phone and tablet, and works offline. |
 | 👤 **Profile** | Username, picture, bio, profile colour, favourite artist and album, an optional Instagram button, a showcase of 3 discs you pick, and a `/u/username` page showing only what you chose to share. |
@@ -98,8 +98,8 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 │   ├── app.js                  the whole app (routing, lists, album, player, blind test, discs, account, social)
 │   ├── style.css               styles (dark and light theme, mobile, up to 2560×1440)
 │   ├── discuri.js              how every disc is drawn, plus the listening paths (also used by the share cards)
-│   ├── extra.js, extra.css     games, paths, collab map and friend match, loaded only when opened
-│   ├── cunoscute.js            hand-picked well-known songs and projects for the games
+│   ├── extra.js, extra.css     games, paths and friend match, loaded only when opened
+│   ├── cunoscute.js            hand-picked well-known songs for the song of the day, and why each album is on its path
 │   ├── i18n/en.js              English interface texts (generated from tools/traduceri/interfata-en.json)
 │   ├── data.js                 discography index, loaded on every visit (generated)
 │   ├── date/                   tracklists and previews per artist, loaded on demand (generated)

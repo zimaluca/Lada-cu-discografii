@@ -33,14 +33,14 @@ export function disc(id, p, en) { // „d:colectia”, „a:yeat”, „m:zero�
   const [, k, key] = m, unl = p.unl || {}, L = ld(), e = en ? 1 : 0;
   let lv = 0; for (let i = 1; i <= 5; i++) if (unl[`d-${k === 'd' ? key : k + '-' + key}-${i}`]) lv = i;
   if (k === 'd') { if (!own(D, key) || !lv) return null; const d = D[key], n = d[4][lv - 1]; return { l: lv, art: L.ART[key], t: d[e], s: NIV[lv][e], x: n > 1 ? (en ? `${n}+ ${d[3]}` : `peste ${nr(n, d[2])}`) : d[2 + e], c: ['', '#8f8f9b', '#cfd6e2', '#ffd84c', '#a9c4e6', '#c9b6ff'][lv] }; }
-  if (k === 'a') { const a = lada().artists.find(x => x.key === key); if (!a || !lv) return null; return { l: lv, art: L.own(a.name, a.color), t: a.name, s: NIV[lv][e], x: lv > 4 ? (en ? 'the full discography' : 'discografia completă') : lv > 2 ? (en ? 'every studio album' : 'toate albumele de studio') : '', c: a.color }; }
-  if (k === 't') { const t = L.TRASEE.find(x => x[0] === key); if (!t || !lv) return null; return { l: lv, art: L.own(t[1], t[5]), t: t[1 + e], s: NIV[lv][e], x: en ? `${t[6].length} albums, front to back` : `${t[6].length} albume, cap-coadă`, c: t[5] }; }
+  if (k === 'a') { const a = lada().artists.find(x => x.key === key); if (!a || !lv) return null; return { l: lv, art: L.own(a.name, a.color, a.key), t: a.name, s: NIV[lv][e], x: lv > 4 ? (en ? 'the full discography' : 'discografia completă') : lv > 2 ? (en ? 'every studio album' : 'toate albumele de studio') : '', c: a.color }; }
+  if (k === 't') { const t = L.TRASEE.find(x => x[0] === key); if (!t || !lv) return null; return { l: lv, art: L.own(t[1], t[5], 't-' + t[0]), t: t[1 + e], s: NIV[lv][e], x: en ? `${t[6].length} albums, front to back` : `${t[6].length} albume, cap-coadă`, c: t[5] }; }
   if (k === 's') { if (!own(SEC, key) || !lv) return null; return { l: 1, art: L.ART[key], t: SEC[key][e], s: en ? 'Secret disc' : 'Disc secret', x: '', c: '#c08cff' }; }
   if (!p.checks || !/^(zero|\d{4}-\d\d)$/.test(key)) return null;
   const { A, ITEM } = idx(), P = L.prese(p.checks, i => ITEM[i] && { color: A[ITEM[i].a].color, min: ITEM[i].min, a: ITEM[i].a })[key]; if (!P || !P.length) return null;
   const top = L.topArt(P), a = A[top[0]], zero = key === 'zero';
   const luna = zero ? '' : new Date(key + '-15T12:00:00Z').toLocaleDateString(en ? 'en-US' : 'ro-RO', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-  return { l: 1, press: [P.map(x => [x[0], x[1]]), L.bazaPresei(key), 'p' + key + P[0][3]], art: L.own(a.name, a.color), t: zero ? (en ? 'Disc Zero' : 'Discul zero') : luna[0].toUpperCase() + luna.slice(1), s: zero ? (en ? 'Everything I knew before' : 'Tot ce știam înainte de Lada') : en ? 'Disc of the month' : 'Discul lunii', x: top.slice(0, 3).map(x => A[x].name).join(', '), c: a.color };
+  return { l: 1, press: [P.map(x => [x[0], x[1]]), L.bazaPresei(key), 'p' + key + P[0][3]], art: L.own(a.name, a.color, a.key), t: zero ? (en ? 'Disc Zero' : 'Discul zero') : luna[0].toUpperCase() + luna.slice(1), s: zero ? (en ? 'Everything I knew before' : 'Tot ce știam înainte de Lada') : en ? 'Disc of the month' : 'Discul lunii', x: top.slice(0, 3).map(x => A[x].name).join(', '), c: a.color };
 }
 let IDX = null;
 function idx() {
