@@ -612,10 +612,10 @@ function renderArtist() {
     <div class="tl">${(tx(a, 'moments') || []).map(m => `<div><b>${m[0]}</b><p>${esc(m[1])}</p></div>`).join('')}</div>
   </section>
   <div class="tabs" style="--c:${a.color}">
-    ${tabs.map(t => `<button class="tab ${view.tab === t[0] ? 'on' : ''}" data-tab="${t[0]}">${t[1]}${t[2] != null ? `<i>${t[2]}</i>` : ''}</button>`).join('')}
+    <div class="tabr">${tabs.map(t => `<button class="tab ${view.tab === t[0] ? 'on' : ''}" data-tab="${t[0]}">${t[1]}${t[2] != null ? `<i>${t[2]}</i>` : ''}</button>`).join('')}</div>
     <span class="sp"></span>
-    <label class="fbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="fq" placeholder="${_t('Filtrează…')}" value="${esc(view.q)}"></label>
-    <div class="seg">${[['all', _t('Toate')], ['todo', _t('De ascultat')], ['done', _t('Ascultate')]].map(f => `<button data-filt="${f[0]}" class="${view.filt === f[0] ? 'on' : ''}">${f[1]}</button>`).join('')}</div>
+    <div class="tabf"><label class="fbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="fq" placeholder="${_t('Filtrează…')}" value="${esc(view.q)}"></label>
+    <div class="seg">${[['all', _t('Toate')], ['todo', _t('De ascultat')], ['done', _t('Ascultate')]].map(f => `<button data-filt="${f[0]}" class="${view.filt === f[0] ? 'on' : ''}">${f[1]}</button>`).join('')}</div></div>
   </div>
   <div id="list" style="--c:${a.color}"></div>`;
   renderList();
@@ -682,13 +682,13 @@ function openItem(id) {
 function openSmall(it) {
   const a = A[it.a], c = st(it.id);
   if (!trkReady(it.a)) loadA(it.a).then(() => { const l = $('.dlg .spb', layer); if (l) l.href = spLink(it); }).catch(() => {});
-  const o = openLayer(`<div class="dlg" style="width:min(640px,100%)"><button class="ib x" data-close>${ic.x}</button>
+  const o = openLayer(`<div class="dlg" style="width:min(640px,100%)"><button class="ib x" data-close>${ic.x}</button><a class="ib rap" href="#" data-act="fb" data-id="${esc(it.id)}" title="${_t('Raportează o problemă la piesa asta')}" aria-label="${_t('Raportează o problemă la piesa asta')}"><svg viewBox="0 0 24 24"><path d="M5 21V4h13l-3 4.5 3 4.5H5"/></svg></a>
     <div class="alb smd">
       <div class="bigc">${cover(it, 600)}</div>
       <div><div class="kick">${it.kind === 's' ? _t('Single') : _t('Featuring')} · ${esc(a.name)}</div>
         <h2>${esc(it.t)}</h2>
         <div class="meta"><span>${it.d ? fmtDate(it.d) : it.y}</span>${it.kind === 'f' ? `<span>${_t('al lui {a}', { a: esc(it.lead) })}</span>` : it.w ? `<span>${_t('cu {w}', { w: esc(it.w) })}</span>` : ''}${it.alb ? `<span>${_t('de pe {a}', { a: esc(it.alb) })}</span>` : ''}${it.sec ? `<span>${fmtSec(it.sec)}</span>` : ''} ${badges(it)}</div>
-        <div class="links">${hasPv(it) ? `<button class="btn sm pri" data-play="${esc(it.id)}">${ic.play} ${_t('Preview 30s')}</button>` : ''}<a class="btn sm spb" href="${esc(spLink(it))}" target="_blank" rel="noopener">${ic.sp} ${_t('Deschide în Spotify')}</a><a class="btn sm ghost" href="#" data-act="fb" data-id="${esc(it.id)}">${_t('⚑ Raportează')}</a></div>
+        <div class="links">${hasPv(it) ? `<button class="btn sm pri" data-play="${esc(it.id)}">${ic.play} ${_t('Preview 30s')}</button>` : ''}<a class="btn sm spb" href="${esc(spLink(it))}" target="_blank" rel="noopener">${ic.sp} ${_t('Deschide în Spotify')}</a></div>
         <div class="panel sasc"><div class="tg ${c.done ? 'on' : ''}" id="sDone"><span class="sw"></span><span>${_t('Ascultat')}</span></div>${likeBtn(it, 'hk mare')}</div>
       </div></div></div>`, a.color);
   $('#sDone', o).onclick = e => { const v = !done(it.id); setCheck(it.id, { done: v, ...(v ? {} : { hearts: undefined }) }); e.currentTarget.classList.toggle('on', v); if (!v) $$('[data-like]').forEach(b => { if (b.dataset.like === it.id) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); } }); if (v) { const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + 20, r.top, a.color); } };
@@ -2591,7 +2591,7 @@ function bRound() {
   app.innerHTML = `<section class="bgame" style="--c:${a.color}">
     <div class="bhud"><span>${_t('Runda')} <b>${G.i + 1}</b>/${G.rounds.length}</span><span class="bpts"><b id="bScore">${G.score.toLocaleString(LOC)}</b> ${_t('puncte')}</span><span>${_t('Serie')} <b>${G.streak}</b>${G.streak >= 2 ? ' 🔥' : ''}</span><button class="btn sm" data-act="bquit">${_t('Ieși')}</button></div>
     <div class="bstage"><div class="bdisc spin" id="bDisc"><span class="q">?</span></div><div class="btime"><i id="bT"></i></div><p class="bwho">${BL.mode === 'album' ? _t('Din ce album e piesa asta?') : `${_t('Ce piesă e asta?')} <small>${_t('de pe {a}', { a: esc(p.t) })} · ${esc(a.name)}</small>`}</p></div>
-    <div class="bopts ${BL.mode}">${R.opts.map((o, k) => BL.mode === 'album' ? `<button class="bo" data-bo="${k}"><span class="rc">${cover(ITEM[o.id], 300)}</span><b>${esc(ITEM[o.id].t)}</b><span>${esc(A[ITEM[o.id].a].name)} · ${ITEM[o.id].y}</span></button>` : `<button class="bo txt" data-bo="${k}"><span class="k">${'ABCD'[k]}</span><b>${esc(o.name)}</b></button>`).join('')}</div>
+    <div class="bopts ${BL.mode}">${R.opts.map((o, k) => BL.mode === 'album' ? `<button class="bo" data-bo="${k}"><span class="rc">${cover(ITEM[o.id], 300)}<i class="nr">${k + 1}</i></span><b>${esc(ITEM[o.id].t)}</b><span>${esc(A[ITEM[o.id].a].name)} · ${ITEM[o.id].y}</span></button>` : `<button class="bo txt" data-bo="${k}"><span class="k">${k + 1}</span><b>${esc(o.name)}</b></button>`).join('')}</div>
     <div id="bAfter"></div>
   </section>`;
   bau.src = tr[2]; bau.currentTime = 0; bau.play().catch(() => toast(_t('Nu pot porni preview-ul (ești online?)')));
@@ -2635,6 +2635,16 @@ function bEnd() {
 }
 
 /* ---------- evenimente globale ---------- */
+/* blind test: răspunsul se ia din apăsare, nu din „click”. La click-uri rapide browserul credea că tragi de poză sau că selectezi textul și pierdea răspunsul */
+let boT = null;
+document.addEventListener('pointerdown', e => {
+  const b = G && e.target.closest && e.target.closest('[data-bo]'); if (!b || b.disabled || e.button) return;
+  if (e.pointerType === 'touch') { boT = { k: +b.dataset.bo, x: e.clientX, y: e.clientY }; return; } // pe telefon poate fi început de scroll, deci aștept să ridice degetul
+  e.preventDefault(); bAnswer(+b.dataset.bo);
+});
+document.addEventListener('pointerup', e => { const s = boT; boT = null; if (s && G && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 28) bAnswer(s.k); });
+document.addEventListener('pointercancel', () => { boT = null; });
+document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.bgame,.xp,.card')) e.preventDefault(); });
 document.addEventListener('click', e => {
   const t = e.target;
   const tick = t.closest('[data-tick]'); if (tick) { e.stopPropagation(); e.preventDefault(); return quickTick(tick.dataset.tick, tick); }

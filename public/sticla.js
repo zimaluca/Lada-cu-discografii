@@ -31,7 +31,11 @@
 
   /* ---------- lățimea reală a ferestrei, pentru fundalurile care ajung până la margini ---------- */
   var latV = 0;
-  function lat() { var w = body.clientWidth; if (w && w !== latV) { latV = w; root.style.setProperty('--lat', w + 'px'); return true; } return false; }
+  function lat() { ghirlanda(); var w = body.clientWidth; if (w && w !== latV) { latV = w; root.style.setProperty('--lat', w + 'px'); return true; } return false; }
+  // cât ocupă header-ul și ghirlanda temei de sub el, ca bara cu taburi și titlurile să stea mai jos
+  var ghV = '';
+  function ghirlanda() { var z = +getComputedStyle(root).zoom || 1, r = top.getBoundingClientRect(), g = top.querySelector('.px-sus,.sarb-lights'), b = g && g.offsetParent !== null ? g.getBoundingClientRect().bottom - r.bottom : 0, h = Math.round(top.offsetHeight), v = Math.max(0, Math.round(b / z)); if (h + '/' + v === ghV) return; ghV = h + '/' + v; root.style.setProperty('--hd', h + 'px'); root.style.setProperty('--ghir', v + 'px'); }
+  new MutationObserver(ghirlanda).observe(top, { childList: true }); new MutationObserver(ghirlanda).observe(root, { attributes: true, attributeFilter: ['class', 'data-tema'] });
 
   /* ---------- câte coperți încap pe un rând (pe telefon rămâne glisatul cu degetul) ---------- */
   function randuri() {
@@ -56,9 +60,10 @@
     if (nou && v) { p.classList.remove('fara'); }
     p.style.cssText = css; if (cheie) tine[cheie] = css; if (nou && !v) { void p.offsetWidth; p.classList.remove('fara'); }
   }
+  function vezi(t) { var on = t.querySelector('.tab.on'); if (on && t.scrollWidth > t.clientWidth + 4) { var x = on.offsetLeft - (t.clientWidth - on.offsetWidth) / 2; if (Math.abs(t.scrollLeft - Math.max(0, x)) > 8) t.scrollTo({ left: x, behavior: lin.matches ? 'auto' : 'smooth' }); } }
   function pastile() {
     pastila(document.getElementById('nav'), ':scope>.on', 'nav'); if (tab) pastila(tab, ':scope>.on', 'tab');
-    $$('.tabs').forEach(function (t) { pastila(t, ':scope>.tab.on', 'tabs' + location.hash.split('/')[2]); });
+    $$('.tabr').forEach(function (t) { pastila(t, ':scope>.tab.on', 'tabs' + location.hash.split('/')[2]); vezi(t); });
     $$('.seg').forEach(function (s) { pastila(s, ':scope>.on'); });
   }
   function faraMiscare(f) { $$('.pic').forEach(function (p) { p.classList.add('fara'); }); f(); void body.offsetWidth; $$('.pic').forEach(function (p) { p.classList.remove('fara'); }); }
@@ -68,7 +73,7 @@
   function dupa() { lat(); randuri(); pastile(); }
   var RAD = [document.getElementById('nav'), tab, app, layer], CAUT = '.seg,.tabs,.strip';
   function conteaza(m) {
-    var t = m.target; if (m.type === 'attributes') return /(^|\s)(tab|seg|nl)(\s|$)/.test(t.className) || (t.parentNode && t.parentNode.matches && t.parentNode.matches('#nav,#tabbar,.seg,.tabs') && !t.classList.contains('pic'));
+    var t = m.target; if (m.type === 'attributes') return /(^|\s)(tab|seg|nl)(\s|$)/.test(t.className) || (t.parentNode && t.parentNode.matches && t.parentNode.matches('#nav,#tabbar,.seg,.tabr') && !t.classList.contains('pic'));
     for (var i = 0; i < m.addedNodes.length; i++) { var n = m.addedNodes[i]; if (n.nodeType !== 1 || /(^|\s)(pic|stropi)(\s|$)/.test(n.className)) continue; if (RAD.indexOf(t) >= 0 || n.matches(CAUT) || n.querySelector(CAUT)) return true; }
     return false;
   }
