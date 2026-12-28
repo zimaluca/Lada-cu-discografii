@@ -1,6 +1,6 @@
 # Lada cu discografii: complete hip-hop, rap and trap discographies
 
-> Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists (94 for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats, play a blind test and unlock badges. Made by Luca Zima (https://zimaluca.ro/), Romania. Data from Spotify, Apple Music and my own research, last updated December 24, 2026.
+> Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists (94 for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats, play a blind test and unlock badges. Made by Luca Zima (https://zimaluca.ro/), Romania. Data from Spotify, Apple Music and my own research, last updated December 28, 2026.
 
 Each section below lists one artist: who they are, their studio albums in order, mixtapes and EPs, and counts. The full page for each artist, with tracklists, is linked in the heading. Romanian pages: https://ladacudiscografii.com/discografie/<artist>.
 
@@ -933,7 +933,7 @@ Travis Scott is a rapper and producer from Houston. His sound is psychedelic and
 
 ## [Trippie Redd](https://ladacudiscografii.com/discography/trippie-redd)
 
-Real name: Michael Lamar White II · From: Canton, Ohio, USA · 26 projects, 57 singles, 108 features
+Real name: Michael Lamar White II · From: Canton, Ohio, USA · 26 projects, 58 singles, 108 features
 
 Trippie Redd is from Canton, Ohio, and moves easily between rapping, singing and screaming, which ties him to both emo rap and rage. He broke through in 2017 with the mixtape A Love Letter to You and the song "Love Scars". A Love Letter to You 4 reached No. 1 on the Billboard 200, and "Miss the Rage" with Playboi Carti is still his highest-charting song. Along the way he also made a rock project with Travis Barker.
 
@@ -945,7 +945,7 @@ Trippie Redd is from Canton, Ohio, and moves easily between rapping, singing and
 
 ## [Ty Dolla $ign](https://ladacudiscografii.com/discography/ty-dolla-sign)
 
-Real name: Tyrone William Griffin Jr. · From: Los Angeles, California, USA · 19 projects, 72 singles, 360 features
+Real name: Tyrone William Griffin Jr. · From: Los Angeles, California, USA · 19 projects, 73 singles, 360 features
 
 Ty Dolla $ign is from Los Angeles and is one of the most in-demand hook singers in rap and R&B, as well as a writer and producer. He first got noticed in 2010 on YG's "Toot It and Boot It", then with the Beach House mixtapes and "Paranoid". Post Malone's "Psycho" went to No. 1 with him on it. In 2024 he released VULTURES 1 and 2 with Kanye West as ¥$, and the first became his first No. 1 project.
 
