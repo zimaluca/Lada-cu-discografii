@@ -1,6 +1,6 @@
 # Lada cu discografii
 
-> Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (77 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.
+> Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (94 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.
 
 Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.ro/), România  ·  Genuri: hip-hop, rap, trap  ·  Limbi: română și engleză (https://ladacudiscografii.com/en)  ·  Gratuit
 
@@ -18,7 +18,7 @@ Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.
 
 **Ce genuri muzicale are?** Momentan hip-hop, rap și trap. Lucrez să adaug și alte genuri cât mai curând.
 
-**Ce artiști sunt pe Lada?** Yeat, Don Toliver, Drake, Future, ian, Zukenee, YoungBoy Never Broke Again, Travis Scott, Eminem, Lil Wayne, J. Cole, 21 Savage, Lil Baby, Lil Uzi Vert, A$AP Rocky, Playboi Carti, Young Thug, Gunna, Kendrick Lamar, A Boogie Wit da Hoodie, Tyler, The Creator, JID, Baby Keem, Kanye West, 50 Cent, JAY-Z, MF DOOM, 2Pac, Snoop Dogg, Ice Cube, Dr. Dre, T.I., Gucci Mane, Rick Ross, Kid Cudi, Wiz Khalifa, Soulja Boy, Flo Rida, Nas, Ludacris, Lil Jon, Jeezy, Nelly, DMX, Nardo Wick, BigXthaPlug, Veeze, Cash Cobain, Ken Carson, EsDeeKid, Central Cee, OsamaSon, Rich Amiri, Destroy Lonely, DDG, Che, NLE Choppa, GloRilla, Migos, Quavo, Offset, Takeoff, Pusha T, Chief Keef, Kodak Black, Juice WRLD, Childish Gambino, Denzel Curry, Polo G, Roddy Ricch, Mac Miller, Nicki Minaj, G-Eazy, Big Sean, Chance the Rapper, Ski Mask The Slump God, Lucki.
+**Ce artiști sunt pe Lada?** Yeat, Don Toliver, Drake, Future, ian, Zukenee, YoungBoy Never Broke Again, Travis Scott, Eminem, Lil Wayne, J. Cole, 21 Savage, Lil Baby, Lil Uzi Vert, A$AP Rocky, Playboi Carti, Young Thug, Gunna, Kendrick Lamar, A Boogie Wit da Hoodie, Tyler, The Creator, JID, Baby Keem, Kanye West, 50 Cent, JAY-Z, MF DOOM, 2Pac, Snoop Dogg, Ice Cube, Dr. Dre, T.I., Gucci Mane, Rick Ross, Kid Cudi, Wiz Khalifa, Soulja Boy, Flo Rida, Nas, Ludacris, Lil Jon, Jeezy, Nelly, DMX, Nardo Wick, BigXthaPlug, Veeze, Cash Cobain, Ken Carson, EsDeeKid, Central Cee, OsamaSon, Rich Amiri, Destroy Lonely, DDG, Che, NLE Choppa, GloRilla, Migos, Quavo, Offset, Takeoff, Pusha T, Chief Keef, Kodak Black, Juice WRLD, Childish Gambino, Denzel Curry, Polo G, Roddy Ricch, Mac Miller, Nicki Minaj, G-Eazy, Big Sean, Chance the Rapper, Ski Mask The Slump God, Lucki, The Notorious B.I.G., Trippie Redd, Swae Lee, Rae Sremmurd, Metro Boomin, Lil Durk, Nettspend, Nine Vicious, XXXTENTACION, Outkast, Rod Wave, Pooh Shiesty, Cardi B, Ty Dolla $ign, 2 Chainz, Lil Yachty, slayr.
 
 **În ce limbi e?** Română și engleză. Limba se alege singură după browser și o poți schimba oricând din subsolul site-ului sau din meniul contului.
 
@@ -26,7 +26,7 @@ Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.
 
 ## In English
 
-Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (77 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats, play a blind test and earn badges.
+Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (94 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats, play a blind test and earn badges.
 
 Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The site is available in English at https://ladacudiscografii.com/en and in Romanian at https://ladacudiscografii.com/, with English discography pages at https://ladacudiscografii.com/discography.
 
@@ -109,6 +109,23 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Discografia Chance the Rapper](https://ladacudiscografii.com/discografie/chance-the-rapper): 8 proiecte, 21 single-uri, 14 featuring-uri
 - [Discografia Ski Mask The Slump God](https://ladacudiscografii.com/discografie/ski-mask-the-slump-god): 7 proiecte, 19 single-uri, 18 featuring-uri
 - [Discografia Lucki](https://ladacudiscografii.com/discografie/lucki): 23 proiecte, 43 single-uri, 58 featuring-uri
+- [Discografia The Notorious B.I.G.](https://ladacudiscografii.com/discografie/biggie): 9 proiecte, 17 single-uri, 32 featuring-uri
+- [Discografia Trippie Redd](https://ladacudiscografii.com/discografie/trippie-redd): 26 proiecte, 57 single-uri, 108 featuring-uri
+- [Discografia Swae Lee](https://ladacudiscografii.com/discografie/swae-lee): 2 proiecte, 29 single-uri, 65 featuring-uri
+- [Discografia Rae Sremmurd](https://ladacudiscografii.com/discografie/rae-sremmurd): 5 proiecte, 28 single-uri, 16 featuring-uri
+- [Discografia Metro Boomin](https://ladacudiscografii.com/discografie/metro-boomin): 14 proiecte, 23 single-uri, 26 featuring-uri
+- [Discografia Lil Durk](https://ladacudiscografii.com/discografie/lil-durk): 32 proiecte, 102 single-uri, 239 featuring-uri
+- [Discografia Nettspend](https://ladacudiscografii.com/discografie/nettspend): 7 proiecte, 31 single-uri, 4 featuring-uri
+- [Discografia Nine Vicious](https://ladacudiscografii.com/discografie/nine-vicious): 9 proiecte, 7 single-uri, 28 featuring-uri
+- [Discografia XXXTENTACION](https://ladacudiscografii.com/discografie/xxxtentacion): 18 proiecte, 31 single-uri, 17 featuring-uri
+- [Discografia Outkast](https://ladacudiscografii.com/discografie/outkast): 9 proiecte, 25 single-uri, 13 featuring-uri
+- [Discografia Rod Wave](https://ladacudiscografii.com/discografie/rod-wave): 14 proiecte, 54 single-uri, 17 featuring-uri
+- [Discografia Pooh Shiesty](https://ladacudiscografii.com/discografie/pooh-shiesty): 9 proiecte, 18 single-uri, 66 featuring-uri
+- [Discografia Cardi B](https://ladacudiscografii.com/discografie/cardi-b): 6 proiecte, 35 single-uri, 50 featuring-uri
+- [Discografia Ty Dolla $ign](https://ladacudiscografii.com/discografie/ty-dolla-sign): 19 proiecte, 72 single-uri, 360 featuring-uri
+- [Discografia 2 Chainz](https://ladacudiscografii.com/discografie/2-chainz): 30 proiecte, 52 single-uri, 368 featuring-uri
+- [Discografia Lil Yachty](https://ladacudiscografii.com/discografie/lil-yachty): 21 proiecte, 42 single-uri, 191 featuring-uri
+- [Discografia slayr](https://ladacudiscografii.com/discografie/slayr): 16 proiecte, 61 single-uri, 27 featuring-uri
 
 ## Discographies (English)
 
@@ -189,6 +206,23 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Chance the Rapper discography](https://ladacudiscografii.com/discography/chance-the-rapper): 8 projects, 21 singles, 14 features
 - [Ski Mask The Slump God discography](https://ladacudiscografii.com/discography/ski-mask-the-slump-god): 7 projects, 19 singles, 18 features
 - [Lucki discography](https://ladacudiscografii.com/discography/lucki): 23 projects, 43 singles, 58 features
+- [The Notorious B.I.G. discography](https://ladacudiscografii.com/discography/biggie): 9 projects, 17 singles, 32 features
+- [Trippie Redd discography](https://ladacudiscografii.com/discography/trippie-redd): 26 projects, 57 singles, 108 features
+- [Swae Lee discography](https://ladacudiscografii.com/discography/swae-lee): 2 projects, 29 singles, 65 features
+- [Rae Sremmurd discography](https://ladacudiscografii.com/discography/rae-sremmurd): 5 projects, 28 singles, 16 features
+- [Metro Boomin discography](https://ladacudiscografii.com/discography/metro-boomin): 14 projects, 23 singles, 26 features
+- [Lil Durk discography](https://ladacudiscografii.com/discography/lil-durk): 32 projects, 102 singles, 239 features
+- [Nettspend discography](https://ladacudiscografii.com/discography/nettspend): 7 projects, 31 singles, 4 features
+- [Nine Vicious discography](https://ladacudiscografii.com/discography/nine-vicious): 9 projects, 7 singles, 28 features
+- [XXXTENTACION discography](https://ladacudiscografii.com/discography/xxxtentacion): 18 projects, 31 singles, 17 features
+- [Outkast discography](https://ladacudiscografii.com/discography/outkast): 9 projects, 25 singles, 13 features
+- [Rod Wave discography](https://ladacudiscografii.com/discography/rod-wave): 14 projects, 54 singles, 17 features
+- [Pooh Shiesty discography](https://ladacudiscografii.com/discography/pooh-shiesty): 9 projects, 18 singles, 66 features
+- [Cardi B discography](https://ladacudiscografii.com/discography/cardi-b): 6 projects, 35 singles, 50 features
+- [Ty Dolla $ign discography](https://ladacudiscografii.com/discography/ty-dolla-sign): 19 projects, 72 singles, 360 features
+- [2 Chainz discography](https://ladacudiscografii.com/discography/2-chainz): 30 projects, 52 singles, 368 features
+- [Lil Yachty discography](https://ladacudiscografii.com/discography/lil-yachty): 21 projects, 42 singles, 191 features
+- [slayr discography](https://ladacudiscografii.com/discography/slayr): 16 projects, 61 singles, 27 features
 
 ## Pagini
 

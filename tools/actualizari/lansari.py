@@ -7,7 +7,9 @@ Rulează singur din GitHub Actions (.github/workflows/lansari.yml):
 Surse:
   Apple Music (API-ul public iTunes, fără cheie): albume, EP-uri, mixtape-uri, single-uri, cu piese și preview-uri.
   Spotify (opțional, doar dacă există secretele SPOTIFY_CLIENT_ID și SPOTIFY_CLIENT_SECRET): featuring-uri, link-uri Spotify
-  și linkul pozei de profil a fiecărui artist.
+  linkul pozei de profil a fiecărui artist și coperțile care lipsesc la artiștii noi.
+
+Pornit de mână pe altă ramură decât main, completează doar pozele, coperțile și preview-urile, fără să deschidă un issue.
 
 Starea (id-urile Apple ale artiștilor, ce ai respins, modul automat) stă în tools/actualizari/stare.json.
 Doar Python 3, fără pachete în plus.
@@ -438,13 +440,140 @@ def poze(sp, D):
     return len(noi)
 
 
+# ---------- ce lipsește la artiștii noi: coperți, durate, preview-uri ----------
+class Stop(Exception):
+    """Spotify a cerut o pauză prea lungă; ce a rămas se completează la rularea următoare."""
+
+
+def sp_id(it):
+    m = re.search(r'open\.spotify\.com/(album|track)/(\w{22})', it.get('sp') or '')
+    return (m[1], m[2]) if m else None
+
+
+def sp_unul(sp, tip, i):
+    """Un album sau o piesă, prin API-ul oficial. None = nu există sau nu e în România."""
+    for k in range(3):
+        try:
+            req = urllib.request.Request(f'https://api.spotify.com/v1/{tip}s/{i}?market=RO', headers={'Authorization': 'Bearer ' + sp.tok, 'User-Agent': 'lada-cu-discografii (github actions)'})
+            with urllib.request.urlopen(req, timeout=30) as x: return json.loads(x.read())
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404): return None
+            w = int(e.headers.get('Retry-After') or 0)
+            if e.code in (401, 403) or w > 60: raise Stop(f'cod {e.code}, pauză cerută {w}s')
+            time.sleep(w + 1 if w else 5 * (k + 1))
+        except (urllib.error.URLError, TimeoutError):
+            time.sleep(5 * (k + 1))
+    raise Stop('nu răspunde')
+
+
+def coperti(sp, D, pana):
+    """Coperta (doar linkul) și durata, unde lipsesc, după linkul Spotify pe care îl are deja fiecare intrare."""
+    if not sp.tok: log('Coperți: sar peste, nu am Spotify.'); return 0
+    cer = {}
+    for k in ('projects', 'singles', 'features'):   # proiectele întâi
+        for a in D['artists']:
+            for it in a[k]:
+                if not it.get('art') and sp_id(it): cer.setdefault(sp_id(it), []).append(it)
+    n, lipsa = 0, []
+    for (tip, i), its in cer.items():
+        if time.time() > pana: log('Coperți: s-a terminat timpul, continui data viitoare.'); break
+        try: x = sp_unul(sp, tip, i)
+        except Stop as e: log(f'Coperți: Spotify s-a oprit ({e}), continui data viitoare.'); break
+        time.sleep(.3)
+        al = (x or {}).get('album') if tip == 'track' else x
+        im = [q for q in (al or {}).get('images') or [] if str(q.get('url', '')).startswith('https://i.scdn.co/image/')]
+        if not im: lipsa += [it['id'] for it in its]; continue
+        url = max(im, key=lambda q: q.get('width') or 0)['url']
+        tr = [x] if tip == 'track' else (al.get('tracks') or {}).get('items') or []
+        for it in its:
+            it['art'] = url; n += 1
+            if not it.get('sec') and not it.get('tr'):
+                t = next((q for q in tr if nt(q.get('name', '')) == nt(it['t'])), None)
+                if t and t.get('duration_ms'): it['sec'] = round(t['duration_ms'] / 1000)
+    log(f'Coperți: {n} completate din {sum(map(len, cer.values()))}.' + (f' Fără răspuns: {len(lipsa)} ({", ".join(lipsa[:12])})' if lipsa else ''))
+    return n
+
+
+def pune_pv(it, gasite):
+    """Preview-uri pe piesele unui proiect, doar dacă se potrivesc titlul și durata. Dă înapoi câte piese s-au potrivit."""
+    ok = 0
+    for t in it['tr']:
+        g = next((x for x in gasite if nt(x[0]) == nt(t[0]) and x[2] and (not t[1] or abs(x[1] - t[1]) <= 4)), None)
+        if g:
+            ok += 1
+            if len(t) < 3 or not t[2]: t[:] = [t[0], t[1] or g[1], g[2]]
+    return ok
+
+
+def preview_uri(D, st, pana):
+    """Preview-urile de 30 de secunde din Apple Music, unde lipsesc. Ce nu se găsește se ține minte în stare.json (fara_pv)."""
+    gata, n, esec = set(st.setdefault('fara_pv', [])), 0, 0
+    are = lambda t: len(t) > 2 and t[2]
+    for a in D['artists']:
+        try:
+            P = [p for p in a['projects'] if p.get('tr') and p['id'] not in gata and sum(1 for t in p['tr'] if are(t)) < len(p['tr']) / 2]
+            aid = a.get('aid') or st['aid'].get(a['key'])
+            if P and not aid and a['key'] not in st['aid'] and time.time() < pana:
+                aid = gaseste_aid(a); st['aid'][a['key']] = aid
+            cols = [c for c in itunes('lookup', id=aid, entity='album', limit=200) if c.get('wrapperType') == 'collection'] if P and aid and time.time() < pana else []
+            for p in P:
+                if time.time() > pana: break
+                C = [c for c in cols if nt_full(c.get('collectionName', '')) == nt_full(p['t'])] or [c for c in cols if nt(c.get('collectionName', '')) == nt(p['t'])]
+                C.sort(key=lambda c: abs((c.get('trackCount') or 0) - len(p['tr'])))
+                ok = 0
+                for c in C[:2]:
+                    g = piese(c['collectionId'])
+                    if sum(1 for t in p['tr'] if any(nt(x[0]) == nt(t[0]) for x in g)) * 2 < len(p['tr']): continue   # alt album cu același nume
+                    ok = pune_pv(p, g)
+                    if ok: break
+                if ok: n += ok
+                else: gata.add(p['id'])
+        except Exception as e:
+            log(f"  {a['name']}: preview-urile au eșuat, reîncerc data viitoare ({e})"); esec += 1
+            if esec >= 3: raise
+        # single-urile iau preview-ul de pe albumul lor, dacă îl are
+        for s in a['singles']:
+            if s.get('pv'): continue
+            t = next((t for p in a['projects'] for t in p.get('tr') or [] if are(t) and nt(t[0]) == nt(s['t'])), None)
+            if t: s['pv'], s['sec'] = t[2], s.get('sec') or t[1]; n += 1
+    for k in ('singles', 'features'):
+        for a in D['artists']:
+            for it in a[k]:
+                if it.get('pv') or it['id'] in gata or it.get('nosp'): continue
+                if time.time() > pana: break
+                lead = it.get('lead') or a['name']   # fără preview_apple: o eroare Apple trebuie să oprească pasul, nu să treacă drept „negăsit”
+                x = next((q for q in itunes('search', term=f"{lead} {it['t']}", entity='song', limit=10)
+                          if nt(q.get('trackName', '')) == nt(it['t']) and any(nt(l) and nt(l) in nt(q.get('artistName', '')) for l in re.split(r',|&', lead))), None)
+                if x and x.get('previewUrl') and (not it.get('sec') or abs((x.get('trackTimeMillis') or 0) / 1000 - it['sec']) <= 4):
+                    it['pv'] = x['previewUrl']; it['sec'] = it.get('sec') or round((x.get('trackTimeMillis') or 0) / 1000); n += 1
+                else: gata.add(it['id'])
+    st['fara_pv'] = sorted(gata)
+    log(f'Preview-uri: {n} completate.')
+    return n
+
+
+def completeaza(sp, D, st, minute):
+    t0 = time.time()
+    n = coperti(sp, D, t0 + minute * 60)
+    try: n += preview_uri(D, st, t0 + minute * 60)
+    except Exception as e: log(f'Preview-uri: Apple nu răspunde ({e}), continui data viitoare.'); n += 1
+    if n: date_lada.save(D)
+    scrie_stare(st)
+    return n
+
+
 def cauta():
     st, D = stare(), date_lada.load()
+    ramura = os.environ.get('GITHUB_REF_NAME', 'main')
     today = azi().isoformat()
     cutoff = (azi() - datetime.timedelta(days=ZILE)).isoformat()
     sp = Spotify()
     log(f'Caut lansări între {cutoff} și {today}. Spotify: {"da" if sp.tok else "nu"}. Mod automat: {st["automat"]}.')
-    poze(sp, D)
+    noi = poze(sp, D)
+    noi += completeaza(sp, D, st, 45 if ramura != 'main' else 20)
+    if noi: reface_site()
+    if ramura != 'main':
+        log(f'Rulez pe ramura „{ramura}”: am completat doar pozele, coperțile și preview-urile, fără issue.'); return
     deja = set()
     if not st['automat'] and os.environ.get('GITHUB_TOKEN'):
         for iss in gh(f'issues?state=open&labels={LABEL}&per_page=50'):
