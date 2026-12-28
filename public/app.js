@@ -213,7 +213,7 @@ function setCheck(id, patch) {
   else S.checks[CK(id)] = cur;
   save();
 }
-const pct = it => { const c = st(it.id); const tot = c.total || it.n; return c.done && c.kept != null && tot ? c.kept / tot : null; };
+const pct = it => { const c = st(it.id); const tot = c.total || it.n; return c.done && c.kept != null && tot ? Math.min(1, c.kept / tot) : null; };
 
 /* ---------- utilitare ---------- */
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // data locală; toISOString dă data UTC, adică ziua (sau luna) de dinainte în România
@@ -1089,7 +1089,7 @@ function renderAlbum(id, keep) {
       : `<div class="bsn off">—</div><div class="bsl">${_t('încă nu l-ai ascultat')}</div>`;
   };
   const persist = (silent) => {
-    setCheck(id, { done: isDone, kept: K.value === '' ? null : +K.value, total: T.value === '' ? null : +T.value, date: isDone ? (NO.checked ? null : D.value || null) : null, note: $('#dN').value.trim() || undefined, hearts: [...hearts] });
+    setCheck(id, { done: isDone, kept: K.value === '' ? null : Math.max(0, T.value === '' ? +K.value : Math.min(+K.value, +T.value)), total: T.value === '' ? null : +T.value, date: isDone ? (NO.checked ? null : D.value || null) : null, note: $('#dN').value.trim() || undefined, hearts: [...hearts] });
     if (!isDone && S.tiers[CK(id)]) { delete S.tiers[CK(id)]; save(); $$('[data-tier]').forEach(x => x.classList.remove('on')); }
     big(); if (!silent) { const sv = $('#sv'); sv.textContent = _t('salvat ✓'); sv.classList.add('on'); clearTimeout(saveT); saveT = setTimeout(() => sv.classList.remove('on'), 1400); }
   };
@@ -1099,7 +1099,8 @@ function renderAlbum(id, keep) {
     if (K.value !== '') { let k = Math.max(0, Math.round(+K.value) || 0); if (T.value !== '' && k > +T.value) { k = +T.value; toast(_t('Maxim {k}: nu poți păstra mai multe piese decât are albumul', { k })); } if (+K.value !== k) K.value = k; }
   };
   if (T.value !== '') K.max = T.value;
-  K.oninput = T.oninput = () => { fixKT(); persist(); };
+  K.oninput = T.onchange = () => { fixKT(); persist(); };
+  T.oninput = () => persist(); // păstratele se corectează abia când ai terminat de scris totalul
   D.onchange = () => persist();
   NO.onchange = () => { D.disabled = NO.checked; if (NO.checked) D.value = ''; persist(); };
   let nT; $('#dN').oninput = () => { clearTimeout(nT); nT = setTimeout(persist, 500); };
