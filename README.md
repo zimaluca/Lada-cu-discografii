@@ -127,7 +127,7 @@ npx http-server public -p 5500 -c-1
 
 Then open <http://127.0.0.1:5500>. On Windows you can also double-click `tools/Porneste site-ul.bat`. Share cards (`/api`) only work on Vercel.
 
-To use your own backend, create a Supabase project, run the files in `sql/` in order (`supabase.sql`, `supabase-profiluri.sql`, `supabase-prieteni.sql`, `supabase-activitate.sql`, `supabase-taguri.sql`, `supabase-extra.sql`, `supabase-fondator.sql`, `supabase-confidentialitate.sql`, `supabase-profil-v2.sql`, `supabase-prieteni-favorit.sql`, `supabase-securitate.sql`, `supabase-intarire.sql`, `supabase-reparatii.sql`, `supabase-nume.sql`, `supabase-coloane.sql`) and put your project URL and publishable key in `public/config.js`.
+To use your own backend, create a Supabase project, run the files in `sql/` in order (`supabase.sql`, `supabase-profiluri.sql`, `supabase-prieteni.sql`, `supabase-activitate.sql`, `supabase-taguri.sql`, `supabase-extra.sql`, `supabase-fondator.sql`, `supabase-confidentialitate.sql`, `supabase-profil-v2.sql`, `supabase-prieteni-favorit.sql`, `supabase-securitate.sql`, `supabase-intarire.sql`, `supabase-reparatii.sql`, `supabase-nume.sql`, `supabase-coloane.sql`, `supabase-echipe.sql`) and put your project URL and publishable key in `public/config.js`.
 
 ## Credits
 

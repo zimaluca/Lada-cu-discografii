@@ -1,0 +1,82 @@
+/* Temele pixelate pe zile (lista și datele sunt în calendarul din index.html).
+   Pornesc și se opresc singure. Efectele sunt în pixeli.js, pălăriile în assets/.
+   Ca să scoți o temă: șterge linia ei din calendar. */
+
+/* ghirlanda de sub antet + fundalul din spatele textului (canvas mic, mărit cu pixeli întregi) */
+.px-sus{position:absolute;left:0;top:100%;z-index:2;display:block;max-width:100%;pointer-events:none;image-rendering:pixelated}
+.px-fund{position:fixed;left:0;top:0;z-index:-1;display:block;pointer-events:none;image-rendering:pixelated}
+html.fx-off .px-sus,html.fx-off .px-fund,html.season-off .px-sus,html.season-off .px-fund{display:none}
+
+html:is([data-tema=hiphop],[data-tema=note],[data-tema=magie]){--loc:52px} /* ghirlande mai înalte */
+/* loc sub ghirlandă pentru prima bandă din pagină, iar pe telefon și pentru profil și album */
+html:not(.season-off) #app>:is(.tema-b,.gband,.gnote):first-child{margin-top:var(--loc,42px)}
+@media (max-width:760px){html:not(.season-off) #app>.prof{padding-top:calc(var(--loc,42px) + 20px)}html:not(.season-off) #app>.alp{padding-top:var(--loc,42px)}}
+
+/* pălăria zilei pe avatare și pe logo (stă pe loc, nu se învârte cu discul) */
+html[data-tema=spatiu]{--pal:url("/assets/casca-pilot.png");--py:-44%;--pw:112%}
+html[data-tema=spatiu] .avh.eq-cometa>.hat{background-image:url("/assets/casca-cometa.png")}
+html[data-tema=spatiu] .avh.eq-nova>.hat{background-image:url("/assets/casca-nova.png")}
+html[data-tema=martisor]{--pal:url("/assets/martisor.png");--py:-42%}
+html[data-tema=copii]{--pal:url("/assets/elice.png")}
+html[data-tema=halloween]{--pal:url("/assets/witch-hat.png")}
+html[data-tema=romania]{--pal:url("/assets/clop.png")}
+html[data-tema=valentine]{--pal:url("/assets/aureola.png");--py:-40%;--pw:112%}
+html[data-tema=dragobete]{--pal:url("/assets/cununa.png");--py:-32%;--pw:104%}
+html[data-tema=femei]{--pal:url("/assets/margareta.png")}
+html[data-tema=pamant]{--pal:url("/assets/mugur.png");--py:-46%}
+html[data-tema=magie]{--pal:url("/assets/magician.png")}
+html[data-tema=vara]{--pal:url("/assets/festival.png")}
+html[data-tema=hiphop]{--pal:url("/assets/sapca.png");--px:56%;--pw:108%;--py:-40%}
+html[data-tema=zmeie]{--pal:url("/assets/coif-hartie.png")}
+html[data-tema=note]{--pal:url("/assets/casti.png");--py:-8%;--pw:116%} /* căștile și masca stau mai jos, pe față */
+html[data-tema=benzi]{--pal:url("/assets/masca.png");--py:10%;--pw:108%}
+html:not(.season-off) .avh>.hat{display:block;background-image:var(--pal)}
+html:not(.season-off) .brand{position:relative}
+html:not(.season-off) .brand::before{
+  content:"";position:absolute;left:calc(34px*var(--pxn,.5));top:calc(34px*var(--pyn,-.36));width:calc(34px*var(--pwn,1));aspect-ratio:3/2;transform:translateX(-50%);z-index:2;pointer-events:none;
+  background:var(--pal) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 1px #0006)
+}
+html[data-tema=spatiu] .brand::before{--pyn:-.38;--pwn:1.12}
+html[data-tema=note] .brand::before{--pyn:-.08;--pwn:1.16}
+html[data-tema=benzi] .brand::before{--pyn:.1;--pwn:1.08}
+html[data-tema=hiphop] .brand::before{--pxn:.56;--pwn:1.08}
+
+/* banda de pe Acasă */
+html[data-tema=copii] .tema-b{background:linear-gradient(100deg,#ff59642b,#ffd84c26 35%,#4ce08a26 65%,#4fb8ff2b);border-color:#ffb34755}
+html[data-tema=halloween] .tema-b{background:linear-gradient(100deg,#ff8a2a2e,#6b3fb038);border-color:#ff8a2a55}
+html[data-tema=romania] .tema-b{background:linear-gradient(100deg,#3f7bf033,#ffd24a26 50%,#f0404f33);border-color:#ffd24a55}
+html[data-tema=valentine] .tema-b{background:linear-gradient(100deg,#ff4d7a33,#ff8fb426);border-color:#ff8fb455}
+html[data-tema=dragobete] .tema-b{background:linear-gradient(100deg,#e2283a2e,#4cbf7024);border-color:#ff7f9655}
+html[data-tema=femei] .tema-b{background:linear-gradient(100deg,#ff7fb02e,#ffd24a1f 50%,#b98cff2e);border-color:#ff7fb055}
+html[data-tema=pamant] .tema-b{background:linear-gradient(100deg,#3a8ee633,#4cbf7033);border-color:#4cbf7055}
+html[data-tema=magie] .tema-b{background:linear-gradient(100deg,#7a5fe03d,#ffd24a1f);border-color:#c78cff55}
+html[data-tema=vara] .tema-b{background:linear-gradient(100deg,#ffb34733,#ff59642b 50%,#4fb8ff2b);border-color:#ffd24a55}
+html[data-tema=hiphop] .tema-b{background:linear-gradient(100deg,#ffc83a30,#ff59642b);border-color:#ffc83a66}
+html[data-tema=note] .tema-b{background:linear-gradient(100deg,#5fd4ff2b,#ff7fb02b);border-color:#5fd4ff55}
+html[data-tema=benzi] .tema-b{background:linear-gradient(100deg,#ffd23d30,#ff5a4d2e 50%,#4fb8ff2e);border-color:#ffd23d66}
+html[data-tema=zmeie] .tema-b{background:linear-gradient(100deg,#4fb8ff2e,#4ce08a24 50%,#ffb3472b);border-color:#4fb8ff55}
+html[data-tema=martisor] .tema-b{background:linear-gradient(100deg,#e2283a33,#ffffff1a);border-color:#e2283a66}
+
+/* alegerea echipei pe tema „spatiu” */
+html[data-tema=spatiu] .tema-b{background:linear-gradient(100deg,#2f7df038,#0000 50%,#f0403f38);border-color:#8fa6d855}
+@media (max-width:520px){.tema-b .fxb+.fxb{order:3}}
+.dlg.eqd,html[data-theme] .dlg.eqd{padding:30px 26px 22px;text-align:center;background:radial-gradient(420px 260px at 0 40%,#2f7df040,transparent),radial-gradient(420px 260px at 100% 60%,#f0403f40,transparent),var(--bg)}
+.eqd h2{font:clamp(36px,8vw,54px)/.95 var(--disp);text-transform:uppercase;margin:0 34px 18px}
+.eqd p{color:var(--mut);margin:0 auto 20px;max-width:420px}
+.eqs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.eqb{--e:#2f7df0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 12px 18px;border-radius:18px;border:2px solid color-mix(in srgb,var(--e) 55%,transparent);background:color-mix(in srgb,var(--e) 14%,transparent);transition:.2s}
+.eqb.eq-nova{--e:#f0403f}
+.eqb:hover,.eqb:focus-visible,.eqb.on{border-color:var(--e);background:color-mix(in srgb,var(--e) 26%,transparent);box-shadow:0 0 34px -8px var(--e)}
+.eqb:hover .eqh{transform:translateY(-4px)}
+.eqb b{font:26px/1 var(--disp);text-transform:uppercase}
+.eqb small{color:var(--mut);font-size:13px;line-height:1.35}
+.eqh{width:132px;aspect-ratio:3/2;background:url("/assets/casca-cometa.png") center/contain no-repeat;image-rendering:pixelated;transition:transform .2s;margin-bottom:6px}
+.eqb.eq-nova .eqh{background-image:url("/assets/casca-nova.png")}
+.eqn{display:block;color:var(--mut);margin-bottom:12px}
+@media (max-width:420px){html[data-theme] .dlg.eqd{padding:26px 14px 18px}.eqs{gap:10px}.eqh{width:100px}.eqb{padding:16px 8px 14px}.eqb b{font-size:21px}}
+/* pe profil și la prieteni: eticheta echipei și un inel în culoarea ei */
+.eqp{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:4px 11px;border-radius:99px;font:700 12px/1.3 var(--ui);letter-spacing:.4px;color:#fff;background:#1f57b8;border:1px solid #6aa6ff}
+.eqp i{width:18px;height:12px;background:url("/assets/casca-cometa.png") center/contain no-repeat;image-rendering:pixelated}
+.eqp.eq-nova{background:#a8262a;border-color:#ff8f86}.eqp.eq-nova i{background-image:url("/assets/casca-nova.png")}
+.avh.eq-cometa:not(.xl)>.av{box-shadow:0 0 0 2px #2f7df0,0 0 10px #2f7df099}.avh.eq-nova:not(.xl)>.av{box-shadow:0 0 0 2px #f0403f,0 0 10px #f0403f99}
+.prof .avh.eq-cometa>.av.xl{box-shadow:0 0 0 4px var(--bg),0 0 0 7px #2f7df0,0 0 40px #2f7df0aa}.prof .avh.eq-nova>.av.xl{box-shadow:0 0 0 4px var(--bg),0 0 0 7px #f0403f,0 0 40px #f0403faa}
