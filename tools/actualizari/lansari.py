@@ -99,8 +99,10 @@ def http(url, data=None, headers=None, method=None, pauza=None, incercari=4):
                 b = r.read()
                 return json.loads(b) if b else {}
         except urllib.error.HTTPError as e:
+            w = int(e.headers.get('Retry-After') or 0)
+            if w > 90: raise   # Spotify poate cere și 22 de ore de pauză; mai bine renunțăm decât să așteptăm
             if e.code in (403, 429, 500, 502, 503) and i < incercari - 1:
-                time.sleep(int(e.headers.get('Retry-After') or 0) or 20 * (i + 1)); continue
+                time.sleep(w or 20 * (i + 1)); continue
             raise
         except (urllib.error.URLError, TimeoutError):
             if i < incercari - 1: time.sleep(10 * (i + 1)); continue
@@ -126,8 +128,18 @@ class Spotify:
             log('Spotify: nu am primit token, merg fără Spotify:', e)
 
     def get(s, path, **q):
+        if not s.tok: raise RuntimeError('Spotify nu e disponibil acum')
         u = 'https://api.spotify.com/v1/' + path + ('?' + urllib.parse.urlencode(q) if q else '')
-        return http(u, headers={'Authorization': 'Bearer ' + s.tok})
+        try:
+            return http(u, headers={'Authorization': 'Bearer ' + s.tok})
+        except urllib.error.HTTPError as e:
+            if e.code == 429: s.blocat(e.headers.get('Retry-After'))
+            raise
+
+    def blocat(s, pauza):
+        """Limita zilnică Spotify s-a terminat: restul rulării merge fără Spotify."""
+        if s.tok: log(f'Spotify: limita de cereri s-a terminat (pauză cerută: {pauza or "?"}s). Merg mai departe fără Spotify.')
+        s.tok = None
 
 
 # ---------- stare ----------
@@ -459,6 +471,7 @@ def sp_unul(sp, tip, i):
         except urllib.error.HTTPError as e:
             if e.code in (400, 404): return None
             w = int(e.headers.get('Retry-After') or 0)
+            if e.code == 429 and w > 60: sp.blocat(w)
             if e.code in (401, 403) or w > 60: raise Stop(f'cod {e.code}, pauză cerută {w}s')
             time.sleep(w + 1 if w else 5 * (k + 1))
         except (urllib.error.URLError, TimeoutError):
@@ -466,16 +479,19 @@ def sp_unul(sp, tip, i):
     raise Stop('nu răspunde')
 
 
+MAX_COPERTI = 40   # Spotify dă ~500 de cereri pe zi, iar pozele și lansările au și ele nevoie de ele
+
+
 def coperti(sp, D, pana):
     """Coperta (doar linkul) și durata, unde lipsesc, după linkul Spotify pe care îl are deja fiecare intrare."""
     if not sp.tok: log('Coperți: sar peste, nu am Spotify.'); return 0
     cer = {}
-    for k in ('projects', 'singles', 'features'):   # proiectele întâi
+    for k in ('projects', 'singles'):   # la featuring-uri coperta vine din Apple Music, odată cu preview-ul
         for a in D['artists']:
             for it in a[k]:
                 if not it.get('art') and sp_id(it): cer.setdefault(sp_id(it), []).append(it)
     n, lipsa = 0, []
-    for (tip, i), its in cer.items():
+    for (tip, i), its in list(cer.items())[:MAX_COPERTI]:
         if time.time() > pana: log('Coperți: s-a terminat timpul, continui data viitoare.'); break
         try: x = sp_unul(sp, tip, i)
         except Stop as e: log(f'Coperți: Spotify s-a oprit ({e}), continui data viitoare.'); break
@@ -546,7 +562,7 @@ def preview_uri(D, st, pana):
                           if nt(q.get('trackName', '')) == nt(it['t']) and any(nt(l) and nt(l) in nt(q.get('artistName', '')) for l in re.split(r',|&', lead))), None)
                 if x and x.get('previewUrl') and (not it.get('sec') or abs((x.get('trackTimeMillis') or 0) / 1000 - it['sec']) <= 4):
                     it['pv'] = it.get('pv') or x['previewUrl']; it['sec'] = it.get('sec') or round((x.get('trackTimeMillis') or 0) / 1000); n += 1
-                    if not it.get('art') and x.get('artworkUrl100'): it['art'] = art600(x['artworkUrl100'])   # Spotify dă doar ~400 de coperți pe rulare
+                    if not it.get('art') and x.get('artworkUrl100'): it['art'] = art600(x['artworkUrl100'])
                 else: gata.add(it['id'])
     st['fara_pv'] = sorted(gata)
     log(f'Preview-uri: {n} completate.')
