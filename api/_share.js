@@ -3,10 +3,11 @@
 import { h, img, avatarData, LOGO, CHECK, tagPill, lada } from './_card.js';
 
 // insignele fixe (aceleași ca în app.js): id -> [icon, titlu, raritate]
+const INSIGNE = false; // ascunse până revin ca discuri (la fel ca în app.js)
 const BADGES = {"first": ["🎧", "Primul disc", 1], "p10": ["💿", "Colecționar", 1], "p25": ["📀", "Raft plin", 2], "p50": ["🗄️", "Arhivar", 2], "p100": ["🏛️", "Muzeu", 3], "p250": ["🌌", "Biblioteca din Alexandria", 4], "h10": ["⏱️", "10 ore", 1], "h24": ["🌙", "O zi întreagă", 2], "h50": ["🔋", "Maratonist", 3], "h100": ["🌍", "Turneu mondial", 4], "perf1": ["💯", "Fără skip", 1], "perf5": ["✨", "Gust impecabil", 3], "critic": ["🧊", "Critic dur", 2], "tier10": ["🏆", "Tier master", 2], "tierS": ["👑", "Doar legende", 2], "sf50": ["🎯", "Vânător de single-uri", 2], "sf200": ["📻", "Radio ambulant", 3], "sf500": ["🛰️", "Antena satelit", 4], "old": ["🦕", "Arheolog", 2], "fresh": ["📅", "La zi", 2], "tour": ["🧳", "Turistul", 3], "pick3": ["🎲", "Lasă soarta", 1], "vs": ["⚔️", "Duelist", 1], "bl10": ["👂", "Ureche fină", 1], "bl50": ["🎼", "Shazam uman", 2], "st5": ["🔥", "În formă", 2], "st10": ["☄️", "De neoprit", 3], "bl6k": ["🧠", "Enciclopedie", 4], "night": ["🦉", "Bufnița", 2], "binge": ["🍿", "Binge", 2], "loyal": ["🫡", "Fan devotat", 3]};
 const BADGES_EN = {"first": "First record", "p10": "Collector", "p25": "Full shelf", "p50": "Archivist", "p100": "Museum", "p250": "Library of Alexandria", "h10": "10 hours", "h24": "A whole day", "h50": "Marathoner", "h100": "World tour", "perf1": "No skips", "perf5": "Flawless taste", "critic": "Tough critic", "tier10": "Tier master", "tierS": "Legends only", "sf50": "Singles hunter", "sf200": "Walking radio", "sf500": "Satellite dish", "old": "Archaeologist", "fresh": "Up to date", "tour": "The tourist", "pick3": "Leave it to fate", "vs": "Duelist", "bl10": "Good ear", "bl50": "Human Shazam", "st5": "On a roll", "st10": "Unstoppable", "bl6k": "Encyclopedia", "night": "Night owl", "binge": "Binge", "loyal": "Die-hard fan"};
 // textele cardului în engleză (?l=en, când omul folosește site-ul în engleză)
-const EN = { 'proiecte ascultate': 'projects listened to', 'de muzică': 'of music', 'insigne': 'badges', 'ARTIST PREFERAT': 'FAVORITE ARTIST', 'ALBUM PREFERAT': 'FAVORITE ALBUM', 'VITRINA': 'SHOWCASE', 'ASCULTATE RECENT': 'RECENTLY PLAYED', 'BRONZ': 'BRONZE', 'ARGINT': 'SILVER', 'AUR': 'GOLD', 'DIAMANT': 'DIAMOND' };
+const EN = { 'proiecte ascultate': 'projects listened to', 'de muzică': 'of music', 'insigne': 'badges', 'single-uri și feat-uri': 'singles & features', 'ARTIST PREFERAT': 'FAVORITE ARTIST', 'ALBUM PREFERAT': 'FAVORITE ALBUM', 'VITRINA': 'SHOWCASE', 'ASCULTATE RECENT': 'RECENTLY PLAYED', 'BRONZ': 'BRONZE', 'ARGINT': 'SILVER', 'AUR': 'GOLD', 'DIAMANT': 'DIAMOND' };
 const TIERC = ['', ['#8a5a35', '#f3c49a'], ['#80868f', '#f4f7fa'], ['#a87b16', '#fff0b0'], ['#4fc8f5', '#e7c8ff']];
 const TIERN = ['', 'BRONZ', 'ARGINT', 'AUR', 'DIAMANT'];
 
@@ -51,9 +52,9 @@ export async function shareTree(p, fmt, inc, lang) {
   const proj = done.filter(([k]) => ITEM[k].kind === 'p');
   // secțiunile alese (și pe care profilul le are)
   const S = [];
-  if (inc.has('s') && p.checks) S.push(['s', [[proj.length, T('proiecte ascultate')], [fmtH(proj.reduce((s, [k]) => s + ITEM[k].min, 0)), T('de muzică')], [Object.keys(unl).length, T('insigne')]]]);
+  if (inc.has('s') && p.checks) S.push(['s', [[proj.length, T('proiecte ascultate')], [fmtH(proj.reduce((s, [k]) => s + ITEM[k].min, 0)), T('de muzică')], [done.length - proj.length, T('single-uri și feat-uri')]]]);
   if (inc.has('f') && (A[p.fav_artist] || ITEM[p.fav_album])) S.push(['f', null]);
-  if (inc.has('b') && p.unl) {
+  if (INSIGNE && inc.has('b') && p.unl) {
     const got = Object.keys(unl).map(id => [id, badge(id, A, en)]).filter(x => x[1]);
     const pins = ((p.meta || {}).pins || []).filter(id => unl[id] && badge(id, A, en));
     const list = (pins.length ? pins.map(id => badge(id, A, en)) : got.sort((x, y) => y[1].tier - x[1].tier || String(unl[y[0]]).localeCompare(String(unl[x[0]]))).map(x => x[1])).slice(0, 3);

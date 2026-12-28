@@ -1,7 +1,7 @@
 {
   "name": "Lada cu discografii",
   "short_name": "Lada",
-  "description": "Discografii rap complete. Bifezi ce ai ascultat, dai note, deblochezi insigne.",
+  "description": "Discografii rap complete. Bifezi ce ai ascultat, dai note, vezi statistici.",
   "lang": "ro",
   "start_url": "/",
   "display": "standalone",

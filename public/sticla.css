@@ -1,0 +1,215 @@
+/* Lada cu discografii: sistemul de sticlă. Se încarcă după style.css.
+   Patru materiale: bară, fereastră, card, control. Orice chenar nou folosește unul dintre ele.
+   Reguli: sticla cu blur nu stă niciodată în altă sticlă cu blur; coperțile rămân curate; nu se animă raza de blur. */
+
+/* ---------- valorile de bază ---------- */
+:root{
+  --r-xs:8px;--r-sm:12px;--r-md:20px;--r-lg:28px;--r-pill:999px;--r:var(--r-md);
+  --arc:linear(0,.025,.089,.175,.272,.372,.47,.561,.643,.715,.777,.83,.874,.909,.937,.959,.976,.988,.997,1.003,1.007,1.01,1.011,1.011,1.011,1.01,1.009,1.008,1);
+  --arc2:linear(0,.047,.163,.315,.479,.635,.772,.885,.971,1.032,1.07,1.09,1.095,1.09,1.079,1.064,1.049,1.034,1.021,1.01,1.002,.997,.993,.991,.991,.992,.993,.994,1);
+  --b-bar:24px;--b-win:34px;--b-card:20px;--sat:170%;
+  --t-bar:.64;--t-win:.66;--t-card:.062;--t-card0:.34;--bob:.55;--luciu:.30;--lum:1
+}
+
+:root{
+  --card:rgb(255 255 255/var(--t-card));--card2:#1d1d24;--surf:rgb(20 20 26/var(--t-win));--panel:var(--card);--plbg:transparent;
+  --bg2:#17171d;--line:rgb(255 255 255/.11);--w03:rgb(255 255 255/.045);--w05:rgb(255 255 255/.07);--w08:rgb(255 255 255/.1);--w10:rgb(255 255 255/.14);--inp:rgb(0 0 0/.28);--mut:#a9a7b2;
+  --m-bar:rgb(15 15 20/var(--t-bar));--m-card0:rgb(14 14 19/var(--t-card0));
+  --muche:inset 0 1px 1px -.5px rgb(255 255 255/calc(var(--luciu)*1.35)),inset 0 -1px 1px -.5px rgb(255 255 255/calc(var(--luciu)*.42)),inset 1px 0 1px -.8px rgb(255 255 255/calc(var(--luciu)*.5)),inset -1px 0 1px -.8px rgb(255 255 255/calc(var(--luciu)*.32));
+  --umbra:0 18px 50px -22px rgb(0 0 0/.7);--umbra-w:0 40px 110px -24px rgb(0 0 0/.85);
+  --granule:url(/assets/granule.png);--focus:0 0 0 2px #fff,0 0 0 4px rgb(0 0 0/.85)
+}
+:root[data-theme=light]{
+  --bg:#e9e7e2;--card:rgb(255 255 255/.5);--card2:#dedbd4;--surf:rgb(252 251 248/calc(var(--t-win) + .1));--bg2:#fbfaf7;
+  --line:rgb(20 20 40/.12);--w03:rgb(20 20 40/.035);--w05:rgb(20 20 40/.055);--w08:rgb(20 20 40/.08);--w10:rgb(20 20 40/.11);--inp:rgb(255 255 255/.65);--mut:#565360;
+  --m-bar:rgb(250 249 246/calc(var(--t-bar) + .1));--m-card0:rgb(255 255 255/calc(var(--t-card0)*.6));
+  --muche:inset 0 1px 1px -.5px rgb(255 255 255/.95),inset 0 0 0 .5px rgb(255 255 255/.5),inset 0 -1px 1px -.5px rgb(20 20 40/.12);
+  --umbra:0 14px 36px -20px rgb(40 36 60/.34);--umbra-w:0 36px 90px -26px rgb(40 36 60/.45);--focus:0 0 0 2px #111,0 0 0 4px rgb(255 255 255/.9)
+}
+
+/* ---------- lumina din spate: fără ea sticla nu se vede pe negru ---------- */
+#bg{background:
+  radial-gradient(56vmax 44vmax at 86% -8%,color-mix(in oklab,var(--ac) calc(30%*var(--lum)),transparent),transparent 72%),
+  radial-gradient(46vmax 40vmax at -8% 34%,color-mix(in oklab,var(--ac) calc(19%*var(--lum)),transparent),transparent 72%),
+  radial-gradient(60vmax 40vmax at 62% 112%,color-mix(in oklab,color-mix(in oklab,var(--ac) 70%,#fff 0%) calc(17%*var(--lum)),transparent),transparent 74%)}
+:root[data-theme=light] #bg{background:
+  radial-gradient(56vmax 44vmax at 86% -8%,color-mix(in oklab,var(--ac) calc(46%*var(--lum)),transparent),transparent 72%),
+  radial-gradient(46vmax 40vmax at -8% 34%,color-mix(in oklab,var(--ac) calc(32%*var(--lum)),transparent),transparent 72%),
+  radial-gradient(60vmax 40vmax at 62% 112%,color-mix(in oklab,var(--ac) calc(26%*var(--lum)),transparent),transparent 74%)}
+main{animation:none}
+
+/* ---------- 1. cardul ---------- */
+/* puține și mari pe ecran: blur adevărat */
+.kpi,.astats .kpi,.box,.panel,.alp-body .panel,.gband,.gnote,.pk,.tema-b,.tier,.vside,.vslot,.bres,.bstart,.frshare,.plock,.pcta,.gen,.rows,.xp .apr{
+  border:1px solid var(--w05);box-shadow:var(--muche),var(--umbra);-webkit-backdrop-filter:blur(var(--b-card)) saturate(var(--sat));backdrop-filter:blur(var(--b-card)) saturate(var(--sat))}
+.kpi,.box,.panel,.alp-body .panel,.gband,.gnote,.tema-b,.tier,.vside,.vslot,.bres,.bstart,.frshare,.plock,.pcta,.rows{border-radius:var(--r-md)}
+/* multe pe ecran: aceeași înfățișare, fără blur propriu */
+.frw,.fev,.lbr,.pnote,.pvb,.ptr,.pfa,.pfv,.bo,.abr,.fr1,.pmine,.bcard,.xp .xo li{border:1px solid var(--w05);border-radius:var(--r-md);box-shadow:var(--muche);background-color:var(--m-card0)}
+.kpi,.astats .kpi,.box,.panel,.alp-body .panel,.rows,.tier,.vside,.bres,.frshare,.plock{background:linear-gradient(180deg,rgb(255 255 255/calc(var(--t-card)*.7)),transparent 46%),linear-gradient(var(--card),var(--card)),var(--m-card0)}
+.tema-b,.pk,.gen,.gband,.gnote,.pcta,.vslot,.bstart{background-color:var(--m-card0)}
+.pk,.gen{border-radius:var(--r-lg)}
+.crate{border-radius:var(--r-md);border-color:var(--w08);box-shadow:var(--umbra)}
+/* generațiile: culoarea lor intră în sticlă */
+.gen{padding:24px;gap:18px;border-color:color-mix(in srgb,var(--c) 26%,var(--w08));background:radial-gradient(90% 130% at 100% 0,color-mix(in oklab,var(--c) 30%,transparent),transparent 72%),radial-gradient(70% 90% at 0 110%,color-mix(in oklab,var(--c) 13%,transparent),transparent 70%),linear-gradient(180deg,rgb(255 255 255/.06),transparent 46%),var(--m-card0)}
+.gen:hover{box-shadow:var(--muche),0 26px 60px -30px var(--c)}
+.gpics span{border:2px solid rgb(255 255 255/.16);box-shadow:0 6px 16px -8px #000}
+:root[data-theme=light] .gpics span{border-color:#fff}
+.kpi,.box,.panel,.rows,.dlg,.pk,.gen,.tier{position:relative;isolation:isolate}.menu,.mega,.sht,.shr,.pedit,#player{isolation:isolate}
+:is(.kpi,.box,.panel,.rows,.dlg,.menu,.mega,.gen,.tier,.shr)::before,#player::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;background:var(--granule);opacity:var(--bob);pointer-events:none;z-index:-1}
+.rows{padding:8px;gap:2px}.rows:empty{display:none}
+.row{border-radius:var(--r-sm)}.row:hover{background:var(--w05)}
+.yhead{padding:8px 10px 4px;margin:0}
+/* rândurile din ferestre și din panouri stau deja pe sticlă */
+:is(.dlg,.panel,.box,.mega,.sht) .rows{padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}:is(.dlg,.panel,.box,.mega,.sht) .rows::before{display:none}
+
+/* ---------- 2. bara (header, taburi, player, bara de jos) ---------- */
+header#top{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:auto}
+header#top::before{content:"";position:absolute;inset:0 0 auto;height:150%;z-index:-1;pointer-events:none;background:linear-gradient(var(--m-bar),var(--m-bar));
+  -webkit-backdrop-filter:blur(var(--b-bar)) saturate(var(--sat));backdrop-filter:blur(var(--b-bar)) saturate(var(--sat));
+  -webkit-mask-image:linear-gradient(#000 0 52%,transparent);mask-image:linear-gradient(#000 0 52%,transparent);opacity:0;transition:opacity .28s}
+header#top.jos::before{opacity:1}
+.tabs{top:70px;padding:8px;margin:14px 0 18px;border-radius:var(--r-lg);border:1px solid var(--w05);background:var(--m-bar);box-shadow:var(--muche),var(--umbra);
+  -webkit-backdrop-filter:blur(var(--b-bar)) saturate(var(--sat));backdrop-filter:blur(var(--b-bar)) saturate(var(--sat))}
+#player{background:var(--m-bar);border:1px solid var(--w08);border-radius:var(--r-lg);box-shadow:var(--muche),var(--umbra-w);padding:9px 14px 9px 9px;
+  -webkit-backdrop-filter:blur(var(--b-bar)) saturate(var(--sat));backdrop-filter:blur(var(--b-bar)) saturate(var(--sat))}
+#player{position:fixed}
+#player img{border-radius:var(--r-md)}
+
+/* pe bare trece orice copertă pe dedesubt, deci textul secundar e mai deschis */
+header#top,.tabs,#player,#tabbar{--mut:#d4d2db}:root[data-theme=light] :is(header#top,.tabs,#player,#tabbar){--mut:#3d3a46}
+
+/* ---------- 3. fereastra (dialog, meniu, toast) ---------- */
+.ovl,.ovl.mg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(4 4 8/.5)}
+:root[data-theme=light] .ovl{background:rgb(30 28 44/.26)}
+.dlg,.menu,.mega,.bpop,.sht,.shr,.ovl:not(.onb) .pedit{border:1px solid var(--w08);box-shadow:var(--muche),var(--umbra-w);
+  -webkit-backdrop-filter:blur(var(--b-win)) saturate(var(--sat));backdrop-filter:blur(var(--b-win)) saturate(var(--sat))}
+.dlg{border-radius:var(--r-lg);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,transparent),transparent 300px),var(--surf)}
+.shr,.ovl:not(.onb) .pedit{border-radius:var(--r-lg);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 14%,transparent),transparent 300px),var(--surf)}
+.menu,.mega{border-radius:var(--r-md);background:var(--surf);animation:none}.mega{border-radius:var(--r-lg)}
+.sht{background:linear-gradient(180deg,rgb(255 255 255/.05),transparent 120px),rgb(20 20 26/.8);border-radius:var(--r-lg) var(--r-lg) 0 0}:root[data-theme=light] .sht{background:rgb(252 251 248/.88)}
+.shg a{border:1px solid var(--w05);border-radius:var(--r-md);background:var(--w05)}
+.menu button,.menu a,.menu label{border-radius:var(--r-sm)}
+.dlg .panel{background:var(--w05);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:var(--r-md)}
+.dlg .bigc,.dlg .bigc img{border-radius:var(--r-md)}
+#toast{background:var(--surf);color:var(--tx);border:1px solid var(--w08);box-shadow:var(--muche),var(--umbra-w);-webkit-backdrop-filter:blur(var(--b-win)) saturate(var(--sat));backdrop-filter:blur(var(--b-win)) saturate(var(--sat))}
+
+/* ---------- 4. controlul (butoane, pastile, câmpuri): fără blur propriu, stau de obicei pe sticlă ---------- */
+.btn,.ib,.tab,.seg,.fbox{border-color:var(--w08)}
+.btn:not(.pri):not(.spb),.ib:not(.accent){background:linear-gradient(180deg,var(--w10),var(--w03));box-shadow:inset 0 1px 1px -.5px rgb(255 255 255/calc(var(--luciu)*1.1))}
+.btn:not(.pri):not(.spb):hover,.ib:not(.accent):hover{background:linear-gradient(180deg,var(--w10),var(--w08));border-color:var(--w10)}
+.btn.pri,.btn.spb,.ib.accent,#tabbar .mid i{box-shadow:inset 0 1px 1px rgb(255 255 255/.55),inset 0 -8px 14px -8px rgb(0 0 0/.22),0 10px 26px -12px var(--ac)}
+.seg,.fbox{background:var(--inp);box-shadow:inset 0 1px 2px rgb(0 0 0/.25)}
+:root[data-theme=light] :is(.seg,.fbox){box-shadow:inset 0 1px 2px rgb(20 20 40/.12)}
+:root[data-theme=light] .btn:not(.pri):not(.spb),:root[data-theme=light] .ib:not(.accent){background:linear-gradient(180deg,rgb(255 255 255/.85),rgb(255 255 255/.4));box-shadow:inset 0 1px 1px #fff,0 4px 12px -8px rgb(40 36 60/.5)}
+.btn,.ib,.tab,.kpi,.card,#nav a,.seg button{-webkit-tap-highlight-color:transparent}
+.btn:active,.ib:active,.tab:active,.seg button:active{transform:scale(.96);transition-duration:.09s}
+.btn,.ib,.tab,.seg button{transition:transform .45s var(--arc2),background .2s,color .2s,border-color .2s}
+:is(.btn,.ib,.tab,.seg button,#nav a,.card,.row,.hk,.ck,#tabbar>*,.me):focus-visible{outline:0;box-shadow:var(--focus)}
+
+/* picătura: pastila de sticlă lichidă care alunecă sub butonul ales */
+#nav,.tabs,.seg,#tabbar{position:relative}.tabs{position:sticky}
+.pic{position:absolute;left:0;top:0;z-index:0;border-radius:var(--r-pill);pointer-events:none;
+  background:radial-gradient(120% 90% at 30% 0,rgb(255 255 255/.34),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--c,var(--ac)) 46%,rgb(255 255 255/.16)),color-mix(in srgb,var(--c,var(--ac)) 24%,rgb(255 255 255/.08)));
+  box-shadow:inset 0 1px 1px rgb(255 255 255/.6),inset 0 -1px 1px rgb(255 255 255/.18),inset 0 0 12px -2px rgb(255 255 255/.2),0 8px 20px -10px rgb(0 0 0/.6);
+  transition:transform .52s var(--arc),width .52s var(--arc),height .3s}
+.pic.fara{transition:none}
+.seg>.pic{background:linear-gradient(180deg,rgb(255 255 255/.24),rgb(255 255 255/.1))}
+:root[data-theme=light] .pic{background:radial-gradient(120% 90% at 30% 0,rgb(255 255 255/.8),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--c,var(--ac)) 50%,rgb(255 255 255/.6)),color-mix(in srgb,var(--c,var(--ac)) 34%,rgb(255 255 255/.5)));box-shadow:inset 0 1px 1px #fff,0 6px 16px -9px rgb(40 36 60/.55)}
+:root[data-theme=light] .seg>.pic{background:linear-gradient(#fff,rgb(255 255 255/.8))}
+#nav>:not(.pic),.tabs>:not(.pic),.seg>button,#tabbar>:not(.pic){position:relative;z-index:1}
+#nav a.on,#nav .nl.on,.tab.on{background:none!important;color:var(--tx);border-color:transparent}.seg button.on{background:none;color:var(--tx)}
+.tab{border-color:transparent}
+#nav a:not(.on):hover{background:none;color:var(--tx)}
+
+#tabbar>.pic{position:absolute}#acov{view-transition-name:coperta}
+/* pozele din spatele titlului urcă și sub header, altfel se vede o margine dreaptă */
+.ahead,.alp{margin-inline:calc((100% - var(--lat,100vw))/2);padding-inline:calc((var(--lat,100vw) - 100%)/2)} /* pozele ajung până la marginile ferestrei; --lat vine din sticla.js */
+.ahead{margin-top:-74px;padding-top:134px}
+.ahead .wall{-webkit-mask-image:linear-gradient(#000 45%,transparent 88%);mask-image:linear-gradient(#000 45%,transparent 88%)}
+.ahead:before{-webkit-mask-image:linear-gradient(#000 55%,transparent 96%);mask-image:linear-gradient(#000 55%,transparent 96%)}
+.ahead:before{background:linear-gradient(90deg,rgb(11 11 13/.86) 8%,transparent 72%),linear-gradient(180deg,rgb(11 11 13/.3),rgb(11 11 13/.62) 60%,transparent)}
+:root[data-theme=light] .ahead:before{background:linear-gradient(90deg,rgb(233 231 226/.9) 8%,transparent 72%),linear-gradient(180deg,rgb(233 231 226/.4),rgb(233 231 226/.72) 60%,transparent)}
+.alp-bg{top:-74px;height:760px;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}.alp-bg:after{display:none}
+.card .tt{background:none;padding:0;border-radius:0} /* eticheta de titlu prindea din greșeală fundalul unei pastile */
+/* pe deschis, accentul ca text e prea palid: îl închid */
+:root[data-theme=light] :is(.hero h1 em,.kick,.pk .kick,.astats .kpi b,.yhead,.tl b,.pk-time b,.gi b,.ghead h1,.bstart b,.pu){color:color-mix(in oklab,var(--c,var(--ac)) 66%,#0b1020)}
+:root[data-theme=light] .hero h1 em{color:color-mix(in oklab,var(--ac) 74%,#0b1020)}
+
+/* fereastra de cont e închisă la culoare și pe tema deschisă */
+:root[data-theme=light] .onb{--mut:#a9a7b2;--inp:rgb(0 0 0/.35);--luciu:.3}
+:root[data-theme=light] .onb .seg{background:rgb(0 0 0/.35);box-shadow:inset 0 1px 2px rgb(0 0 0/.25)}
+:root[data-theme=light] .onb .seg>.pic{background:linear-gradient(180deg,rgb(255 255 255/.24),rgb(255 255 255/.1));box-shadow:inset 0 1px 1px rgb(255 255 255/.6)}
+:root[data-theme=light] .onb :is(.btn:not(.pri):not(.spb),.ib:not(.accent)){background:linear-gradient(180deg,rgb(255 255 255/.16),rgb(255 255 255/.06));box-shadow:inset 0 1px 1px -.5px rgb(255 255 255/.4)}
+.pt{margin-bottom:26px}
+
+/* ---------- telefon: bara de jos plutește ---------- */
+@media (max-width:760px){
+  #tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:62px;padding:5px;border-radius:31px;border:1px solid var(--w08);background:var(--m-bar);box-shadow:var(--muche),var(--umbra-w);position:fixed;
+    -webkit-backdrop-filter:blur(var(--b-bar)) saturate(var(--sat));backdrop-filter:blur(var(--b-bar)) saturate(var(--sat));transition:transform .5s var(--arc);transform-origin:50% 100%}
+  #tabbar.mic{transform:scale(.9) translateY(4px)}
+  #tabbar .mid i{margin-top:0;width:44px;height:44px}#tabbar .mid span{display:none}
+  #tabbar .on svg{stroke:currentColor}
+  #player{bottom:calc(82px + env(safe-area-inset-bottom));width:calc(100% - 24px)}
+  .tabs{top:62px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs>*{flex:none}
+  body.pl{padding-bottom:180px}
+  .rows{padding:5px;margin:0 -4px}
+}
+
+/* ---------- aer între secțiuni și rânduri de coperți fără slider ---------- */
+h2.sec,body[data-page=home] h2.sec{margin-top:clamp(52px,6.4vw,104px);margin-bottom:22px}
+.kpis,body[data-page=home] .kpis{gap:18px}.kpi{padding:22px 24px}
+.pk{margin-top:clamp(56px,6.4vw,96px)}
+.hero{padding:56px 0 40px}
+.gens{gap:22px}
+.sgrid{gap:22px}.box{padding:28px}
+.grid{gap:30px 22px}h3.grp{margin:44px 0 18px}#list>h3.grp:first-child{margin-top:26px}
+.tl{margin-top:40px}.astats{gap:16px;margin-top:30px}
+.tabs{margin:26px 0 28px}
+.alp-body{gap:22px}.alp-body .panel{padding:22px}
+.row{padding:10px 12px}
+.phead,.prof .kpis{margin-bottom:26px}
+@media (min-width:761px){
+  .strip{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:22px;overflow:visible;padding:4px 0}
+  .strip>.card{width:auto}
+}
+@media (max-width:760px){
+  .hero{padding:26px 0 26px}.kpis,body[data-page=home] .kpis{gap:12px}.kpi{padding:16px 18px}.box{padding:20px}.gens{gap:14px}.gen{padding:20px}.grid{gap:22px 14px}.astats{gap:12px}.row{padding:9px 8px}
+  .strip{scrollbar-width:none;margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px;gap:14px}.strip::-webkit-scrollbar{display:none}
+}
+
+/* ---------- mișcarea ---------- */
+.card{transition:transform .5s var(--arc2)}
+@media (hover:hover){.card:hover{transform:translateY(-4px)}}
+.card:active{transform:scale(.975)}
+.hk.bum svg{animation:x-bum .55s var(--arc2)}.ck.bum svg{animation:x-bum .5s var(--arc2)}
+@keyframes x-bum{0%{transform:scale(.4)}100%{transform:none}}
+.hk{position:relative}.hk .stropi{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.hk .stropi i{position:absolute;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--c);animation:x-strop .6s cubic-bezier(.1,.7,.2,1) both}
+@keyframes x-strop{from{transform:rotate(var(--u)) translateX(6px) scale(1)}to{transform:rotate(var(--u)) translateX(22px) scale(0);opacity:0}}
+::view-transition-old(root){animation:x-iese .16s ease-in both}
+::view-transition-new(root){animation:x-intra .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes x-iese{to{opacity:0}}@keyframes x-intra{from{opacity:0;transform:translateY(10px)}}
+::view-transition-group(coperta){animation-duration:.5s;animation-timing-function:var(--arc)}
+::view-transition-old(coperta),::view-transition-new(coperta){height:100%;width:100%;object-fit:cover;border-radius:16px;overflow:clip}
+::view-transition-group(bara),::view-transition-group(jos),::view-transition-group(pl){animation:none;z-index:9}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .box,.gen,.strip{animation:x-urca linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes x-urca{from{transform:translateY(26px) scale(.985)}}
+}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- treptele de efect: complet, ușor (telefoane slabe), oprit ---------- */
+:root[data-fx=usor]{--b-bar:14px;--b-win:18px}
+:root[data-fx=usor] :is(.kpi,.box,.panel,.gband,.gnote,.pk,.tema-b,.tier,.vside,.vslot,.bres,.bstart,.frshare,.plock,.pcta,.gen,.rows){-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-fx=usor]{--m-card0:rgb(18 18 24/.78)}:root[data-fx=usor][data-theme=light]{--m-card0:rgb(255 255 255/.45)}
+:root[data-fx=oprit]{--m-bar:rgb(18 18 23/.97);--surf:#1a1a20;--m-card0:#16161b;--card:#1b1b21;--bob:0}
+:root[data-fx=oprit][data-theme=light]{--m-bar:rgb(250 249 246/.98);--surf:#fbfaf7;--m-card0:#fff;--card:#fff}
+:root[data-fx=oprit] *,:root[data-fx=oprit] *::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--m-bar:rgb(18 18 23/.97);--surf:#1a1a20;--m-card0:#16161b}:root[data-theme=light]{--m-bar:rgb(250 249 246/.98);--surf:#fbfaf7;--m-card0:#fff}}
+@media (prefers-reduced-transparency:reduce){:root{--m-bar:rgb(18 18 23/.97);--surf:#1a1a20;--m-card0:#16161b}:root[data-theme=light]{--m-bar:rgb(250 249 246/.98);--surf:#fbfaf7;--m-card0:#fff}}
+@media (prefers-contrast:more){:root{--w05:rgb(255 255 255/.4);--w08:rgb(255 255 255/.45);--mut:#d6d4dd}:root[data-theme=light]{--w05:rgb(0 0 0/.4);--w08:rgb(0 0 0/.45);--mut:#33313a}}
+@media (forced-colors:active){.kpi,.box,.panel,.dlg,.menu,#player,.tabs,#tabbar{border:1px solid CanvasText}}
+
+/* butonul Google rămâne alb, cum cere marca lor */
+.btn.gbtn,.btn.gbtn:hover{background:#fff!important;color:#1f1f1f!important}

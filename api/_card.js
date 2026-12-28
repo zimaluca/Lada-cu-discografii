@@ -32,7 +32,7 @@ export function summary(p, lang) {
   if (p.checks) {
     const n = Object.entries(p.checks).filter(([k, v]) => k.includes('-p-') && v && v.done !== false).length;
     out.push([n, en ? (n === 1 ? 'project listened to' : 'projects listened to') : n === 1 ? 'proiect ascultat' : 'proiecte ascultate']);
-    const b = Object.keys(p.unl || {}).length; if (b) out.push([b, en ? (b === 1 ? 'badge' : 'badges') : b === 1 ? 'insignă' : 'insigne']);
+    const b = 0; /* insignele sunt ascunse până revin ca discuri: Object.keys(p.unl || {}).length */ if (b) out.push([b, en ? (b === 1 ? 'badge' : 'badges') : b === 1 ? 'insignă' : 'insigne']);
   }
   if (p.friends != null) out.push([p.friends, en ? (p.friends === 1 ? 'friend' : 'friends') : p.friends === 1 ? 'prieten' : 'prieteni']);
   return out;

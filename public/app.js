@@ -265,6 +265,8 @@ function confetti(x, y, c) {
     p.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(ang) * v}px,${Math.sin(ang) * v + 120}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => p.remove();
   }
 }
+/* insignele sunt ascunse până revin ca discuri. Ce deblochează lumea se salvează mai departe (S.unl), doar că nu se vede nicăieri. */
+const INSIGNE = false;
 function badges(it) {
   let b = '';
   if (it.av === 'sc') b += `<span class="badge sc">${_t('Doar SoundCloud')}</span>`;
@@ -322,7 +324,7 @@ function nav(cur) {
     <a href="#/vs" class="${cur === 'vs' ? 'on' : ''}">${_t('Comparații')}</a>
     <a href="#/blind" class="${cur === 'blind' ? 'on' : ''}">${_t('Blind test')}</a>
     <a href="#/duel" class="${cur === 'duel' ? 'on' : ''}">${_t('Duel')}</a>
-    <a href="#/insigne" class="${cur === 'insigne' ? 'on' : ''}">${_t('Insigne')}</a>
+    ${INSIGNE ? `<a href="#/insigne" class="${cur === 'insigne' ? 'on' : ''}">${_t('Insigne')}</a>` : ''}
     <a href="#/prieteni" class="${cur === 'prieteni' ? 'on' : ''}">${_t('Prieteni')}<i class="frn"></i></a>`;
   const more = ['stats', 'vs', 'blind', 'duel', 'insigne', 'prieteni', 'profile'].includes(cur);
   const tb = $('#tabbar');
@@ -340,6 +342,7 @@ function nav(cur) {
     ? `${avHtml(m.name, m.avatar, '', `<i class="sy ${syncSt}"></i>`, m.user)}<span class="nm">${esc(m.name)}</span>`
     : `<span class="avh${echCls(ECH_ON ? echMine() : null)}"><span class="av guest">${ic.user}</span><i class="hat" aria-hidden="true"></i></span><span class="nm">${_t('Intră în cont')}</span>`;
 }
+const sticlaTxt = () => document.documentElement.dataset.fx === 'oprit' ? _t('Transparență normală') : _t('Mai puțină transparență');
 function openMore() {
   const cur = document.body.dataset.page;
   const L2 = [['#/prieteni', 'prieteni', _t('Prieteni'), _t('Cereri, prieteni, caută oameni'), '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>'],
@@ -347,10 +350,10 @@ function openMore() {
     ['#/vs', 'vs', _t('Comparații'), _t('Doi artiști față în față'), '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'],
     ['#/blind', 'blind', _t('Blind test'), _t('Ghicește piesa după 30s'), '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>'],
     ['#/duel', 'duel', _t('Duel de albume'), _t('Tu alegi câștigătorul'), '<path d="m4 4 7 7M4 4h4M4 4v4M20 4l-7 7M20 4h-4M20 4v4M11 13l-7 7M4 16v4h4M13 13l7 7M20 16v4h-4"/>'],
-    ['#/insigne', 'insigne', _t('Insigne'), _t('Ce ai deblocat până acum'), '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>']];
+    ['#/insigne', 'insigne', _t('Insigne'), _t('Ce ai deblocat până acum'), '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>']].filter(x => INSIGNE || x[1] !== 'insigne');
   layer.innerHTML = `<div class="ovl sheet"><div class="sht"><i class="grab"></i>
     <div class="shg">${L2.map(x => `<a href="${x[0]}" class="${cur === x[1] ? 'on' : ''}"><svg viewBox="0 0 24 24">${x[4]}</svg>${x[1] === 'prieteni' ? '<i class="frn"></i>' : ''}<b>${x[2]}</b><span>${x[3]}</span></a>`).join('')}${me() && me().user ? `<a href="#/u/${esc(me().user)}" class="${cur === 'profile' ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>${_t('Profilul meu')}</b><span>@${esc(me().user)}</span></a>` : ''}</div>
-    <div class="shl"><button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>${_t('Caută')}</button><a href="${LANG === 'en' ? '/discography' : '/discografie'}"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>${_t('Toate discografiile')}</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>${_t('Schimbă tema')}</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>${_t('Feedback')}</button></div></div></div>`;
+    <div class="shl"><button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>${_t('Caută')}</button><a href="${LANG === 'en' ? '/discography' : '/discografie'}"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>${_t('Toate discografiile')}</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>${_t('Schimbă tema')}</button><button data-act="sticla"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="12" rx="3"/><path d="M9 7V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-3"/></svg>${sticlaTxt()}</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>${_t('Feedback')}</button></div></div></div>`;
   document.body.style.overflow = 'hidden'; frBadge();
   const o = $('.ovl', layer); o.addEventListener('click', e => { if (e.target === o || e.target.closest('.shg a,.shl a')) closeLayer(); });
 }
@@ -383,7 +386,7 @@ function route() {
     else if (h[0] === 'stats') { view = {}; nav('stats'); accent(HOMEC); renderStats(); }
     else if (h[0] === 'top') { view = {}; topN = 60; nav('top'); accent('#ffd84c'); renderTop(h[1] || 'rank'); }
     else if (h[0] === 'vs') { view = {}; nav('vs'); accent('#ff6a9a'); renderVs(h[1], h[2]); S.meta = S.meta || {}; if (!S.meta.vs) { S.meta.vs = 1; save(); } }
-    else if (h[0] === 'insigne') { view = {}; nav('insigne'); accent('#ffd84c'); renderBadges(); }
+    else if (h[0] === 'insigne' && INSIGNE) { view = {}; nav('insigne'); accent('#ffd84c'); renderBadges(); }
     else if (h[0] === 'prieteni') { view = {}; nav('prieteni'); accent(HOMEC); renderFriends(); }
     else if (h[0] === 'u' && h[1]) { view = {}; nav('profile'); accent(HOMEC); renderProfile(decodeURIComponent(h[1]).toLowerCase()); }
     else if (h[0] === 'blind') { view = {}; nav('blind'); accent('#7ee08a'); G ? bRound() : renderBlind(); }
@@ -667,7 +670,7 @@ function refresh() {
   else if (h.startsWith('#/top')) renderTop(topMode);
   else if (h.startsWith('#/stats')) renderStats();
   else if (h.startsWith('#/vs')) { const p = h.split('/'); renderVs(p[2], p[3]); }
-  else if (h.startsWith('#/insigne')) renderBadges();
+  else if (h.startsWith('#/insigne') && INSIGNE) renderBadges();
   else if (h.startsWith('#/blind')) { if (!G) renderBlind(); }
   else if ($('.hero')) { const y = scrollY; renderHome(); scrollTo(0, y); }
 }
@@ -1031,7 +1034,7 @@ function exportJson() {
 }
 function openHelp() {
   openLayer(`<div class="dlg" style="width:min(560px,100%)"><button class="ib x" data-close>${ic.x}</button><div class="help"><h2>${_t('Scurtături')}</h2><table>
-    ${[[_t('/ sau Ctrl+K'), 'Caută orice'], ['R', 'Alege-mi un album'], ['H', 'Acasă'], ['1 – 9', 'Sari la un artist'], ['S', 'Statistici'], ['T', 'Clasament / tier list'], ['C', 'Comparații'], ['B', 'Blind test'], ['D', 'Duel de albume'], ['I', 'Insigne'], ['1 – 4', 'Răspuns în blind test'], ['A', 'Lista de artiști'], ['L', 'Temă luminoasă / întunecată'], ['← →', 'Album mai nou / mai vechi (pe pagina de album)'], ['Space', 'Play / pauză la preview'], ['N / P', 'Piesa următoare / anterioară'], ['Esc', 'Închide fereastra'], ['?', 'Fereastra asta']].map(r => `<tr><td><kbd>${r[0]}</kbd></td><td>${_t(r[1])}</td></tr>`).join('')}
+    ${[[_t('/ sau Ctrl+K'), 'Caută orice'], ['R', 'Alege-mi un album'], ['H', 'Acasă'], ['1 – 9', 'Sari la un artist'], ['S', 'Statistici'], ['T', 'Clasament / tier list'], ['C', 'Comparații'], ['B', 'Blind test'], ['D', 'Duel de albume'], ['I', 'Insigne'], ['1 – 4', 'Răspuns în blind test'], ['A', 'Lista de artiști'], ['L', 'Temă luminoasă / întunecată'], ['← →', 'Album mai nou / mai vechi (pe pagina de album)'], ['Space', 'Play / pauză la preview'], ['N / P', 'Piesa următoare / anterioară'], ['Esc', 'Închide fereastra'], ['?', 'Fereastra asta']].filter(r => INSIGNE || r[0] !== 'I').map(r => `<tr><td><kbd>${r[0]}</kbd></td><td>${_t(r[1])}</td></tr>`).join('')}
   </table></div></div>`, HOMEC);
 }
 
@@ -1527,6 +1530,7 @@ const GNOTE = {
   insigne: _t('Insignele le deblochezi bifând albume și jucând blind test. Ai nevoie de cont ca să le păstrezi.'),
   vs: _t('Comparația pune față în față scorurile tale. Fără cont vezi doar cifrele artiștilor.')
 };
+if (!INSIGNE) delete GNOTE.insigne;
 function guestDecor(pg) { if (!USER && SB && GNOTE[pg] && !$('.gnote', app)) app.insertAdjacentHTML('afterbegin', gnote(GNOTE[pg])); }
 function guestBand() {
   if (USER || !SB) return '';
@@ -1629,6 +1633,7 @@ function openMe() {
     <button data-act="editprof">${m.user ? _t('Editează profilul și confidențialitatea') : _t('Fă-ți profilul')}</button>
     <hr>
     <button data-act="theme">${document.documentElement.dataset.theme === 'light' ? _t('Temă întunecată') : _t('Temă luminoasă')} <kbd style="margin-left:auto">L</kbd></button>
+    <button data-act="sticla">${sticlaTxt()}</button>
     <button data-act="export">${_t('Salvează o copie a progresului (.json)')}</button>
     <label>${_t('Încarcă progresul dintr-un fișier')}<input type="file" accept=".json,application/json" id="imp" hidden></label>
     <button data-act="help">${_t('Scurtături de la tastatură')} <kbd style="margin-left:auto">?</kbd></button>
@@ -1662,14 +1667,14 @@ async function profAct(k) {
     return;
   }
   if (k === 'delprof') {
-    if (!confirm(_t('Ștergi TOT progresul din cont (bife, scoruri, tier list, insigne, blind test), pe toate dispozitivele? Nu se poate anula.'))) return;
+    if (!confirm(_t('Ștergi TOT progresul din cont (bife, scoruri, tier list, blind test), pe toate dispozitivele? Nu se poate anula.'))) return;
     const r = Date.now(); S = fresh(); S.resetAt = r; snap(); save(); closeLayer(); refresh(); toast(_t('Progresul a fost șters'));
   }
 }
 
 /* ---------- profiluri (faza 1) ---------- */
 let PROF = null, ADMIN = false, AUTHK = false;
-const PRIV = [['progress', _t('Progres și statistici'), _t('Ce ai ascultat, ore, insigne și vitrina ta')], ['tiers', _t('Tier list și scoruri'), _t('Tier list-ul și cât ai păstrat din fiecare album')], ['activity', _t('Activitate'), _t('Ce ai ascultat recent, în feed-ul prietenilor. Pe „Doar eu” nu ești numărat nici în topul anonim „Ce ascultă lumea”')], ['notes', _t('Notele de la albume'), _t('Ce scrii la „Notă” pe fiecare album')]];
+const PRIV = [['progress', _t('Progres și statistici'), _t('Ce ai ascultat și câte ore')], ['tiers', _t('Tier list și scoruri'), _t('Tier list-ul și cât ai păstrat din fiecare album')], ['activity', _t('Activitate'), _t('Ce ai ascultat recent, în feed-ul prietenilor. Pe „Doar eu” nu ești numărat nici în topul anonim „Ce ascultă lumea”')], ['notes', _t('Notele de la albume'), _t('Ce scrii la „Notă” pe fiecare album')]];
 const PDEF = { progress: 'friends', tiers: 'friends', activity: 'friends', notes: 'private', insta: 'friends' };
 PRIV.push(['insta', 'Instagram', _t('Butonul spre contul tău de Instagram, dacă l-ai pus')]);
 /* profil v2: culoare, favorite, Instagram, vitrina de insigne */
@@ -1845,7 +1850,7 @@ function openProfileEdit(first) {
   };
 }
 const SHF = [['link', 'Link', '1200×630'], ['post', _t('Postare'), '4:5'], ['story', 'Story', '9:16']];
-const SHI = [['s', _t('Statistici')], ['b', _t('Vitrina')], ['f', _t('Favorite')], ['t', 'Tier S'], ['r', _t('Ascultate recent')]];
+const SHI = [['s', _t('Statistici')], ['b', _t('Vitrina')], ['f', _t('Favorite')], ['t', 'Tier S'], ['r', _t('Ascultate recent')]].filter(x => INSIGNE || x[0] !== 'b');
 function openShare(P) {
   const link = profLink(P.username);
   let st = { f: 'story', post: ['s', 'f', 'b'], story: ['s', 'f', 'b', 't'] };
@@ -1937,8 +1942,8 @@ async function renderProfile(uname) {
       <div class="kpi"><b>${g.pd}<small>/${g.p}</small></b><span>${_t('proiecte ascultate')}</span></div>
       <div class="kpi"><b>${fmtMin(g.min) || '0 min'}</b><span>${_t('de muzică (proiecte)')}</span></div>
       <div class="kpi"><b>${g.sd + g.fd}</b><span>${_t('single-uri și featuring-uri')}</span></div>
-      <div class="kpi"><b>${R.got.length}<small>/${R.bl.length}</small></b><span>${_t('insigne')}</span></div></div>`;
-    if (R.vit.list.length) body += `<div class="pvit"><div class="pvh"><h2 class="sec">${_t('Vitrina')}</h2>${mine ? `<button class="btn sm ghost" data-pa="pins">${R.vit.auto ? _t('📌 Alege ce arăți') : _t('📌 Schimbă')}</button>` : ''}</div>
+      ${INSIGNE ? `<div class="kpi"><b>${R.got.length}<small>/${R.bl.length}</small></b><span>${_t('insigne')}</span></div>` : `<div class="kpi"><b>${g.tot ? Math.round(g.kept / g.tot * 100) + '%' : '—'}</b><span>${_t('piese păstrate în medie')}</span></div>`}</div>`;
+    if (INSIGNE && R.vit.list.length) body += `<div class="pvit"><div class="pvh"><h2 class="sec">${_t('Vitrina')}</h2>${mine ? `<button class="btn sm ghost" data-pa="pins">${R.vit.auto ? _t('📌 Alege ce arăți') : _t('📌 Schimbă')}</button>` : ''}</div>
       <div class="pvg">${R.vit.list.map(b => `<div class="pvb t${b.tier || 1}" style="--c:${b.c || pc}">${medal(b, true, 'xl')}<b>${esc(b.t)}</b><span>${esc(b.d)}</span><em>${BTIER[b.tier || 1]}</em></div>`).join('')}</div></div>`;
     if (R.recent.length && (mine || can.activity)) body += `<h2 class="sec">${_t('Ascultate recent')}</h2><div class="prec">${R.recent.map(it => `<a class="prc" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 200)}</span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span></a>`).join('')}</div>`;
     if (R.tiers) body += `<h2 class="sec">Tier list</h2>${R.tiers.some(x => x[2].length) ? `<div class="ptiers">${R.tiers.map(([t, c, L2]) => `<div class="ptr" style="--tc:${c}"><b>${t}</b><div>${L2.map(it => `<a href="#/al/${esc(it.id)}" title="${esc(it.t)} · ${esc(A[it.a].name)}">${cover(it, 120)}</a>`).join('') || '<em>—</em>'}</div></div>`).join('')}</div>` : `<p class="d">${_t('Încă nimic în tier list.')}</p>`}`;
@@ -1965,7 +1970,7 @@ async function renderProfile(uname) {
         ${ADMIN && !mine ? `<button class="btn sm ghost danger" data-pa="${P.banned ? 'unban' : 'ban'}">${P.banned ? _t('Ridică ban-ul') : 'Ban'}</button>` : ''}</div>
     </div></div>
     ${mine ? `<div class="pmine">${_t('Tu vezi tot. Ceilalți văd:')} ${PRIV.map(([k, t]) => `<span>${_t(({ progress: 'Progres', tiers: 'Tier', activity: 'Activitate', notes: 'Notele', insta: 'Instagram' })[k] || k)}: <b>${PLV.find(x => x[0] === ((P.privacy || PDEF)[k] || PDEF[k]))[1]}</b></span>`).join('')} <a href="#" data-pa="edit">${_t('schimbă')}</a></div>` : ''}
-    ${!USER ? `<div class="pcta"><span>${_t('Și tu poți avea lada ta: bifezi albume, faci tier list, deblochezi insigne.')}</span><button class="btn pri sm" data-pa="join">${_t('Fă-ți cont gratuit')}</button></div>` : ''}
+    ${!USER ? `<div class="pcta"><span>${_t('Și tu poți avea lada ta: bifezi albume, faci tier list, vezi statistici.')}</span><button class="btn pri sm" data-pa="join">${_t('Fă-ți cont gratuit')}</button></div>` : ''}
     ${body}</section>`;
   app.onclick = async e => {
     if (!location.hash.startsWith('#/u/')) return;
@@ -2422,7 +2427,7 @@ function checkBadges() {
   if (!fresh.length) { if (first) save(); return; }
   fresh.forEach(b => S.unl[b.id] = today());
   save();
-  if (!first) fresh.slice(0, 3).forEach((b, i) => setTimeout(() => badgePop(b), i * 2600));
+  if (!first && INSIGNE) fresh.slice(0, 3).forEach((b, i) => setTimeout(() => badgePop(b), i * 2600));
 }
 function badgePop(b) {
   const el = document.createElement('div'); el.className = 'bpop'; el.style.setProperty('--c', b.c || 'var(--ac)');
@@ -2620,7 +2625,7 @@ function bEnd() {
   const rec = G.score > (B.best || 0);
   B.best = Math.max(B.best || 0, G.score); B.games = (B.games || 0) + 1; B.correct = (B.correct || 0) + c; B.streakBest = Math.max(B.streakBest || 0, G.best);
   save();
-  setTimeout(() => { if (!USER && SB) app.insertAdjacentHTML('afterbegin', gnote(_t('Ca să-ți păstrezi recordul și să deblochezi insignele de blind test, ai nevoie de cont.'))); });
+  setTimeout(() => { if (!USER && SB) app.insertAdjacentHTML('afterbegin', gnote(_t('Ca să-ți păstrezi recordul de la blind test, ai nevoie de cont.'))); });
   app.innerHTML = `<section class="bgame"><h1 class="pt">${rec ? _t('Record nou!') : _t('Gata jocul')}</h1>
     <div class="kpis"><div class="kpi"><b>${G.score.toLocaleString(LOC)}</b><span>${_t('puncte')}${rec ? ' · ' + _t('record') : ''}</span></div><div class="kpi"><b>${c}/${G.res.length}</b><span>${_t('răspunsuri corecte')}</span></div><div class="kpi"><b>${G.best}</b><span>${_t('cea mai lungă serie')}</span></div><div class="kpi"><b>${(B.best).toLocaleString(LOC)}</b><span>${_t('recordul tău')}</span></div></div>
     <div class="rows">${G.res.map((r, i) => { const p = ITEM[r.p]; return `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color};grid-template-columns:28px 48px 1fr auto"><span class="rk" style="font:20px var(--disp);color:var(--dim)">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 120))}" alt="" data-fb="${esc(p.id)}">` : `<span class="ph">${gen(p)}</span>`}<div class="rt"><b>${esc(p.tr[r.t][0])}</b><span>${esc(p.t)} · ${esc(A[p.a].name)}</span></div><span class="yr" style="color:${r.ok ? 'var(--ok)' : 'var(--bad)'}">${r.ok ? '+' + r.pts : '✗'}</span></div>`; }).join('')}</div>
@@ -2658,6 +2663,7 @@ document.addEventListener('click', e => {
     if (k === 'more') { if ($('.sheet', layer)) return closeLayer(); closeLayer(); return openMore(); }
     if (k === 'artists') { if ($('.mega', layer)) return closeLayer(); closeLayer(); return openArtists(); }
     if (k === 'theme') { closeLayer(); return toggleTheme(); }
+    if (k === 'sticla') return closeLayer(); // schimbarea o face sticla.js
     if (['rename', 'logout', 'delprof', 'delacc'].includes(k)) return profAct(k);
     if (k === 'removed') { closeLayer(); return openRemoved(); }
     if (k === 'reshuf') { e.preventDefault(); const y = scrollY; renderHome(); scrollTo(0, y); return; }
@@ -2713,7 +2719,7 @@ document.addEventListener('keydown', e => {
   else if (k === 't') location.hash = '#/top';
   else if (k === 'c') location.hash = '#/vs';
   else if (k === 'b') location.hash = '#/blind';
-  else if (k === 'i') location.hash = '#/insigne';
+  else if (k === 'i' && INSIGNE) location.hash = '#/insigne';
   else if (k === 'd') location.hash = '#/duel';
   else if (k === 'a') openArtists();
   else if (k === 'l') toggleTheme();

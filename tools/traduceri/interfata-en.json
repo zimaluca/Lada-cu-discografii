@@ -320,10 +320,8 @@
  "Șterg contul…": "Deleting your account…",
  "Nu s-a putut șterge: {e}": "Couldn't delete: {e}",
  "Contul a fost șters. Îți mulțumim că ai trecut pe la ladă!": "Your account is deleted. Thanks for stopping by the crate!",
- "Ștergi TOT progresul din cont (bife, scoruri, tier list, insigne, blind test), pe toate dispozitivele? Nu se poate anula.": "Delete ALL the progress in your account (checks, scores, tier list, badges, blind test) on every device? This can't be undone.",
  "Progresul a fost șters": "Progress deleted",
  "Progres și statistici": "Progress and stats",
- "Ce ai ascultat, ore, insigne și vitrina ta": "What you've heard, hours, badges and your showcase",
  "Tier list și scoruri": "Tier list and scores",
  "Tier list-ul și cât ai păstrat din fiecare album": "Your tier list and how much you kept from each album",
  "Activitate": "Activity",
@@ -443,7 +441,6 @@
  "Ridică ban-ul": "Lift ban",
  "Tu vezi tot. Ceilalți văd:": "You see everything. Others see:",
  "schimbă": "change",
- "Și tu poți avea lada ta: bifezi albume, faci tier list, deblochezi insigne.": "You can have your own crate too: check off albums, build a tier list, unlock badges.",
  "Fă-ți cont gratuit": "Sign up for free",
  "De ce raportezi profilul @{u}? (poză nepotrivită, nume jignitor…)": "Why are you reporting @{u}? (inappropriate photo, offensive name…)",
  "N-am putut trimite raportul": "Couldn't send the report",
@@ -576,7 +573,6 @@
  "„{s}” de pe {a}": "\"{s}\" from {a}",
  "Următoarea →": "Next →",
  "Vezi rezultatul": "See results",
- "Ca să-ți păstrezi recordul și să deblochezi insignele de blind test, ai nevoie de cont.": "You need an account to keep your high score and unlock the blind test badges.",
  "Record nou!": "New high score!",
  "Gata jocul": "Game over",
  "record": "high score",
@@ -851,5 +847,11 @@
  "Bun venit în {e}!": "Welcome to {e}!",
  "Nu am putut salva echipa. Încearcă din nou.": "Couldn't save your team. Try again.",
  "O vezi doar tu până îți faci cont.": "Only you can see it until you make an account.",
- "Mi-a plăcut": "Liked it"
-}
+ "Mi-a plăcut": "Liked it",
+ "Mai puțină transparență": "Reduce transparency",
+ "Transparență normală": "Normal transparency",
+ "Și tu poți avea lada ta: bifezi albume, faci tier list, vezi statistici.": "You can have your own crate too: check off albums, make a tier list, see your stats.",
+ "Ca să-ți păstrezi recordul de la blind test, ai nevoie de cont.": "You need an account to keep your blind test record.",
+ "Ștergi TOT progresul din cont (bife, scoruri, tier list, blind test), pe toate dispozitivele? Nu se poate anula.": "Delete ALL the progress in your account (check marks, scores, tier list, blind test) on every device? This can't be undone.",
+ "Ce ai ascultat și câte ore": "What you've listened to and for how many hours"
+}
