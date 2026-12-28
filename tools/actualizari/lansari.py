@@ -539,13 +539,14 @@ def preview_uri(D, st, pana):
     for k in ('singles', 'features'):
         for a in D['artists']:
             for it in a[k]:
-                if it.get('pv') or it['id'] in gata or it.get('nosp'): continue
+                if (it.get('pv') and it.get('art')) or it['id'] in gata or it.get('nosp'): continue
                 if time.time() > pana: break
                 lead = it.get('lead') or a['name']   # fără preview_apple: o eroare Apple trebuie să oprească pasul, nu să treacă drept „negăsit”
                 x = next((q for q in itunes('search', term=f"{lead} {it['t']}", entity='song', limit=10)
                           if nt(q.get('trackName', '')) == nt(it['t']) and any(nt(l) and nt(l) in nt(q.get('artistName', '')) for l in re.split(r',|&', lead))), None)
                 if x and x.get('previewUrl') and (not it.get('sec') or abs((x.get('trackTimeMillis') or 0) / 1000 - it['sec']) <= 4):
-                    it['pv'] = x['previewUrl']; it['sec'] = it.get('sec') or round((x.get('trackTimeMillis') or 0) / 1000); n += 1
+                    it['pv'] = it.get('pv') or x['previewUrl']; it['sec'] = it.get('sec') or round((x.get('trackTimeMillis') or 0) / 1000); n += 1
+                    if not it.get('art') and x.get('artworkUrl100'): it['art'] = art600(x['artworkUrl100'])   # Spotify dă doar ~400 de coperți pe rulare
                 else: gata.add(it['id'])
     st['fara_pv'] = sorted(gata)
     log(f'Preview-uri: {n} completate.')
@@ -570,7 +571,7 @@ def cauta():
     sp = Spotify()
     log(f'Caut lansări între {cutoff} și {today}. Spotify: {"da" if sp.tok else "nu"}. Mod automat: {st["automat"]}.')
     noi = poze(sp, D)
-    noi += completeaza(sp, D, st, 45 if ramura != 'main' else 20)
+    noi += completeaza(sp, D, st, 45 if ramura != 'main' else 38 if os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' else 20)
     if noi: reface_site()
     if ramura != 'main':
         log(f'Rulez pe ramura „{ramura}”: am completat doar pozele, coperțile și preview-urile, fără issue.'); return
