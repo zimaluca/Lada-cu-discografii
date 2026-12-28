@@ -80,12 +80,11 @@ window.LADA_EXTRA = X => {
       const q = e.target.closest('[data-dk]');
       if (q) { const k = q.dataset.dk; if (k === 'sunet') return sunet(q); if (gata) return; if (k === 'quit') { D = null; return duel(); } son.inapoi(); D = D.ist.pop(); return dRund(true); }
       if (e.target.closest('[data-play]')) return;
-      const l = e.target.closest('.et:not(.dus) .dl'); if (!l || gata) return; gata = true; const i = LL.indexOf(l), v = $('.dc', l), w = P[i], c = getComputedStyle(l).getPropertyValue('--c').trim();
+      const l = e.target.closest('.et:not(.dus) .dl'); if (!l || gata) return; gata = true; const i = LL.indexOf(l), w = P[i];
       const ist = [...D.ist, { ...D, ord: D.ord.slice(), rest: D.rest.slice() }]; D = { ...D, ist, n: D.n + 1 };
       if (w === a) D.hi = m; else D.lo = m + 1;
       if (D.lo >= D.hi) { D.ord = D.ord.slice(); D.ord.splice(D.lo, 0, a); D.rest = D.rest.slice(1); D.lo = 0; D.hi = D.ord.length; }
       X.au.pause(); son.lovitura(D.ord.length / tot); LL.forEach(x => { x.style.removeProperty('--rx'); x.style.removeProperty('--ry'); }); l.classList.add('win'); LL[1 - i].classList.add('out'); E.dataset.pe = ''; E.classList.add('gata', 'g' + i);
-      if (!lin) { const z = $('img,.gen,svg', v).getBoundingClientRect(); confetti(z.left + z.width / 2, z.top + z.height / 2, okCol(c) || '#ffd84c'); }
       const h0 = location.hash, n0 = D.n; setTimeout(() => { if (location.hash === h0 && D && D.on && D.n === n0) dRund(); }, lin ? 150 : 880);
     };
   }
