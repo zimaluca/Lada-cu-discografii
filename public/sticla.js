@@ -64,7 +64,7 @@
   function pastile() {
     pastila(document.getElementById('nav'), ':scope>.on', 'nav'); if (tab) pastila(tab, ':scope>.on', 'tab');
     $$('.tabr').forEach(function (t) { pastila(t, ':scope>.tab.on', 'tabs' + location.hash.split('/')[2]); vezi(t); });
-    $$('.seg').forEach(function (s) { pastila(s, ':scope>.on'); });
+    $$('.seg').forEach(function (s) { pastila(s, ':scope>.on', 'seg' + s.textContent); });
   }
   function faraMiscare(f) { $$('.pic').forEach(function (p) { p.classList.add('fara'); }); f(); void body.offsetWidth; $$('.pic').forEach(function (p) { p.classList.remove('fara'); }); }
 

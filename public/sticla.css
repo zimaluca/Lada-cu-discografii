@@ -98,6 +98,7 @@ header#top,.tabs,#player,#tabbar{--mut:#d4d2db}:root[data-theme=light] :is(heade
 .btn,.ib,.tab,.seg,.fbox{border-color:var(--w08)}
 .btn:not(.pri):not(.spb),.ib:not(.accent){background:linear-gradient(180deg,var(--w10),var(--w03));box-shadow:inset 0 1px 1px -.5px rgb(255 255 255/calc(var(--luciu)*1.1))}
 .btn:not(.pri):not(.spb):hover,.ib:not(.accent):hover{background:linear-gradient(180deg,var(--w10),var(--w08));border-color:var(--w10)}
+.btn.spb{--ac:#1ed760}/* verdele Spotify, inclusiv lumina de sub buton, oricare ar fi culoarea albumului */
 .btn.pri,.btn.spb,.ib.accent,#tabbar .mid i{box-shadow:inset 0 1px 1px rgb(255 255 255/.55),inset 0 -8px 14px -8px rgb(0 0 0/.22),0 10px 26px -12px var(--ac)}
 .seg,.fbox{background:var(--inp);box-shadow:inset 0 1px 2px rgb(0 0 0/.25)}
 :root[data-theme=light] :is(.seg,.fbox){box-shadow:inset 0 1px 2px rgb(20 20 40/.12)}
@@ -246,3 +247,57 @@ h2.sec,body[data-page=home] h2.sec{line-height:1.16;margin-top:clamp(52px,6.4vw,
 @media (max-width:640px){.bcard{padding:8px 16px}.bstep{gap:12px}.bpick{gap:10px;padding-right:12px;font-size:14px}.bpick .stack em:nth-child(n+4){display:none}.bpick b{overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:350px){.tabf{flex-wrap:wrap}.tabf .fbox{flex:1 0 100%}.bpick .stack em:nth-child(n+2){display:none}}
 :root[data-theme=light] .bstep>span{color:color-mix(in oklab,var(--ac) 50%,#0b1020)}
+
+/* ---------- „Alege-mi ce să ascult” ---------- */
+.pk-time .mins{min-width:196px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pk-pre .chip{transition:background-color .3s,color .3s,border-color .3s,transform .45s var(--arc2)}.pk-pre .chip:active{transform:scale(.94)}
+.pk-sl{--g:44px;position:relative;height:44px;max-width:620px;margin:6px 0 14px}
+.pk-sl .tr{position:absolute;left:0;right:0;top:15px;height:14px;border-radius:99px;background:var(--inp);box-shadow:inset 0 1px 3px rgb(0 0 0/.45),inset 0 0 0 1px var(--w05)}
+.pk-sl .pl{position:absolute;left:0;top:0;bottom:0;border-radius:99px;width:calc(var(--p)*(100% - var(--g)) + var(--g)/2);
+  background:linear-gradient(180deg,rgb(255 255 255/.42),transparent 55%),linear-gradient(90deg,color-mix(in oklab,var(--ac) 45%,transparent),var(--ac));box-shadow:0 0 22px -4px var(--ac),inset 0 -1px 2px rgb(0 0 0/.2)}
+.pk-sl s{position:absolute;top:50%;left:calc(var(--x)*(100% - var(--g)) + var(--g)/2);width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--mut);opacity:.6;transition:background-color .2s,opacity .2s}.pk-sl s.on{background:#fff;opacity:.9}
+.pk-sl .th{position:absolute;top:7px;left:calc(var(--p)*(100% - var(--g)));width:var(--g);height:30px;pointer-events:none;transform:scale(calc(1 + var(--st,0)),calc(1 - var(--st,0)*.45))}
+.pk-sl .th::before{content:"";position:absolute;inset:0;border-radius:99px;transition:transform .45s var(--arc2);
+  background:radial-gradient(90% 80% at 32% 8%,rgb(255 255 255/.95),transparent 62%),linear-gradient(180deg,rgb(255 255 255/.86),color-mix(in oklab,var(--ac) 34%,rgb(255 255 255/.72)));
+  box-shadow:inset 0 1px 1px #fff,inset 0 -3px 8px -3px color-mix(in oklab,var(--ac) 70%,transparent),0 6px 18px -5px rgb(0 0 0/.75),0 0 0 .5px rgb(0 0 0/.2)}
+.pk-sl.tin .th::before{transform:scale(1.14)}
+@media (hover:hover){.pk-sl:hover:not(.tin) .th::before{transform:scale(1.06)}}
+.pk .pk-sl input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;max-width:none;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y;z-index:2}.pk .pk-sl.tin input[type=range]{cursor:grabbing}
+.pk-sl input::-webkit-slider-runnable-track{height:44px}
+.pk-sl input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px}
+.pk-sl input::-moz-range-thumb{width:44px;height:44px;border:0}
+.pk-sl input:focus-visible+.th::before{box-shadow:var(--focus)}
+.pk-pop{border-radius:var(--r-md);background:var(--w03);box-shadow:var(--muche)}.pk-ab{border-radius:var(--r-sm)}
+/* rezultatele: urcă pe rând din disc, iar conturul e făcut din culorile coperții și se rotește */
+.pk-out{border:0;padding:0;margin:0}.pk-oi{border-top:1px solid var(--w08);padding:22px 2px 6px}
+.pk-oi>*{transition:opacity .35s,transform .35s,filter .35s}.pk-out.pleaca .pk-oi>*{opacity:.16;transform:scale(.985)}.pk-out.pleaca{pointer-events:none}
+.pk-out .res{--k1:var(--c);--k2:var(--c);--k3:var(--c);--k4:var(--c);position:relative;isolation:isolate;border:0;border-radius:var(--r-md);padding:14px;background:linear-gradient(180deg,rgb(255 255 255/.05),transparent 50%),var(--w03);
+  box-shadow:0 18px 50px -30px var(--k1),0 0 30px -16px var(--k2);animation:x-rez .72s var(--arc) calc(var(--i)*110ms + 140ms) both}
+.pk-out .res .rc{animation:x-rez-c .8s var(--arc) calc(var(--i)*110ms + 220ms) both}
+.pk-out .res .rm{align-self:start}.pk-out .res .ra{color:var(--c)}:root[data-theme=light] .pk-out .res .ra{color:color-mix(in oklab,var(--c) 58%,#0b1020)}
+.pk{grid-template-columns:minmax(260px,400px) minmax(0,1fr)}.pk-r{min-width:0}@media (max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}@media (max-width:480px){.pk-list{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-ph{flex-wrap:wrap}.pk-ph input{flex:1 0 100%}}
+.pk-out .res .rb{display:flex;gap:6px;margin-top:8px}
+.pk-out .sum{animation:x-rez .6s var(--arc) calc(var(--i)*110ms + 220ms) both}
+@keyframes x-rez{from{opacity:0;transform:translateY(38px) scale(.95)}}
+@keyframes x-rez-c{from{transform:rotate(-9deg) scale(.74)}}
+.inel{position:absolute;inset:0;border-radius:inherit;padding:2px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.inel i{position:absolute;left:50%;top:50%;width:max(110%,520px);aspect-ratio:1;translate:-50% -50%;background:conic-gradient(var(--k1),var(--k2),var(--k3),var(--k4),var(--k1));animation:x-inel 7s linear infinite}
+@keyframes x-inel{to{transform:rotate(1turn)}}
+
+/* ---------- generațiile ---------- */
+.gseg a{position:relative;z-index:1;transition:color .3s}.gseg a.on{background:none}
+.seg.gseg>.pic{background:linear-gradient(180deg,rgb(255 255 255/.4),transparent 60%);background-color:var(--c);transition:transform .52s var(--arc),width .52s var(--arc),background-color .5s}.seg.gseg>.pic.fara{transition:none}
+.ghead .kick,.ghead h1{transition:color .55s}
+.cf{display:inline-block;white-space:pre;position:relative}.cf i,.cf em{font-style:normal;display:inline-block}.cf em{position:absolute;left:0;top:0}
+.cf.sch i{animation:x-cif-in .62s var(--arc) calc(var(--i)*70ms + 60ms) both}.cf.sch em{animation:x-cif-out .34s cubic-bezier(.5,0,.8,.4) calc(var(--i)*70ms) both}
+@keyframes x-cif-in{from{opacity:0;transform:translateY(calc(var(--s)*.7em)) rotateX(calc(var(--s)*-60deg))}}
+@keyframes x-cif-out{to{opacity:0;transform:translateY(calc(var(--s)*-.7em)) rotateX(calc(var(--s)*60deg))}}
+
+/* ---------- lista de artiști de la Comparații și Blind test: aproape opacă, stă peste text și peste altă sticlă ---------- */
+.apop{background:linear-gradient(180deg,color-mix(in oklab,var(--ac) 9%,transparent),transparent 180px),#17171d;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--w10);border-radius:var(--r-md);box-shadow:var(--muche),var(--umbra-w);transform-origin:50% 0}
+:root[data-theme=light] .apop{background:linear-gradient(180deg,color-mix(in oklab,var(--ac) 12%,transparent),transparent 180px),#fbfaf7}
+.apop,.vslot .apop{animation:x-apop .38s var(--arc)}
+@keyframes x-apop{from{opacity:0;scale:.94;translate:0 -12px}}
+@media (max-width:760px){.pk-out .results{grid-template-columns:minmax(0,1fr)}.pk-out .res{grid-template-columns:104px minmax(0,1fr)}.pk-out .res .rc{width:104px}.pk-time .mins{min-width:170px}}
+:root[data-fx=oprit] .inel i{animation:none}
+@media (prefers-reduced-motion:reduce){.inel i{animation:none!important}}
