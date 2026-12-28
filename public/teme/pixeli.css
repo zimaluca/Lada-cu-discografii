@@ -12,6 +12,25 @@ html:is([data-tema=hiphop],[data-tema=note],[data-tema=magie]){--loc:52px} /* gh
 html:not(.season-off) #app>:is(.tema-b,.gband,.gnote):first-child{margin-top:var(--loc,42px)}
 @media (max-width:760px){html:not(.season-off) #app>.prof{padding-top:calc(var(--loc,42px) + 20px)}html:not(.season-off) #app>.alp{padding-top:var(--loc,42px)}}
 
+/* litere de sărbătoare la trei teme (titluri, cifre, bandă); fonturi libere, licență SIL OFL, cu toate literele românești.
+   size-adjust le aduce la lățimea lui Anton, ca să nu se strice paginile */
+@font-face{font-family:'Tema Magie';src:url(/fonts/medievalsharp-latin.woff2) format('woff2');font-display:swap;size-adjust:79%;ascent-override:104%;descent-override:26%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Tema Magie';src:url(/fonts/medievalsharp-ext.woff2) format('woff2');font-display:swap;size-adjust:79%;ascent-override:104%;descent-override:26%;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'Tema Spatiu';src:url(/fonts/oxanium-latin.woff2) format('woff2');font-display:swap;size-adjust:75%;ascent-override:104%;descent-override:26%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Tema Spatiu';src:url(/fonts/oxanium-ext.woff2) format('woff2');font-display:swap;size-adjust:75%;ascent-override:104%;descent-override:26%;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'Tema Benzi';src:url(/fonts/bangers-latin.woff2) format('woff2');font-display:swap;size-adjust:108%;ascent-override:96%;descent-override:24%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Tema Benzi';src:url(/fonts/bangers-ext.woff2) format('woff2');font-display:swap;size-adjust:108%;ascent-override:96%;descent-override:24%;unicode-range:U+0100-02BA,U+1E00-1E9F}
+html[data-tema=magie]:not(.season-off){--disp:'Tema Magie','Anton',serif}
+html[data-tema=spatiu]:not(.season-off){--disp:'Tema Spatiu','Anton',sans-serif}
+html[data-tema=benzi]:not(.season-off){--disp:'Tema Benzi','Anton',sans-serif}
+html:is([data-tema=magie],[data-tema=spatiu],[data-tema=benzi]):not(.season-off) :is(.tema-b .tx b,.brand .bt b){font-family:var(--disp);font-weight:400;letter-spacing:.4px}
+html:is([data-tema=magie],[data-tema=spatiu],[data-tema=benzi]):not(.season-off) .tema-b .tx b{font-size:20px;line-height:1.2;margin-bottom:3px}
+html[data-tema=magie]:not(.season-off) :is(h1,h2,.kpi b,.rc b,.brand .bt b,.tema-b .tx b){-webkit-text-stroke:.022em currentColor} /* fontul e subțire, îl îngroș puțin */
+html[data-tema=magie]:not(.season-off) .hero h1{text-shadow:0 0 26px #9a6bff88,0 0 70px #ffcf5a44}
+html[data-tema=spatiu]:not(.season-off) .hero h1{text-shadow:-22px 0 44px #2f7df066,22px 0 44px #f0403f66}
+html[data-tema=benzi]:not(.season-off) .hero h1{text-shadow:.035em .035em 0 #16161b,.07em .07em 0 #ff5a4d;transform:rotate(-2deg);transform-origin:0 100%}
+html[data-tema=benzi][data-theme=light]:not(.season-off) .hero h1{text-shadow:.03em .03em 0 #fff,.07em .07em 0 #ffb8a8}
+
 /* pălăria zilei pe avatare și pe logo (stă pe loc, nu se învârte cu discul) */
 html[data-tema=spatiu]{--pal:url("/assets/casca-pilot.png");--py:-44%;--pw:112%}
 html[data-tema=spatiu] .avh.eq-cometa>.hat{background-image:url("/assets/casca-cometa.png")}

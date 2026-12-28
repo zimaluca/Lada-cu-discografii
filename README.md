@@ -106,7 +106,7 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 │   ├── vizite.js               cookie-free visit counting (Vercel Web Analytics), sends page names only
 │   ├── teme/                   seasonal themes that switch on by date (calendar.js holds the dates)
 │   ├── animate/                animated covers
-│   ├── fonts/                  self-hosted site fonts (woff2 + fonts.css) and the TTFs used by the share cards
+│   ├── fonts/                  self-hosted site fonts (woff2 + fonts.css), the TTFs used by the share cards and three theme fonts (MedievalSharp, Oxanium, Bangers, SIL OFL)
 │   ├── discografie/            static artist pages for search engines (Romanian)
 │   ├── discography/            the same pages in English
 │   ├── confidentialitate.html  privacy policy

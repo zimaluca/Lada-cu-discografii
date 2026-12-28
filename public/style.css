@@ -152,7 +152,7 @@ h3.grp:after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* rows */
 .rows{display:flex;flex-direction:column;gap:4px}
-.row{display:grid;grid-template-columns:32px 48px 1fr auto auto 40px;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;transition:background .15s}
+.row{display:grid;grid-template-columns:32px 48px 1fr auto auto 34px 40px;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;transition:background .15s}
 .row:hover{background:var(--w05)}
 .row .ck{width:24px;height:24px;border-radius:7px;border:1.8px solid #555;display:grid;place-items:center;transition:.2s;background:none;padding:0}
 .row .ck svg{width:14px;height:14px;stroke-width:3.4;opacity:0}
@@ -212,9 +212,12 @@ h3.grp:after{content:"";flex:1;height:1px;background:var(--line)}
 .trk .t.on .n{color:var(--c)}
 .trk .nm{font-weight:600;font-size:14px}
 .trk .du{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
-.trk .hk{width:30px;height:30px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:#666;padding:0}
-.trk .hk svg{width:17px;height:17px}
-.trk .hk.on{color:var(--c)}.trk .hk.on svg{fill:currentColor}
+/* inima: la piesele de pe album, la single-uri și la featuring-uri */
+.hk{width:30px;height:30px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:#666;padding:0}
+.hk svg{width:17px;height:17px}
+.hk.on{color:var(--c)}.hk.on svg{fill:currentColor}
+.row .hk{width:34px;height:34px;transition:color .15s}.row .hk:hover{color:var(--c)}
+.sasc{display:flex;align-items:center;justify-content:space-between;gap:12px}.hk.mare{width:42px;height:42px}.hk.mare svg{width:23px;height:23px}
 .trk .hint{color:var(--mut);font-size:12.5px;margin:0 0 8px}
 .eq{display:inline-flex;gap:2px;height:12px;align-items:flex-end}
 .eq i{width:3px;background:var(--c);animation:eq .8s ease-in-out infinite}
@@ -342,7 +345,7 @@ kbd{font:700 11px var(--ui);padding:2px 6px;border-radius:5px;border:1px solid #
   .grid{grid-template-columns:repeat(2,1fr);gap:14px 12px}
   .tabs{top:104px}
   .fbox input{width:110px}
-  .row{grid-template-columns:28px 44px 1fr 36px;gap:10px}
+  .row{grid-template-columns:28px 44px 1fr 32px 36px;gap:8px}
   .row .yr,.row .ext{display:none}
   .row img,.row .ph{width:44px;height:44px}
   #player{grid-template-columns:44px 1fr auto;gap:10px;bottom:8px}#player img{width:44px;height:44px}
@@ -1493,11 +1496,10 @@ button,a,label,[data-act],[data-tick],[data-open]{touch-action:manipulation}
 .tema-b .tx{flex:1;min-width:0}
 .tema-b .tx b{display:block}
 .tema-b .tx span{color:var(--mut);font-size:13px}
-.tema-b .ib{flex:none}
 .tema-b .fxb{font:600 12px/1 inherit;padding:7px 10px;border-radius:999px;border:1px solid var(--w10);background:var(--w05);color:inherit;cursor:pointer;white-space:nowrap}
-@media (max-width:520px){.tema-b{flex-wrap:wrap;padding:12px 14px;gap:8px 10px}.tema-b .tx{flex:1 1 calc(100% - 52px)}.tema-b .ib{order:2}.tema-b .fxb{order:3}}
+@media (max-width:520px){.tema-b{flex-wrap:wrap;padding:12px 14px;gap:8px 10px}.tema-b .tx{flex:1 1 100%}}
 /* sceneta de Crăciun: când nu încape lângă titlu, stă în bandă (html.sc-banda, pus de teme/sarbatori.js) */
 .tema-sc{display:none}
 .sc-banda .tema-sc{display:block;flex:0 1 auto;min-width:0;max-width:100%;image-rendering:pixelated}
-.sc-banda .tema-b .tx{order:0}.sc-banda .tema-sc{order:1}.sc-banda .tema-b .fxb{order:2}.sc-banda .tema-b .ib{order:3}
-@media (max-width:760px){.sc-banda .tema-b{flex-wrap:wrap}.sc-banda .tema-b .tx{flex:1 1 calc(100% - 52px)}.sc-banda .tema-b .ib{order:1}.sc-banda .tema-sc{order:4;margin:2px auto 0}}
+.sc-banda .tema-b .tx{order:0}.sc-banda .tema-sc{order:1}.sc-banda .tema-b .fxb{order:2}
+@media (max-width:760px){.sc-banda .tema-b{flex-wrap:wrap}.sc-banda .tema-b .tx{flex:1 1 100%}.sc-banda .tema-sc{order:4;margin:2px auto 0}}

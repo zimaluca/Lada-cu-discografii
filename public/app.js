@@ -424,6 +424,9 @@ function card(it, opts = {}, i) {
     ${opts.who ? `<div class="mt who" style="color:${a.color}">${esc(a.name)}</div>` : ''}<div class="mt">${esc(meta)} ${badges(it)}</div>
   </button>`;
 }
+/* inima de la single-uri și featuring-uri: ascultat + mi-a plăcut. Stă în același câmp ca la albume (hearts: [0]), deci nu apare la prieteni și nu intră în statistici */
+const liked = id => (st(id).hearts || []).length > 0;
+const likeBtn = (it, cls = 'hk') => it.kind === 'p' ? '' : `<button class="${cls} ${liked(it.id) ? 'on' : ''}" data-like="${esc(it.id)}" aria-pressed="${liked(it.id)}" title="${_t('Mi-a plăcut')}">${ic.heart}</button>`;
 function row(it) {
   const a = A[it.a], c = st(it.id);
   const sub = it.kind === 'f' ? `${esc(it.lead)} feat. ${esc(a.name)}${it.alb ? ' · ' + esc(it.alb) : ''}` : `${it.w ? _t('cu {w}', { w: esc(it.w) }) : esc(a.name)}${it.alb ? ' · ' + esc(it.alb) : ''}`;
@@ -433,6 +436,7 @@ function row(it) {
     <div class="rt"><b>${esc(it.t)}</b><span>${sub}</span> ${badges(it)}</div>
     <span class="yr">${it.d ? fmtDate(it.d) : it.y}</span>
     <span class="ext"><a href="${esc(spLink(it))}" target="_blank" rel="noopener" title="${_t('Deschide în Spotify')}" class="spl">Spotify</a></span>
+    ${likeBtn(it)}
     ${hasPv(it) ? `<button class="pb ${nowId === it.id ? 'on' : ''}" data-play="${esc(it.id)}" title="Preview">${ic.play}</button>` : '<span></span>'}
   </div>`;
 }
@@ -442,10 +446,8 @@ function ringSvg(v, c, bg = 'var(--w08)') {
   const r = 54, C = 2 * Math.PI * r;
   return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" stroke="${bg}"/><circle cx="60" cy="60" r="${r}" stroke="${c}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - v)}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg>`;
 }
-/* tema zilei (calendarul e în index.html): bandă mică pe Acasă, se poate închide */
+/* tema zilei (calendarul e în index.html): bandă pe Acasă, stă acolo cât ține tema */
 const TEMA = window.LADA_TEMA || null;
-// „-2”: mesajul de Crăciun s-a schimbat, deci banda reapare o dată și celor care o închiseseră
-const temaKey = () => { if (!TEMA) return ''; const d = new Date(); return 'lada-tema-x:' + TEMA.id + (TEMA.id === 'craciun' ? '-2' : '') + ':' + (d.getMonth() < 6 ? d.getFullYear() - 1 : d.getFullYear()); }; // sezonul de iarnă ține de anul în care a început, ca banda închisă pe 31 să nu reapară pe 1
 /* butonul de efecte din bandă, pe teme: [când sunt pornite, când sunt oprite] */
 const TEMA_FX = { craciun: () => [_t('❄ Oprește zăpada'), _t('❄ Pornește zăpada')], revelion: () => [_t('✨ Oprește artificiile'), _t('✨ Pornește artificiile')],
   spatiu: () => [_t('🛸 Oprește spațiul'), _t('🛸 Pornește spațiul')], copii: () => [_t('🎈 Oprește baloanele'), _t('🎈 Pornește baloanele')], halloween: () => [_t('🦇 Oprește liliecii'), _t('🦇 Pornește liliecii')], romania: () => [_t('✨ Oprește artificiile'), _t('✨ Pornește artificiile')] };
@@ -454,10 +456,9 @@ const temaFx = () => TEMA_FX[TEMA.id] || (TEMA.px ? TEMA_FX0 : null);
 const temaFxLbl = off => temaFx()()[off ? 1 : 0];
 function temaBand() {
   if (!TEMA || !TEMA.msg) return '';
-  try { if (localStorage.getItem(temaKey())) return ''; } catch (e) {}
   const [t, sub] = TEMA.msg.split('|'), off = document.documentElement.classList.contains('fx-off');
   const d = new Date(), v = { y: d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(), n: d.getFullYear() - 1973 };
-  return `<div class="tema-b"><div class="tx"><b>${esc(_t(t, v))}</b>${sub ? `<span>${esc(_t(sub, v))}</span>` : ''}</div>${temaFx() && !(window.LADA_SEASON && window.LADA_SEASON.festive === false) ? `<button class="fxb" data-act="fx">${temaFxLbl(off)}</button>` : ''}${ECH_ON ? `<button class="fxb" data-act="echipa">${echMine() ? _t('Schimbă echipa') : _t('Alege-ți echipa')}</button>` : ''}<button class="ib" data-act="temax" title="${_t('Ascunde')}">${ic.x}</button>${TEMA.id === 'craciun' && !(window.LADA_SEASON && window.LADA_SEASON.festive === false) ? `<canvas class="tema-sc" role="img" aria-label="${_t('Bradul de Crăciun și Nașterea Domnului')}"></canvas>` : ''}</div>`;
+  return `<div class="tema-b"><div class="tx"><b>${esc(_t(t, v))}</b>${sub ? `<span>${esc(_t(sub, v))}</span>` : ''}</div>${temaFx() && !(window.LADA_SEASON && window.LADA_SEASON.festive === false) ? `<button class="fxb" data-act="fx">${temaFxLbl(off)}</button>` : ''}${ECH_ON ? `<button class="fxb" data-act="echipa">${echMine() ? _t('Schimbă echipa') : _t('Alege-ți echipa')}</button>` : ''}${TEMA.id === 'craciun' && !(window.LADA_SEASON && window.LADA_SEASON.festive === false) ? `<canvas class="tema-sc" role="img" aria-label="${_t('Bradul de Crăciun și Nașterea Domnului')}"></canvas>` : ''}</div>`;
 }
 /* echipele de pe tema „spatiu” (3–5 mai): alegerea stă în profiles.echipa (sql/supabase-echipe.sql); fără cont, doar în browser */
 const ECH_ON = !!TEMA && TEMA.id === 'spatiu' && !(window.LADA_SEASON && window.LADA_SEASON.festive === false);
@@ -685,9 +686,9 @@ function openSmall(it) {
         <h2>${esc(it.t)}</h2>
         <div class="meta"><span>${it.d ? fmtDate(it.d) : it.y}</span>${it.kind === 'f' ? `<span>${_t('al lui {a}', { a: esc(it.lead) })}</span>` : it.w ? `<span>${_t('cu {w}', { w: esc(it.w) })}</span>` : ''}${it.alb ? `<span>${_t('de pe {a}', { a: esc(it.alb) })}</span>` : ''}${it.sec ? `<span>${fmtSec(it.sec)}</span>` : ''} ${badges(it)}</div>
         <div class="links">${hasPv(it) ? `<button class="btn sm pri" data-play="${esc(it.id)}">${ic.play} ${_t('Preview 30s')}</button>` : ''}<a class="btn sm spb" href="${esc(spLink(it))}" target="_blank" rel="noopener">${ic.sp} ${_t('Deschide în Spotify')}</a><a class="btn sm ghost" href="#" data-act="fb" data-id="${esc(it.id)}">${_t('⚑ Raportează')}</a></div>
-        <div class="panel"><div class="tg ${c.done ? 'on' : ''}" id="sDone"><span class="sw"></span><span>${_t('Ascultat')}</span></div></div>
+        <div class="panel sasc"><div class="tg ${c.done ? 'on' : ''}" id="sDone"><span class="sw"></span><span>${_t('Ascultat')}</span></div>${likeBtn(it, 'hk mare')}</div>
       </div></div></div>`, a.color);
-  $('#sDone', o).onclick = e => { const v = !done(it.id); setCheck(it.id, { done: v }); e.currentTarget.classList.toggle('on', v); if (v) { const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + 20, r.top, a.color); } };
+  $('#sDone', o).onclick = e => { const v = !done(it.id); setCheck(it.id, { done: v, ...(v ? {} : { hearts: undefined }) }); e.currentTarget.classList.toggle('on', v); if (!v) $$('[data-like]').forEach(b => { if (b.dataset.like === it.id) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); } }); if (v) { const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + 20, r.top, a.color); } };
 }
 
 /* ---------- bifare rapidă ---------- */
@@ -695,11 +696,20 @@ function quickTick(id, el) {
   const it = ITEM[id];
   if (it.kind === 'p' && !done(id)) return openItem(id);  // proiectele cer scor
   const v = !done(id);
-  setCheck(id, v ? { done: true, date: st(id).date || today() } : { done: false, date: null });
+  setCheck(id, v ? { done: true, date: st(id).date || today() } : { done: false, date: null, ...(it.kind === 'p' ? {} : { hearts: undefined }) }); // debifat = dispare și inima
   if (v && el) { const r = el.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, A[it.a].color); }
   const host = el && el.closest('.card,.row');
+  if (!v) $$('[data-like]').forEach(b => { if (b.dataset.like === id) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); } });
   if (host) { host.classList.toggle('done', v); host.classList.add('pop'); setTimeout(() => host.classList.remove('pop'), 600); }
   if (it.kind === 'p' && !v) { delete S.tiers[CK(id)]; save(); toast(_t('Debifat')); refresh(); }
+}
+
+function quickLike(id, el) {
+  const v = !liked(id), was = done(id);
+  setCheck(id, { hearts: v ? [0] : undefined, ...(v && !was ? { done: true, date: today() } : {}) }); // dacă ți-a plăcut, ai și ascultat-o
+  $$('[data-like]').forEach(b => { if (b.dataset.like === id) { b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); } });
+  if (v && !was) { $$('.row').forEach(r => { if (r.dataset.open === id) r.classList.add('done'); }); const d = $('#sDone'); if (d && dlgId === id) d.classList.add('on'); }
+  if (el && el.animate) el.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 300 });
 }
 
 /* ---------- player ---------- */
@@ -1526,7 +1536,7 @@ function guestBand() {
     <button class="ib x" data-act="gbx" aria-label="${_t('Ascunde')}">${ic.x}</button></div>`;
 }
 // orice încercare de a bifa / nota ceva fără cont deschide fereastra de cont, înainte să se schimbe ceva
-const GATED = '[data-tick], #sDone, #dDone, .trk .hk, .panel.score input, .panel.score textarea, .panel.score [data-tier], [data-act="tickvis"]';
+const GATED = '[data-tick], [data-like], #sDone, #dDone, .trk .hk, .panel.score input, .panel.score textarea, .panel.score [data-tier], [data-act="tickvis"]';
 ['click', 'pointerdown', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
   if (USER || !SB || !e.target.closest || !e.target.closest(GATED)) return;
   e.preventDefault(); e.stopImmediatePropagation();
@@ -2623,6 +2633,7 @@ function bEnd() {
 document.addEventListener('click', e => {
   const t = e.target;
   const tick = t.closest('[data-tick]'); if (tick) { e.stopPropagation(); e.preventDefault(); return quickTick(tick.dataset.tick, tick); }
+  const lk = t.closest('[data-like]'); if (lk) { e.stopPropagation(); e.preventDefault(); return quickLike(lk.dataset.like, lk); }
   const pl = t.closest('[data-play]'); if (pl) { e.stopPropagation(); e.preventDefault(); const id = pl.dataset.play; if (nowId === id && !au.paused) au.pause(); else playItem(id, 0); return; }
   if (t.closest('[data-close]')) return closeLayer();
   const tab = t.closest('[data-tab]'); if (tab) { view.tab = tab.dataset.tab; history.replaceState(null, '', `#/a/${view.artist}${view.tab === 'p' ? '' : '/' + view.tab}`); $$('.tab').forEach(x => x.classList.toggle('on', x === tab)); renderList(); return; }
@@ -2670,7 +2681,6 @@ document.addEventListener('click', e => {
     if (k === 'retry') return route();
     if (k === 'fx') { const h = document.documentElement, off = !h.classList.contains('fx-off'); h.classList.toggle('fx-off', off); try { off ? localStorage.setItem('lada-fx-off', '1') : localStorage.removeItem('lada-fx-off'); } catch (e2) {} act.textContent = temaFxLbl(off); return; }
     if (k === 'echipa') return echDlg();
-    if (k === 'temax') { try { localStorage.setItem(temaKey(), '1'); } catch (e2) {} const b = act.closest('.tema-b'); if (b) b.remove(); return; }
     if (k === 'bnext') return bNext();
     if (k === 'bsetup') return renderBlind();
     if (k === 'bquit') { bau.pause(); clearInterval(bTimer); G = null; return renderBlind(); }
