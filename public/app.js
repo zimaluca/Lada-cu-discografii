@@ -734,9 +734,9 @@ function openSmall(it) {
         <h2>${esc(it.t)}</h2>
         <div class="meta"><span>${it.d ? fmtDate(it.d) : it.y}</span>${it.kind === 'f' ? `<span>${_t('al lui {a}', { a: esc(it.lead) })}</span>` : it.w ? `<span>${_t('cu {w}', { w: esc(it.w) })}</span>` : ''}${it.alb ? `<span>${_t('de pe {a}', { a: esc(it.alb) })}</span>` : ''}${it.sec ? `<span>${fmtSec(it.sec)}</span>` : ''} ${badges(it)}</div>
         <div class="links">${hasPv(it) ? `<button class="btn sm pri" data-play="${esc(it.id)}">${ic.play} ${_t('Preview 30s')}</button>` : ''}<a class="btn sm spb" href="${esc(spLink(it))}" target="_blank" rel="noopener">${ic.sp} ${_t('Deschide în Spotify')}</a></div>
-        <div class="panel sasc"><div class="tg ${c.done ? 'on' : ''}" id="sDone"><span class="sw"></span><span>${_t('Ascultat')}</span></div>${likeBtn(it, 'hk mare')}</div>
+        <div class="panel sasc">${ascH(c.done, 'sDone')}${likeBtn(it, 'hk mare')}</div>
       </div></div></div>`, a.color);
-  $('#sDone', o).onclick = e => { const v = !done(it.id); setCheck(it.id, { done: v, ...(v ? {} : { hearts: undefined }) }); e.currentTarget.classList.toggle('on', v); if (!v) $$('[data-like]').forEach(b => { if (b.dataset.like === it.id) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); } }); if (v) { const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + 20, r.top, a.color); } };
+  $('#sDone', o).onclick = e => { const v = !done(it.id); setCheck(it.id, { done: v, ...(v ? {} : { hearts: undefined }) }); ascPune(e.currentTarget, v, e); if (!v) $$('[data-like]').forEach(b => { if (b.dataset.like === it.id) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); } }); if (v) { const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + 20, r.top, a.color); } };
 }
 
 /* ---------- bifare rapidă ---------- */
@@ -756,7 +756,7 @@ function quickLike(id, el) {
   const v = !liked(id), was = done(id);
   setCheck(id, { hearts: v ? [0] : undefined, ...(v && !was ? { done: true, date: today() } : {}) }); // dacă ți-a plăcut, ai și ascultat-o
   $$('[data-like]').forEach(b => { if (b.dataset.like === id) { b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); } });
-  if (v && !was) { $$('.row').forEach(r => { if (r.dataset.open === id) r.classList.add('done'); }); const d = $('#sDone'); if (d && dlgId === id) d.classList.add('on'); }
+  if (v && !was) { $$('.row').forEach(r => { if (r.dataset.open === id) r.classList.add('done'); }); const d = $('#sDone'); if (d && dlgId === id) ascPune(d, true); }
   if (el && el.animate) el.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 300 });
 }
 
@@ -836,8 +836,7 @@ function pickSection() {
       <p class="s">${_t('Spune cât timp ai și din ce artiști. Primești ceva nebifat care încape exact acolo: un album sau 2–3 proiecte scurte.')}</p>
       <div class="pk-time"><div class="mins"><span id="pM">${pickSet.mins}</span> <small>${_t('minute')}</small></div>
         <div class="pk-pre">${[20, 40, 60, 90, 120].map(m => `<button class="chip ${pickSet.mins === m ? 'on' : ''}" data-pm="${m}">${m < 60 ? m + ' min' : (m / 60 % 1 ? (m / 60).toFixed(1).replace('.', LANG === 'en' ? '.' : ',') : m / 60) + ' h'}</button>`).join('')}</div></div>
-      <div class="pk-sl" id="pSl" style="--p:${(pickSet.mins - 10) / 140}"><div class="tr"><i class="pl"></i>${[20, 40, 60, 90, 120].map(m => `<s data-m="${m}" style="--x:${(m - 10) / 140}"></s>`).join('')}</div>
-        <input type="range" id="pR" min="10" max="150" step="any" value="${pickSet.mins}" aria-label="${_t('minute')}"><span class="th" aria-hidden="true"></span></div>
+      ${glisH('pSl', 10, 150, pickSet.mins, _t('minute'), [20, 40, 60, 90, 120])}
       <div class="pk-ah"><b>${_t('Din ce artiști')}</b><em id="pLeft">${_n(left, '{n} proiect nebifat', '{n} proiecte nebifate', '{n} de proiecte nebifate')}</em></div>
       <div class="pk-asel"><button type="button" class="pk-ab" id="pAB" aria-expanded="false"><span class="pk-dots" id="pAD"></span><span class="pk-as" id="pAS"></span><svg viewBox="0 0 24 24" class="cv"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="pk-pop" id="pPop" hidden><div class="pk-ph"><input id="pAQ" placeholder="${_t('Caută un artist…')}" autocomplete="off"><button type="button" class="chip" data-pall>${_t('Toți')}</button><button type="button" class="chip" data-pclr>${_t('Niciunul')}</button></div>
@@ -865,30 +864,11 @@ function bindPick(o) {
   $('#pAQ', sec).oninput = e => { const v = e.target.value.trim().toLowerCase(); mareste(pop, () => $$('.pk-it', sec).forEach(x => x.hidden = !!v && !x.dataset.n.includes(v))); };
   $('#pAQ', sec).onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); openPop(false); } if (e.key === 'Enter') { const f = $$('.pk-it', sec).find(x => !x.hidden); if (f) { const k = $('input', f).dataset.pk; pickSet.arts.has(k) ? pickSet.arts.delete(k) : pickSet.arts.add(k); upd(); } } };
   if (!bindPick.doc) { bindPick.doc = 1; document.addEventListener('click', e => { const p = $('#pPop'); if (p && !p.hidden && !e.target.closest('.pk-asel')) { pliere(p, false); $('#pAB') && $('#pAB').setAttribute('aria-expanded', false); } }); }
-  // slider-ul: cel adevărat e invizibil deasupra, iar ce se vede îl urmărește ca un arc. Se poate opri oriunde cât îl tragi și se așază la 5 minute
-  const R = $('#pR', sec), sl = $('#pSl', sec), pM = $('#pM', sec), poz = m => (m - 10) / 140;
-  let x = poz(pickSet.mins), tinta = x, vit = 0, raf = 0, ult = 0, trag = false;
-  const arata = () => {
-    sl.style.setProperty('--p', Math.min(1, Math.max(0, x)).toFixed(4)); sl.style.setProperty('--st', Math.min(.34, Math.abs(vit) * .11).toFixed(3));
-    const m = pickSet.mins, n = Math.round(10 + x * 140); pM.textContent = trag || !raf || Math.abs(n - m) < 1 ? m : Math.min(150, Math.max(10, vit > 0 ? Math.min(n, m) : Math.max(n, m)));
-    $$('s', sl).forEach(t => t.classList.toggle('on', poz(+t.dataset.m) <= x + .002));
-  };
-  const pas = t => {
-    let dt = Math.min(.034, (t - ult) / 1000 || .016) / 4; ult = t; const k = trag ? 1500 : 150, c = trag ? 78 : 21;
-    for (let i = 0; i < 4; i++) { vit += (k * (tinta - x) - c * vit) * dt; x += vit * dt; }
-    if (Math.abs(tinta - x) < .0006 && Math.abs(vit) < .006) { x = tinta; vit = 0; raf = 0; arata(); return; }
-    arata(); raf = requestAnimationFrame(pas);
-  };
-  const spre = p => { tinta = p; if (LIN.matches) { x = p; vit = 0; arata(); return; } if (!raf) { ult = performance.now(); raf = requestAnimationFrame(pas); } };
-  const setM = (m, p) => { m = Math.min(150, Math.max(10, m)); pickSet.mins = m; if (p == null) R.value = m; R.setAttribute('aria-valuetext', m + ' ' + _t('minute')); $$('[data-pm]', sec).forEach(b => b.classList.toggle('on', +b.dataset.pm === m)); spre(p == null ? poz(m) : p); };
-  let apas = 0;
-  R.onpointerdown = () => { apas = performance.now(); sl.classList.add('tin'); };
-  R.oninput = () => { const v = +R.value; if (performance.now() - apas > 90) trag = true; setM(Math.round(v / 5) * 5, poz(v)); };
-  R.onchange = () => { trag = false; setM(Math.round(+R.value / 5) * 5); };
-  R.onpointerup = R.onpointercancel = R.onblur = () => { trag = false; sl.classList.remove('tin'); setM(pickSet.mins); };
-  R.onkeydown = e => { const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 20, PageDown: -20, Home: -200, End: 200 }[e.key]; if (d) { e.preventDefault(); setM(pickSet.mins + d); } };
-  R.setAttribute('aria-valuetext', pickSet.mins + ' ' + _t('minute')); arata();
-  $$('[data-pm]', sec).forEach(b => b.onclick = () => { trag = false; setM(+b.dataset.pm); });
+  const R = $('#pR', sec), pM = $('#pM', sec);
+  const spune = m => { R.setAttribute('aria-valuetext', m + ' ' + _t('minute')); $$('[data-pm]', sec).forEach(b => b.classList.toggle('on', +b.dataset.pm === m)); };
+  const G = glisor($('#pSl', sec), { min: 10, max: 150, pas: 5, sar: 20, v: pickSet.mins, nr: n => { pM.textContent = n; }, da: m => { pickSet.mins = m; spune(m); } });
+  R.setAttribute('aria-valuetext', pickSet.mins + ' ' + _t('minute'));
+  $$('[data-pm]', sec).forEach(b => b.onclick = () => G.pune(+b.dataset.pm, true));
   $$('[data-pk]', sec).forEach(b => b.onchange = () => { const k = b.dataset.pk; b.checked ? pickSet.arts.add(k) : pickSet.arts.delete(k); upd(); });
   $('[data-pall]', sec).onclick = e => { e.preventDefault(); L.artists.forEach(a => pickSet.arts.add(a.key)); upd(); };
   $('[data-pclr]', sec).onclick = e => { e.preventDefault(); pickSet.arts.clear(); upd(); };
@@ -1164,17 +1144,28 @@ function renderAlbum(id, keep) {
         <div class="trk">${tr.map((t, i) => `<div class="t" data-ti="${i}" style="--i:${Math.min(i, 30)}"><span class="n">${i + 1}</span><span class="nm">${esc(t[0])}</span><span class="du">${fmtSec(t[1])}</span><button class="hk ${hearts.has(i) ? 'on' : ''}" data-h="${i}" title="${_t('Păstrez piesa')}">${ic.heart}</button></div>`).join('')}</div></div>`
       : `<div class="panel trkp"><h4>${_t('Piese')}</h4><p class="hint">${_t('N-am lista de piese pentru proiectul ăsta. Poți pune scorul de mână în dreapta.')}</p></div>`}
       <aside class="panel score"><h4>${_t('Scorul tău')} <span class="sv" id="sv"></span></h4>
-        <div class="tg ${c.done ? 'on' : ''}" id="dDone"><span class="sw"></span><span>${_t('Ascultat')}</span></div>
-        <div class="fr"><label>${_t('Păstrate')}<input type="number" id="dK" min="0" value="${c.kept ?? ''}"></label><span class="big">/</span><label>${_t('Total')}<input type="number" id="dT" min="1" value="${c.total || it.n || ''}"></label></div>
-        <div class="fr"><label>${_t('Data')}<input type="date" id="dD" value="${c.date || ''}" ${c.done && !c.date ? 'disabled' : ''}></label><label class="cb"><input type="checkbox" id="dNo" ${c.done && !c.date ? 'checked' : ''}> ${_t('Nu țin minte')}</label></div>
-        <div class="fr"><label class="wide">${_t('Notă')}<textarea id="dN" placeholder="${_t('Ce ți-a plăcut, ce n-a mers…')}">${esc(c.note || '')}</textarea></label></div>
-        <div class="fr"><label>Tier</label><div class="tiers-mini">${TIERS.map(([t, tc]) => `<button data-tier="${t}" style="--tc:${tc}" class="${S.tiers[CK(id)] === t ? 'on' : ''}">${t}</button>`).join('')}</div></div>
-        <p class="hint" style="margin:14px 0 0">${USER ? _t('Se salvează singur în contul tău.') : _t('<a href="#" data-act="join">Fă-ți cont</a> ca să bifezi și să-ți păstrezi scorul.')}</p>
+        ${ascH(c.done, 'dDone')}
+        <div class="sc-g"><div class="sc-h"><label class="sc-l" for="dK">${_t('Piese păstrate')}</label><span class="sc-n"><input type="number" inputmode="numeric" id="dK" min="0" placeholder="–" value="${c.kept ?? ''}"><i>/</i><input type="number" inputmode="numeric" id="dT" min="1" placeholder="–" value="${c.total || it.n || ''}" aria-label="${_t('Total')}" title="${_t('Total')}"></span></div>
+          <div class="sc-s"><button class="ib" data-kp="-1" aria-label="${_t('O piesă mai puțin')}"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>${glisH('dSl', 0, c.total || it.n || 0, c.kept || 0, _t('Piese păstrate'), Array.from({ length: Math.min(c.total || it.n || 0, 99) + 1 }, (_, i) => i))}<button class="ib" data-kp="1" aria-label="${_t('O piesă în plus')}"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+        <div class="sc-g"><span class="sc-l">${_t('Data')}</span>
+          <div class="sc-dw"><button class="sc-d" id="dD" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg><span></span><svg class="sg" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><div class="cal" id="dCal" role="dialog" aria-label="${_t('Alege ziua')}" hidden></div></div>
+          <div class="seg sc-z"><button data-dz="0">${_t('Azi')}</button><button data-dz="1">${_t('Ieri')}</button><button data-dz="x">${_t('Nu țin minte')}</button></div></div>
+        <div class="sc-g"><span class="sc-l">Tier</span><div class="tiers-mini">${TIERS.map(([t, tc]) => `<button data-tier="${t}" style="--tc:${tc}" class="${S.tiers[CK(id)] === t ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+        <div class="sc-g"><label class="sc-l" for="dN">${_t('Notă')}</label><textarea id="dN" rows="2" placeholder="${_t('Ce ți-a plăcut, ce n-a mers…')}">${esc(c.note || '')}</textarea></div>
+        <p class="hint">${USER ? _t('Se salvează singur în contul tău.') : _t('<a href="#" data-act="join">Fă-ți cont</a> ca să bifezi și să-ți păstrezi scorul.')}</p>
       </aside>
     </div>
   </section>`;
-  const K = $('#dK'), T = $('#dT'), D = $('#dD'), NO = $('#dNo'), DN = $('#dDone');
+  const K = $('#dK'), T = $('#dT'), DN = $('#dDone'), D = { value: c.date || '' }, NO = { checked: !!c.done && !c.date }; // D = ziua, NO = „Nu țin minte”
   let isDone = !!c.done;
+  const ieri = () => { const d = ziua(today()); d.setDate(d.getDate() - 1); return ymd(d); };
+  // butonul, data și filtrul Azi / Ieri / Nu țin minte arată mereu ce e în D, NO și isDone
+  const arata = e => {
+    ascPune(DN, isDone, e); const tx = NO.checked ? _t('Fără dată') : D.value ? fmtDate(D.value) : _t('Alege ziua'), sp = $('#dD span'), z = NO.checked ? 'x' : D.value === today() ? '0' : D.value === ieri() ? '1' : '';
+    if (sp.textContent !== tx) { if (sp.textContent && !LIN.matches) sp.animate([{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: ARCJ }); sp.textContent = tx; }
+    $('#dD').classList.toggle('gol', !D.value); $$('[data-dz]').forEach(b => b.classList.toggle('on', b.dataset.dz === z));
+  };
+  const bifat = () => { if (isDone) return; isDone = true; if (!D.value && !NO.checked) D.value = today(); }; // orice pui la album înseamnă că l-ai ascultat
   const big = () => {
     const k = K.value === '' ? null : +K.value, t = +T.value;
     const tier = S.tiers[CK(id)];
@@ -1186,20 +1177,34 @@ function renderAlbum(id, keep) {
     if (!isDone && S.tiers[CK(id)]) { delete S.tiers[CK(id)]; save(); $$('[data-tier]').forEach(x => x.classList.remove('on')); }
     big(); if (!silent) { const sv = $('#sv'); sv.textContent = _t('salvat ✓'); sv.classList.add('on'); clearTimeout(saveT); saveT = setTimeout(() => sv.classList.remove('on'), 1400); }
   };
-  big();
+  big(); arata();
+  // piesele păstrate: slider-ul, minus și plus, sau scrise de mână
+  const sl = $('#dSl'); let slT;
+  const G = glisor(sl, { min: 0, max: +T.value || 0, pas: 1, sar: 5, v: +K.value || 0, da: k => { if (!+T.value) return; K.value = k; bifat(); arata(); slArata(); big(); clearTimeout(slT); slT = setTimeout(persist, 220); } });
+  const slArata = () => { const t = +T.value || 0; sl.classList.toggle('gol', K.value === ''); sl.classList.toggle('des', t > 26); $('.sc-s').classList.toggle('off', !t); $('[data-kp="-1"]').disabled = !+K.value; $('[data-kp="1"]').disabled = !t || (K.value !== '' && +K.value >= t); };
+  const slMuta = () => { // după ce se schimbă numerele din altă parte (inimi, scris de mână, alt total)
+    const t = +T.value || 0; if (+$('input', sl).max !== t) { $('.tr', sl).querySelectorAll('s').forEach(e => e.remove()); $('.tr', sl).insertAdjacentHTML('beforeend', Array.from({ length: Math.min(t, 99) + 1 }, (_, i) => `<s data-m="${i}" style="--x:${t ? i / t : 0}"></s>`).join('')); G.max(t); }
+    G.pune(Math.min(+K.value || 0, t)); slArata();
+  };
+  slArata();
+  $$('[data-kp]').forEach(b => b.onclick = () => { const k = K.value === '' ? (+b.dataset.kp > 0 ? 1 : 0) : +K.value + +b.dataset.kp; G.pune(k, true); });
   const fixKT = () => {
     if (T.value !== '') { const t = Math.max(1, Math.round(+T.value) || 1); if (+T.value !== t) T.value = t; K.max = t; }
     if (K.value !== '') { let k = Math.max(0, Math.round(+K.value) || 0); if (T.value !== '' && k > +T.value) { k = +T.value; toast(_t('Maxim {k}: nu poți păstra mai multe piese decât are albumul', { k })); } if (+K.value !== k) K.value = k; }
   };
   if (T.value !== '') K.max = T.value;
-  K.oninput = T.onchange = () => { fixKT(); persist(); };
+  K.oninput = () => { fixKT(); if (K.value !== '') bifat(); arata(); slMuta(); persist(); };
+  T.onchange = () => { fixKT(); slMuta(); persist(); };
   T.oninput = () => persist(); // păstratele se corectează abia când ai terminat de scris totalul
-  D.onchange = () => persist();
-  NO.onchange = () => { D.disabled = NO.checked; if (NO.checked) D.value = ''; persist(); };
-  let nT; $('#dN').oninput = () => { clearTimeout(nT); nT = setTimeout(persist, 500); };
+  const lans = it.d && it.d.length === 10 && it.d <= today() ? it.d : '';
+  calendar($('#dD'), $('#dCal'), { val: () => D.value, lans, alege: v => { D.value = v; NO.checked = false; bifat(); arata(); persist(); } });
+  $$('[data-dz]').forEach(b => b.onclick = () => { const z = b.dataset.dz; NO.checked = z === 'x'; D.value = z === 'x' ? '' : z === '1' ? ieri() : today(); bifat(); arata(); persist(); });
+  const N = $('#dN'), creste = () => { N.style.height = 'auto'; N.style.height = Math.min(260, N.scrollHeight + 2) + 'px'; }; creste();
+  let nT; N.oninput = () => { creste(); clearTimeout(nT); nT = setTimeout(persist, 500); };
   DN.onclick = e => {
-    isDone = !isDone; DN.classList.toggle('on', isDone);
-    if (isDone && !D.value && !NO.checked) D.value = today();
+    isDone = !isDone;
+    if (isDone) D.value = D.value || today(); else { D.value = ''; NO.checked = false; }
+    arata(e);
     persist();
     if (isDone) { const r = DN.getBoundingClientRect(); confetti(r.left + 24, r.top + 10, getComputedStyle($('#alp')).getPropertyValue('--c')); }
   };
@@ -1207,12 +1212,12 @@ function renderAlbum(id, keep) {
     e.stopPropagation(); const i = +b.dataset.h;
     hearts.has(i) ? hearts.delete(i) : hearts.add(i); b.classList.toggle('on'); b.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 300 });
     K.value = hearts.size; if (!T.value) T.value = tr.length;
-    if (!isDone) { isDone = true; DN.classList.add('on'); if (!D.value && !NO.checked) D.value = today(); }
+    bifat(); arata(); slMuta();
     persist();
   });
   $$('.trk .t').forEach(r => r.onclick = () => playItem(id, +r.dataset.ti));
   $$('[data-tier]').forEach(b => b.onclick = () => {
-    const t = b.dataset.tier; if (S.tiers[CK(id)] === t) delete S.tiers[CK(id)]; else { S.tiers[CK(id)] = t; if (!isDone) { isDone = true; DN.classList.add('on'); if (!D.value && !NO.checked) D.value = today(); persist(true); } }
+    const t = b.dataset.tier; if (S.tiers[CK(id)] === t) delete S.tiers[CK(id)]; else { S.tiers[CK(id)] = t; if (!isDone) { bifat(); arata(); persist(true); } }
     save(); $$('[data-tier]').forEach(x => x.classList.toggle('on', S.tiers[CK(id)] === x.dataset.tier)); big();
   });
   markPlaying();
@@ -1569,6 +1574,98 @@ function numara(el, de, la, ms = 480) {
   f(t0); requestAnimationFrame(f);
 }
 
+/* slider-ul site-ului („Alege-mi” și piesele păstrate): cel adevărat e invizibil deasupra, iar ce se vede îl urmărește ca un arc.
+   Se poate opri oriunde cât îl tragi și se așază la cel mai apropiat pas. da(v) = valoarea nouă, nr(n) = numărul care curge cât alunecă */
+function glisor(sl, o) {
+  const R = $('input', sl); let min = o.min, max = o.max, v = o.v, trag = false, apas = 0, vit = 0, raf = 0, ult = 0;
+  const poz = m => max > min ? (m - min) / (max - min) : 0; let x = poz(v), tinta = x;
+  const arata = () => {
+    sl.style.setProperty('--p', Math.min(1, Math.max(0, x)).toFixed(4)); sl.style.setProperty('--st', Math.min(.34, Math.abs(vit) * .11).toFixed(3));
+    if (o.nr) { const n = Math.round(min + x * (max - min)); o.nr(trag || !raf || Math.abs(n - v) < 1 ? v : Math.min(max, Math.max(min, vit > 0 ? Math.min(n, v) : Math.max(n, v)))); }
+    $$('s', sl).forEach(t => t.classList.toggle('on', poz(+t.dataset.m) <= x + .002));
+  };
+  const pas = t => {
+    let dt = Math.min(.034, (t - ult) / 1000 || .016) / 4; ult = t; const k = trag ? 1500 : 150, c = trag ? 78 : 21;
+    for (let i = 0; i < 4; i++) { vit += (k * (tinta - x) - c * vit) * dt; x += vit * dt; }
+    if (Math.abs(tinta - x) < .0006 && Math.abs(vit) < .006) { x = tinta; vit = 0; raf = 0; arata(); return; }
+    arata(); raf = requestAnimationFrame(pas);
+  };
+  const spre = p => { tinta = p; if (LIN.matches) { x = p; vit = 0; arata(); return; } if (!raf) { ult = performance.now(); raf = requestAnimationFrame(pas); } };
+  const rot = m => Math.min(max, Math.max(min, Math.round(m / o.pas) * o.pas));
+  const pune = (m, zi, p) => { m = Math.min(max, Math.max(min, m)); v = m; if (p == null) R.value = m; spre(p == null ? poz(m) : p); if (zi) o.da(m); };
+  R.onpointerdown = () => { apas = performance.now(); sl.classList.add('tin'); };
+  R.oninput = () => { const n = +R.value, m = rot(n); if (performance.now() - apas > 90) trag = true; pune(m, m !== v || sl.classList.contains('gol'), poz(n)); };
+  R.onchange = () => { trag = false; pune(rot(+R.value), true); };
+  R.onpointerup = R.onpointercancel = R.onblur = () => { trag = false; sl.classList.remove('tin'); pune(v); };
+  R.onkeydown = e => { const d = { ArrowRight: o.pas, ArrowUp: o.pas, ArrowLeft: -o.pas, ArrowDown: -o.pas, PageUp: o.sar, PageDown: -o.sar, Home: -1e4, End: 1e4 }[e.key]; if (d) { e.preventDefault(); pune(v + d, true); } };
+  arata();
+  return { pune, max(n) { max = n; R.max = n; pune(Math.min(v, n)); } };
+}
+const glisH = (id, min, max, v, et, puncte) => `<div class="pk-sl" id="${id}" style="--p:${max > min ? (v - min) / (max - min) : 0}"><div class="tr"><i class="pl"></i>${puncte.map(m => `<s data-m="${m}" style="--x:${max > min ? (m - min) / (max - min) : 0}"></s>`).join('')}</div><input type="range" id="${id === 'pSl' ? 'pR' : id + 'R'}" min="${min}" max="${max}" step="any" value="${v}" aria-label="${et}"><span class="th" aria-hidden="true"></span></div>`;
+
+/* butonul „Ascultat”: se umple cu culoarea albumului din locul în care apeși */
+const ascH = (on, id) => `<button class="asc ${on ? 'on' : ''}" id="${id}" aria-pressed="${!!on}"><span class="oc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.6 4.4 4.4L18.8 7.6"/></svg></span><span class="at"><b class="nu">${_t('Bifează ca ascultat')}</b><b class="da">${_t('Ascultat')}</b></span></button>`;
+function ascPune(b, on, e) {
+  if (e && e.clientX) { const q = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - q.left) / q.width * 100 + '%'); b.style.setProperty('--y', (e.clientY - q.top) / q.height * 100 + '%'); }
+  b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+}
+
+/* ---------- calendarul site-ului, în locul celui din browser ---------- */
+const ziua = v => { const [y, m, d] = v.split('-'); return new Date(+y, m - 1, +d); };
+const mare = t => t.charAt(0).toUpperCase() + t.slice(1);
+function calendar(btn, box, o) { // o: val() = ziua aleasă sau '', alege(ymd), lans = ziua lansării
+  let an, luna, luni = false, inchis = null;
+  const azi = () => ziua(today()), sf = (y, m) => { const a = azi(); return y > a.getFullYear() || (y === a.getFullYear() && m > a.getMonth()); };
+  const zile = Array.from({ length: 7 }, (_, i) => mare(new Date(2024, 0, 1 + i).toLocaleDateString(LOC, { weekday: 'long' })).slice(0, 2));
+  const titlu = () => luni ? String(an) : mare(new Date(an, luna, 1).toLocaleDateString(LOC, { month: 'long', year: 'numeric' }));
+  const corp = () => {
+    const v = o.val(), T0 = today();
+    if (luni) return `<div class="cal-l">${MONTHS.map((m, i) => `<button data-cm="${i}" class="${v && v.startsWith(`${an}-${String(i + 1).padStart(2, '0')}`) ? 'on' : ''}" ${sf(an, i) ? 'disabled' : ''}>${mare(m)}</button>`).join('')}</div>`;
+    const p = new Date(an, luna, 1), st0 = (p.getDay() + 6) % 7;
+    return `<div class="cal-z">${zile.map(z => `<span aria-hidden="true">${z}</span>`).join('')}${Array.from({ length: 42 }, (_, i) => { const d = new Date(an, luna, 1 - st0 + i), k = ymd(d); return `<button data-cd="${k}" class="${d.getMonth() !== luna ? 'alt' : ''}${k === T0 ? ' azi' : ''}${k === v ? ' on' : ''}${k === o.lans ? ' lans' : ''}" ${k > T0 ? 'disabled' : ''} tabindex="${k === (v || T0) ? 0 : -1}" aria-label="${fmtDate(k)}${k === o.lans ? ', ' + _t('ziua lansării') : ''}" ${k === v ? 'aria-current="date"' : ''}>${d.getDate()}</button>`; }).join('')}</div>`;
+  };
+  const deseneaza = sens => {
+    $('.cal-t b', box).textContent = titlu(); $('.cal-t', box).classList.toggle('sus', luni); const b = $('.cal-b', box), vechi = b.lastElementChild;
+    $('[data-cn="1"]', box).disabled = luni ? sf(an + 1, 0) : sf(luna === 11 ? an + 1 : an, (luna + 1) % 12);
+    b.insertAdjacentHTML('beforeend', corp()); const nou = b.lastElementChild; if (!vechi) return;
+    if (LIN.matches || sens == null) return vechi.remove();
+    const mv = q => sens ? `translateX(${q * sens * 46}px)` : `scale(${q > 0 ? .9 : 1.08})`; $$('.pleaca', b).forEach(e => e.remove()); vechi.classList.add('pleaca');
+    vechi.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: mv(-1) }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => vechi.remove();
+    nou.animate([{ opacity: 0, transform: mv(1) }, { opacity: 1, transform: 'none' }], { duration: 340, easing: ARCJ });
+  };
+  const muta = n => { if (luni) { an += n; } else { const d = new Date(an, luna + n, 1); an = d.getFullYear(); luna = d.getMonth(); } deseneaza(n > 0 ? 1 : -1); };
+  const inchide = f => {
+    if (box.hidden || inchis) return; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', afara, true); if (f) btn.focus({ preventScroll: true });
+    if (LIN.matches) { box.hidden = true; return; } inchis = box.animate([{}, { opacity: 0, scale: .96 }], { duration: 150, fill: 'forwards' }); inchis.onfinish = () => { box.hidden = true; inchis.cancel(); inchis = null; };
+  };
+  const afara = e => { if (!box.isConnected) return document.removeEventListener('pointerdown', afara, true); if (!box.contains(e.target) && !btn.contains(e.target)) inchide(); };
+  const deschide = tast => {
+    if (inchis) { inchis.onfinish = null; inchis.cancel(); inchis = null; }
+    const d = ziua(o.val() || today()); an = d.getFullYear(); luna = d.getMonth(); luni = false;
+    box.innerHTML = `<div class="cal-h"><button class="ib" data-cn="-1" aria-label="${_t('Înainte cu o lună')}"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button><button class="cal-t" data-ct="1" title="${_t('Alege luna și anul')}"><b aria-live="polite"></b><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><button class="ib" data-cn="1" aria-label="${_t('După o lună')}"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button></div><div class="cal-b"></div>${o.lans ? `<button class="cal-f" data-cd="${o.lans}">${_t('Ziua lansării')} · <b>${fmtDate(o.lans)}</b></button>` : ''}`;
+    box.hidden = false; box.classList.remove('susp'); box.style.top = ''; deseneaza(); btn.setAttribute('aria-expanded', 'true');
+    // unde e loc: sub buton sau deasupra lui; dacă nu e nicăieri, pagina coboară cât trebuie
+    const z0 = +getComputedStyle(document.documentElement).zoom || 1, inalt = box.offsetHeight * z0, jos = innerHeight - ($('#tabbar') && $('#tabbar').offsetHeight ? 104 : 14), b = btn.getBoundingClientRect(), afar = b.bottom + 8 * z0 + inalt - jos;
+    if (afar > 0) { if (b.top - inalt - 14 > 96) box.classList.add('susp'); else if (innerWidth > 900) box.style.top = `calc(100% + 8px - ${Math.min(afar, b.bottom - 76) / z0}px)`; else window.scrollBy({ top: afar, behavior: LIN.matches ? 'auto' : 'smooth' }); } // pe desktop panoul stă lipit de sus, deci urcă doar calendarul
+    document.addEventListener('pointerdown', afara, true); if (tast) { const z = $('[data-cd][tabindex="0"]', box); if (z) z.focus({ preventScroll: true }); }
+  };
+  btn.onclick = e => box.hidden || inchis ? deschide(e.detail === 0) : inchide();
+  box.onclick = e => {
+    const t = e.target.closest('button'); if (!t || t.disabled) return; const x = t.dataset;
+    if (x.cn) return muta(+x.cn); if (x.ct) { luni = !luni; return deseneaza(0); }
+    if (x.cm) { luna = +x.cm; luni = false; return deseneaza(0); }
+    if (x.cd) { o.alege(x.cd); $$('.cal-z .on', box).forEach(b => b.classList.remove('on')); const z = $(`.cal-z [data-cd="${x.cd}"]`, box); if (z) z.classList.add('on'); setTimeout(() => inchide(e.detail === 0), LIN.matches ? 0 : 170); }
+  };
+  btn.onkeydown = e => { if (e.key === 'Escape' && !box.hidden) { e.stopPropagation(); inchide(true); } };
+  box.onkeydown = e => {
+    e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); return inchide(true); }
+    const z = e.target.closest('.cal-z [data-cd]'), d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], l = { PageUp: -1, PageDown: 1 }[e.key]; if (!z || (!d && !l)) return; e.preventDefault();
+    const n = ziua(z.dataset.cd); if (d) n.setDate(n.getDate() + d); else { const zi = n.getDate(); n.setDate(1); n.setMonth(n.getMonth() + l); n.setDate(Math.min(zi, new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate())); }
+    let k = ymd(n); if (k > today()) k = today(); const w = ziua(k), dif = (w.getFullYear() - an) * 12 + w.getMonth() - luna; if (dif) { an = w.getFullYear(); luna = w.getMonth(); deseneaza(dif > 0 ? 1 : -1); }
+    const f = $(`.cal-z:not(.pleaca) [data-cd="${k}"]`, box); if (f) { $$('[data-cd]', f.parentNode).forEach(b => { b.tabIndex = -1; }); f.tabIndex = 0; f.focus({ preventScroll: true }); }
+  };
+}
+
 /* ---------- comparații ---------- */
 
 /* ---------- selector de artiști (popover) ---------- */
@@ -1751,7 +1848,7 @@ function guestBand() {
     <button class="ib x" data-act="gbx" aria-label="${_t('Ascunde')}">${ic.x}</button></div>`;
 }
 // orice încercare de a bifa / nota ceva fără cont deschide fereastra de cont, înainte să se schimbe ceva
-const GATED = '[data-tick], [data-like], #sDone, #dDone, .trk .hk, .panel.score input, .panel.score textarea, .panel.score [data-tier], [data-act="tickvis"]';
+const GATED = '[data-tick], [data-like], #sDone, #dDone, .trk .hk, .panel.score input, .panel.score textarea, .panel.score button, .panel.score label, [data-act="tickvis"]';
 ['click', 'pointerdown', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
   if (USER || !SB || !e.target.closest || !e.target.closest(GATED)) return;
   e.preventDefault(); e.stopImmediatePropagation();

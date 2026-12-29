@@ -199,7 +199,6 @@
  "Păstrez piesa": "Keep this track",
  "N-am lista de piese pentru proiectul ăsta. Poți pune scorul de mână în dreapta.": "I don't have the tracklist for this project. You can enter the score by hand on the right.",
  "Scorul tău": "Your score",
- "Păstrate": "Kept",
  "Total": "Total",
  "Data": "Date",
  "Nu țin minte": "Don't remember",
@@ -854,5 +853,18 @@
  "Ca să-ți păstrezi recordul de la blind test, ai nevoie de cont.": "You need an account to keep your blind test record.",
  "Ștergi TOT progresul din cont (bife, scoruri, tier list, blind test), pe toate dispozitivele? Nu se poate anula.": "Delete ALL the progress in your account (check marks, scores, tier list, blind test) on every device? This can't be undone.",
  "Ce ai ascultat și câte ore": "What you've listened to and for how many hours",
- "Raportează o problemă la piesa asta": "Report a problem with this track"
+ "Raportează o problemă la piesa asta": "Report a problem with this track",
+ "Bifează ca ascultat": "Mark as listened",
+ "Piese păstrate": "Tracks kept",
+ "Azi": "Today",
+ "Ieri": "Yesterday",
+ "Alege ziua": "Pick a day",
+ "Fără dată": "No date",
+ "Ziua lansării": "Release day",
+ "ziua lansării": "release day",
+ "Înainte cu o lună": "Previous month",
+ "După o lună": "Next month",
+ "Alege luna și anul": "Pick month and year",
+ "O piesă mai puțin": "One track fewer",
+ "O piesă în plus": "One track more"
 }
