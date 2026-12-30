@@ -195,9 +195,8 @@
  "Caută în Spotify": "Search on Spotify",
  "Raportează o problemă la albumul ăsta": "Report a problem with this album",
  "Piese": "Tracks",
- "Inimă = păstrez piesa. Scorul se calculează singur. Click pe piesă = 30 de secunde preview.": "Heart = I keep the track. The score works itself out. Click a track = 30-second preview.",
+ "Inimă = păstrez piesa. Scorul se calculează singur. Apasă pe piesă = 30 de secunde preview.": "Heart = I keep the track. The score works itself out. Press a track = 30-second preview.",
  "Păstrez piesa": "Keep this track",
- "N-am lista de piese pentru proiectul ăsta. Poți pune scorul de mână în dreapta.": "I don't have the tracklist for this project. You can enter the score by hand on the right.",
  "Scorul tău": "Your score",
  "Total": "Total",
  "Data": "Date",
@@ -866,5 +865,11 @@
  "După o lună": "Next month",
  "Alege luna și anul": "Pick month and year",
  "O piesă mai puțin": "One track fewer",
- "O piesă în plus": "One track more"
-}
+ "O piesă în plus": "One track more",
+ "N-am lista de piese pentru proiectul ăsta. Poți pune scorul de mână la „Scorul tău”.": "I don't have the tracklist for this project. You can enter the score by hand in “Your score”.",
+ "Ascultă pe rând": "Play in a row",
+ "Bifează tot": "Tick all",
+ "Album, piesă, artist…": "Album, song, artist…",
+ "Scrie ceva: <i>„iceman”</i>, <i>„magic johnson”</i>, <i>„metro”</i>…": "Type something: <i>“iceman”</i>, <i>“magic johnson”</i>, <i>“metro”</i>…",
+ "Ore ascultate pe lună, pe ultimele 12 luni (doar proiectele cu dată). Fiecare bucată e un album; atinge-o.": "Hours listened per month over the last 12 months (only projects with a date). Each block is an album; tap it."
+}
