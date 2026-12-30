@@ -1,146 +1,304 @@
 <div align="center">
 
-![Lada cu discografii](docs/banner.png)
+<a href="https://ladacudiscografii.com"><img src="docs/banner.webp" width="100%" alt="Lada cu discografii: every album, mixtape, single and feature. Tick what you've heard. The score is yours."></a>
 
 # Lada cu discografii
 
-**Your personal tracker for hip-hop, rap and trap discographies.**<br>
-Think Letterboxd for music, but without public ratings or reviews: what you listen to and how you rate it stays yours.
+### Hear it all. Keep score. Keep it yours.
 
-[**🎧 Open the site →**](https://ladacudiscografii.com) · [Privacy](https://ladacudiscografii.com/confidentialitate) · [All discographies](https://ladacudiscografii.com/discography) · [În română](https://ladacudiscografii.com/discografie)
+Your personal tracker for hip-hop, rap and trap discographies.<br>
+Think Letterboxd for music, minus the public ratings.
+
+[**Open Lada →**](https://ladacudiscografii.com/en) &nbsp;·&nbsp; [All discographies](https://ladacudiscografii.com/discography) &nbsp;·&nbsp; [Privacy](https://ladacudiscografii.com/confidentialitate) &nbsp;·&nbsp; [În română](#-pe-scurt-în-română)
 
 ![Artists](https://img.shields.io/badge/artists-94-5fd4ff?style=flat-square)
-![Entries](https://img.shields.io/badge/entries-5425-a47bff?style=flat-square)
-![Tracks](https://img.shields.io/badge/tracks-19605-7ee08a?style=flat-square)
-![Genres](https://img.shields.io/badge/genres-hip--hop%20·%20rap%20·%20trap-f5b14c?style=flat-square)
+![Projects](https://img.shields.io/badge/projects-1%2C500-a47bff?style=flat-square)
+![Singles and features](https://img.shields.io/badge/singles%20%26%20features-6%2C900-f5b14c?style=flat-square)
+![Tracks](https://img.shields.io/badge/tracks-23%2C000%2B-7ee08a?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-English%20·%20Română-ef6f6c?style=flat-square)
-![Made in Romania](https://img.shields.io/badge/made%20in-Romania-002B7F?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
 </div>
 
----
+<br>
 
-## Why Lada exists
+## Your taste. Nobody else's number.
 
-*Lada cu discografii* is Romanian for "the discography crate". I built it for myself, to keep track of every album, mixtape, single and feature from the rappers I listen to, and then decided to share it.
+Most music sites show you a community average before you press play. You already know what to think, and you haven't heard a second of it.
 
-Most music sites put a community average next to every album and a wall of public reviews under it. When you're about to hear something for the first time, that number and those comments already tell you what to think, and if you like something "wrong" you can feel judged. Lada does it differently on purpose:
+Lada leaves that out on purpose.
 
-- **No public ratings, no average scores, no public reviews.** Your ratings and notes are yours. Nobody can pile on an album, or on you for liking it.
-- **It's your tracker first.** The community part is small and optional: friends, a friends feed and a friends leaderboard.
-- **You decide who sees what.** Progress, scores, activity and notes each have their own setting: Public, Friends or Only me. The rules are enforced in the database, not just in the UI.
+- **No public ratings.** No averages. No review wall. You go in fresh.
+- **Your scores are yours.** Nobody piles on an album, or on you for loving it.
+- **You choose who sees what.** Progress, tier list, activity and notes each have their own switch: Public, Friends or Only me.
 
-## Features
+*Lada cu discografii* is Romanian for "the discography crate". I built it to keep track of the rappers I listen to. Then I opened it to everyone.
 
-| | |
-|---|---|
-| ✅ **Tick and rate** | Mark what you've heard, heart the tracks you keep, and the album score calculates itself. |
-| 🎲 **Pick something for me** | Tell it how many minutes you have and which artists, and it picks an album (or 2–3 short projects) that fits exactly. |
-| 🏆 **Ranking and tier list** | Your own ranking by score and an S–D tier list with drag & drop. |
-| ⚔️ **Head to head** | Two artists side by side: how much you've heard, scores, hours, what they made together. |
-| 👂 **Blind test** | 30 seconds of a track and 4 options, filtered by artist, project type and era. |
-| 🥊 **Album duels** | Two albums in a ring, you pick the winner. A few duels later you get a podium, a story card and a tier list. Works without an account too. |
-| 📊 **Stats** | Progress per artist, hours month by month, score distribution, fun facts. |
-| ☁️ **Account and sync** | Email/password or Google. Progress syncs across laptop, phone and tablet, and works offline. |
-| 👤 **Profile** | Username, picture, bio, profile colour, favourite artist and album, an optional Instagram button, and a `/u/username` page showing only what you chose to share. |
-| 🤝 **Friends** | Friend requests with approval, a feed of what friends listened to, a leaderboard between friends. |
-| 🌍 **Two languages** | English and Romanian, picked from your browser and saved in your account. |
-| 🎄 **Themes by date** | The site dresses up on its own for Christmas and New Year's Eve, with more days of the year coming. |
-| 🔗 **Share cards** | A link preview for WhatsApp or Discord, plus Instagram post (4:5) and story (9:16) cards where you choose what goes on them. |
+<br>
 
-## Screenshots
+<img src="docs/acasa.webp" width="100%" alt="The home page, with the share of projects listened to, hours of music and tracks kept">
 
-<div align="center">
-<img src="docs/acasa.png" width="49%" alt="Home page with your progress"> <img src="docs/artist.png" width="49%" alt="An artist's discography">
-<img src="docs/album.png" width="49%" alt="Album page with your score"> <img src="docs/statistici.png" width="49%" alt="Stats">
-<img src="docs/clasament.png" width="49%" alt="Tier list">
-<img src="docs/blindtest.png" width="49%" alt="Blind test"> <img src="docs/comparatii.png" width="49%" alt="Head to head">
-<br><br>
-<img src="docs/telefon.png" width="100%" alt="On a phone: home, discography, album and profile">
-<br><sub>Screenshots use a demo account with test progress.</sub>
-</div>
+## Whole careers. One page each.
+
+Studio albums, mixtapes, EPs, deluxe editions, collabs, singles, features. With covers, tracklists and 30-second previews. A shared project like *Watch the Throne* counts once, even when it sits under two artists.
+
+<img src="docs/artist.webp" width="100%" alt="An artist page: timeline, tabs for albums, EPs, singles and features, and covers with their scores">
+
+## Scoring, without the maths.
+
+Press a track to hear it. Heart the ones you keep. The score works itself out.
+
+In a hurry? Use the slider. Add a date, a tier and a note. Touch any of them and the album is marked as listened.
+
+<img src="docs/album.webp" width="100%" alt="An album page with a 91% score, the tracklist and the score panel">
+
+## 90 minutes. Zero scrolling.
+
+Say how long you've got. Lada finds something you haven't heard that fits, whether that's one album or a few shorter projects back to back.
+
+<img src="docs/alege.webp" width="100%" alt="Pick for me: three projects that add up to 90 minutes">
+
+## Two albums walk into a ring.
+
+You pick the winner. Then you do it again. A few rounds later you have a podium, a story card and the start of a tier list. No account needed.
+
+<img src="docs/duel.webp" width="100%" alt="Album duel: two covers face to face in a ring lit by their own colours">
+
+## Settle it.
+
+Any two artists, side by side. How much you've heard, average score, hours, tracks kept. Every row plays out, and the points fly to the winner.
+
+<img src="docs/comparatii.webp" width="100%" alt="Compare: Yeat against Travis Scott, 5 to 2">
+
+## There's more in the crate.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/clasament.webp" alt="Tier list from S to D"><br><b>Ranking and tier list.</b> Sorted by score, tracks kept or date. Or drag albums from S to D.</td>
+<td width="50%"><img src="docs/statistici.webp" alt="Stats with progress and average score by artist"><br><b>Stats.</b> Progress by artist, hours month by month, how generous you really are.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/blindtest.webp" alt="Blind test with four albums to choose from"><br><b>Blind test.</b> One preview, four options. Faster answers score higher. Filter by artist, type and era.</td>
+<td width="50%"><img src="docs/generatii.webp" alt="Artists grouped by generation"><br><b>Generations.</b> The '90s, 2000s, 2010s and 2020s, by the year of each artist's first studio album.</td>
+</tr>
+</table>
+
+- **Friends.** Requests with approval, a feed of what they've played, a small leaderboard between you.
+- **Profile.** Username, picture, bio, colour, favourite artist and album, and a public `/u/username` page that shows only what you allow.
+- **Share cards.** A link preview for WhatsApp and Discord. A post and a story for Instagram. You choose what goes on them.
+- **Sync.** Email or Google. Tick something offline and it catches up when you're back.
+
+## Made for your thumb.
+
+On a phone, the page keeps the album and the tracklist. Your score lives in a bubble at the edge of the screen. Tap it and it opens from there. Swipe and it's gone.
+
+<img src="docs/telefon.webp" width="100%" alt="Lada on a phone: home, album, score panel, compare and discography">
+
+## Light. Dark. Lit by the music.
+
+The whole site is frosted glass, and the light behind it comes from the artist or cover you're looking at. If you'd rather keep it simple, "Reduce transparency" is one tap away in the account menu.
+
+<img src="docs/teme-inchis-deschis.webp" width="100%" alt="The same album page, half in the dark theme and half in the light one">
+
+## Dressed for the day.
+
+17 themes that switch on by date. Boomboxes for hip-hop's birthday. A hora for Romania's National Day. Bats at Halloween. All of it is original pixel art, and one tap turns the effects off.
+
+<img src="docs/teme.webp" width="100%" alt="Nine of the date themes: hip-hop, space, Romania, Christmas, Valentine's, Halloween, World Music Day, magic and World Children's Day">
+
+<div align="center"><sub>Screenshots use a demo account with test progress.</sub></div>
+
+<br>
 
 ## Artists
 
-Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A$AP Rocky · Playboi Carti · Young Thug · Gunna · Kendrick Lamar · A Boogie Wit da Hoodie · Tyler, The Creator · JID · Baby Keem · Kanye West · 50 Cent · JAY-Z · MF DOOM · 2Pac · Snoop Dogg · Ice Cube · Dr. Dre · T.I. · Gucci Mane · Rick Ross · Kid Cudi · Wiz Khalifa · Soulja Boy · Flo Rida · Nas · Ludacris · Lil Jon · Jeezy · Nelly · DMX · Nardo Wick · BigXthaPlug · Veeze · Cash Cobain · Ken Carson · EsDeeKid · Central Cee · OsamaSon · Rich Amiri · Destroy Lonely · DDG · Che · NLE Choppa · GloRilla · Migos · Quavo · Offset · Takeoff · Pusha T · Chief Keef · Kodak Black · Juice WRLD · Childish Gambino · Denzel Curry · Polo G · Roddy Ricch · Mac Miller · Nicki Minaj · G-Eazy · Big Sean · Chance the Rapper · Ski Mask The Slump God
+**94 and counting.** New releases are checked every week, new artists arrive a few at a time.
 
-Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe editions, singles and features, with covers, tracklists and 30-second previews. New releases are checked every week. A shared project (like *Watch The Throne*) counts once, even if it appears under both artists.
+<details>
+<summary><b>See all 94</b></summary>
+<br>
 
-## Roadmap
+Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A\$AP Rocky · Playboi Carti · Young Thug · Gunna · Kendrick Lamar · A Boogie Wit da Hoodie · Tyler, The Creator · JID · Baby Keem · Kanye West · 50 Cent · JAY-Z · MF DOOM · 2Pac · Snoop Dogg · Ice Cube · Dr. Dre · T.I. · Gucci Mane · Rick Ross · Kid Cudi · Wiz Khalifa · Soulja Boy · Flo Rida · Nas · Ludacris · Lil Jon · Jeezy · Nelly · DMX · Nardo Wick · BigXthaPlug · Veeze · Cash Cobain · Ken Carson · EsDeeKid · Central Cee · OsamaSon · Rich Amiri · Destroy Lonely · DDG · Che · NLE Choppa · GloRilla · Migos · Quavo · Offset · Takeoff · Pusha T · Chief Keef · Kodak Black · Juice WRLD · Childish Gambino · Denzel Curry · Polo G · Roddy Ricch · Mac Miller · Nicki Minaj · G-Eazy · Big Sean · Chance the Rapper · Ski Mask The Slump God · Lucki · The Notorious B.I.G. · Trippie Redd · Swae Lee · Rae Sremmurd · Metro Boomin · Lil Durk · Nettspend · Nine Vicious · XXXTENTACION · Outkast · Rod Wave · Pooh Shiesty · Cardi B · Ty Dolla \$ign · 2 Chainz · Lil Yachty · slayr
 
-- [ ] More hip-hop, rap and trap artists, added a few at a time
-- [x] English version of the interface at `/en`, with the language saved in your account
-- [x] Home page grouped by generation (2020s, 2010s, 2000s, 1990s…), by year of each artist's first studio album
-- [x] English versions of the artist pages for search engines
-- [x] Seasonal themes that switch on by date: Christmas, New Year's Eve
-- [ ] More themes through the year: 1 December (Romania's national day), 4 May (space), 1 June, Halloween
-- [x] Weekly check for new releases (GitHub Actions + Apple Music), approved from a GitHub issue
-- [ ] Other music genres
+</details>
 
-## How it's built
+<br>
 
-- **Frontend:** plain HTML, CSS and JavaScript. No framework, no build step: everything the site serves lives in `public/` (`index.html`, `app.js`, `style.css`), with a small discography index in `data.js` and each artist's tracklists and previews in `date/`, loaded only when you open that artist.
-- **Data:** discographies from Spotify's public pages, completed with Apple Music data and manual research.
-- **New releases:** every Monday a GitHub Action (`tools/actualizari/lansari.py`) checks Apple Music (and Spotify for features) for anything released in the last 60 days and opens an issue with the list. Closing the issue adds whatever is still ticked, rebuilds the data and the SEO pages, and pings search engines through IndexNow.
-- **Accounts and progress:** [Supabase](https://supabase.com). Email/password and Google auth; each account's progress is a JSON document protected by Row Level Security. Sync merges changes from several devices tick by tick.
-- **Social layer:** profiles, friendships and avatars in Supabase (tables + Storage). Nobody reads another person's progress directly: it goes through SQL functions that filter it by that person's privacy settings and by friendship.
-- **Languages:** Romanian and English. Every interface text in `app.js` is written in Romanian inside `_t('…')` (or `_n(…)` for plurals); `i18n/en.js` maps each one to English and only loads for English visitors. `/en` (`en.html`, generated by `gen_seo.py`) is the English entry point; elsewhere the language comes from your choice, your account, then your browser. `tools/traduceri/interfata.py check` lists texts that still need English.
-- **Share cards:** a Vercel function (`api/og.js`, using `@vercel/og`) draws the preview image for each profile.
-- **SEO and AI search:** a static page per artist in Romanian (`discografie/`) and English (`discography/`), linked with hreflang. Each page opens with a short factual summary, lists the studio albums in order and answers common questions, all mirrored in JSON-LD (`MusicGroup`, `MusicAlbum`, `ItemList`, `FAQPage`, `BreadcrumbList`). Plus a sitemap with both languages, a `robots.txt` that welcomes AI search crawlers, `llms.txt` and `llms-full.txt` (every discography in one file) for AI assistants, and IndexNow for Bing.
-- **Hosting:** [Vercel](https://vercel.com), deployed automatically on every push.
+---
+
+# Under the hood
+
+Plain HTML, CSS and JavaScript. No framework. No build step. What you read in `public/` is exactly what runs in the browser.
+
+## Tech specs
+
+| | |
+|---|---|
+| **Frontend** | Vanilla JavaScript with a hash router, one stylesheet for layout and one for the glass |
+| **Accounts and data** | [Supabase](https://supabase.com): Postgres, Row Level Security, Auth (email and Google), Storage for pictures |
+| **Hosting** | [Vercel](https://vercel.com), live on every push to `main` |
+| **Server functions** | Two, in `api/`: public profile links and share images, drawn with `@vercel/og` |
+| **Automation** | GitHub Actions: weekly release check, weekly encrypted backup |
+| **Data tools** | Python scripts, standard library only |
+| **Music data** | Researched by hand, then completed through the official Spotify Web API and Apple's iTunes Search API |
+| **Email** | Brevo, from the site's own domain, with DKIM and DMARC |
+| **Visit counting** | Vercel Web Analytics. No cookies, page names only, with an opt-out |
+| **Fonts** | Anton and Manrope, self-hosted. MedievalSharp, Oxanium and Bangers for three themes |
+
+## Fast by default
+
+- `data.js`, the index of all 94 discographies, loads on every visit. It's written column by column instead of object by object and unpacks itself in the browser, so everything fits in about 285 KB compressed. Every time it's generated, Node checks that it unpacks to exactly the same data.
+- Tracklists, previews and bios live in `date/`, one file per artist, loaded when you open that artist. File names carry a content hash, so they can be cached forever.
+- Duels sit in their own file and load only when you open them. English texts load only for English visitors.
+
+## The glass
+
+- **Four materials:** bar, window, card and control. They all come from the same tokens in `sticla.css`, and every surface on the site uses one of them.
+- **One rule:** blurred glass never sits inside blurred glass. It's slow and it looks muddy.
+- **Three effect levels:** full, light and off. `sticla.js` starts lower on weaker phones, measures the first scroll and steps down if frames drop. "Reduce transparency" in the account menu turns the blur off for good.
+- **Motion with a job.** Covers fly to their album page, the active pill slides, lists grow in place. Animations respect `prefers-reduced-motion`.
+
+## Your progress
+
+- Each account's progress is one JSON document, protected by Row Level Security.
+- It's saved on the device first, then synced. Changes from two devices are merged tick by tick, so nothing gets overwritten.
+- You can export everything to a file and load it back.
+
+## Privacy, enforced where it counts
+
+- Nobody reads another person's progress directly. Requests go through SQL functions that check that person's settings and whether you're friends, and only then return something.
+- A strict Content Security Policy: no inline scripts, and the Supabase client is self-hosted at a fixed version.
+- Backups are encrypted with AES-256 before they leave the job. Only the last 12 weeks are kept.
+- Found a security problem? Write to [contact@ladacudiscografii.com](mailto:contact@ladacudiscografii.com).
+
+## New releases, every Monday
+
+1. A GitHub Action looks through Apple Music and Spotify for anything from the last 60 days.
+2. It opens an issue with the list, already ticked.
+3. I untick what doesn't belong and close the issue.
+4. The Action adds the rest, rebuilds the data and the static pages, and pings search engines through IndexNow.
+
+The same job fills in missing covers, track lengths and previews.
+
+## Two languages
+
+Every text in `app.js` is written in Romanian inside `_t('…')`, or `_n(…)` for plurals. `i18n/en.js` maps each one to English. `/en` is the English entrance. Everywhere else, Lada goes by your choice, then your account, then your browser. `tools/traduceri/interfata.py check` lists anything still missing.
+
+## Readable by people, search engines and AI
+
+- A static page for each artist, in Romanian (`discografie/`) and English (`discography/`), linked with `hreflang`.
+- Each one opens with a short summary, lists the albums in order and answers common questions. The same facts are in JSON-LD: `MusicGroup`, `MusicAlbum`, `ItemList`, `FAQPage`, `BreadcrumbList`.
+- `sitemap.xml`, a `robots.txt` that welcomes AI crawlers, plus `llms.txt` and `llms-full.txt` with every discography in one file.
+
+## What's where
 
 ```
 ├── public/                     everything the site serves (Vercel publishes only this folder, plus api/)
-│   ├── index.html              the app shell (Romanian)
-│   ├── en.html                 the same shell in English, served at /en (generated)
-│   ├── app.js                  the whole app (routing, lists, album, player, blind test, account, social)
-│   ├── style.css               styles (dark and light theme, mobile, up to 2560×1440)
-│   ├── extra.js, extra.css     album duels, loaded only when opened
-│   ├── i18n/en.js              English interface texts (generated from tools/traduceri/interfata-en.json)
-│   ├── data.js                 discography index, loaded on every visit (generated)
-│   ├── date/                   tracklists and previews per artist, loaded on demand (generated)
-│   ├── config.js               Supabase project URL + publishable key (safe to be public)
-│   ├── limba.js                picks the language before the page is drawn
-│   ├── vizite.js               cookie-free visit counting (Vercel Web Analytics), sends page names only
-│   ├── teme/                   seasonal themes that switch on by date (calendar.js holds the dates)
+│   ├── index.html, en.html     the app shell, in Romanian and English (en.html is generated)
+│   ├── app.js                  the app: routing, lists, album, player, blind test, account, friends
+│   ├── style.css               layout, dark and light theme, phone up to 2560×1440
+│   ├── sticla.css, sticla.js   the glass: tokens, four materials, motion, effect levels
+│   ├── extra.js, extra.css     album duels, loaded when opened
+│   ├── data.js                 the discography index (generated)
+│   ├── date/                   tracklists, previews and bios per artist (generated)
+│   ├── i18n/en.js              English texts (generated from tools/traduceri/interfata-en.json)
+│   ├── teme/                   date themes: calendar.js holds the days, pixeli.js draws the pixel art
+│   ├── assets/                 hats for the themes and the grain of the glass
 │   ├── animate/                animated covers
-│   ├── fonts/                  self-hosted site fonts (woff2 + fonts.css), the TTFs used by the share cards and three theme fonts (MedievalSharp, Oxanium, Bangers, SIL OFL)
-│   ├── discografie/            static artist pages for search engines (Romanian)
-│   ├── discography/            the same pages in English
-│   ├── confidentialitate.html  privacy policy
-│   ├── 404.html                not-found page
-│   └── llms.txt, llms-full.txt, sitemap.xml, robots.txt, icons
-├── api/                        Vercel functions: profile previews (/u/username) and share cards
-├── tools/                      helper scripts, the weekly release check (actualizari/) and the full data master (date/lada.json)
-├── sql/                        Supabase tables, access rules and functions
-├── docs/                       README screenshots and notes
-└── .github/workflows/          weekly new-release check and the encrypted database backup
+│   ├── fonts/, vendor/         self-hosted fonts and the Supabase client
+│   ├── limba.js                picks the language before the page is drawn
+│   ├── vizite.js, nenumarat.js cookie-free visit counting and its opt-out
+│   ├── config.js               Supabase URL and publishable key (safe to be public)
+│   ├── discografie/            static artist pages in Romanian (generated)
+│   ├── discography/            the same pages in English (generated)
+│   └── privacy page, 404, llms.txt, sitemap.xml, robots.txt, icons, link previews
+├── api/                        Vercel functions: /u/username and share images
+├── tools/
+│   ├── date/lada.json          the master file, where every data change starts
+│   ├── scripturi/              rebuild data.js, date/, the static pages and the sitemap
+│   ├── actualizari/            the weekly release check
+│   ├── traduceri/              interface and bio translations
+│   ├── emailuri/               account email templates
+│   └── backup/                 how to open an encrypted backup
+├── sql/                        tables, access rules and functions for Supabase
+├── docs/                       the images on this page
+└── .github/workflows/          release check and backup
 ```
 
-## Running locally
+## Run it yourself
 
 ```bash
 npx http-server public -p 5500 -c-1
 ```
 
-Then open <http://127.0.0.1:5500>. On Windows you can also double-click `tools/Porneste site-ul.bat`. Share cards (`/api`) only work on Vercel.
+Open <http://127.0.0.1:5500>. That's it. On Windows, double-click `tools/Porneste site-ul.bat`. Share images (`/api`) only run on Vercel.
 
-To use your own backend, create a Supabase project, run the files in `sql/` in order (`supabase.sql`, `supabase-profiluri.sql`, `supabase-prieteni.sql`, `supabase-activitate.sql`, `supabase-taguri.sql`, `supabase-extra.sql`, `supabase-fondator.sql`, `supabase-confidentialitate.sql`, `supabase-profil-v2.sql`, `supabase-prieteni-favorit.sql`, `supabase-securitate.sql`, `supabase-intarire.sql`, `supabase-reparatii.sql`, `supabase-nume.sql`, `supabase-coloane.sql`, `supabase-echipe.sql`) and put your project URL and publishable key in `public/config.js`.
+<details>
+<summary><b>Use your own backend</b></summary>
+<br>
 
-## Credits
+Create a Supabase project, run the files from `sql/` in this order, then put your project URL and publishable key in `public/config.js`:
 
-Made in Romania by [Luca Zima](https://zimaluca.ro/) as a personal, non-commercial hobby project. Feedback and artist requests are welcome through the "Raportează o problemă" button on the site.
+1. `supabase.sql`
+2. `supabase-profiluri.sql`
+3. `supabase-prieteni.sql`
+4. `supabase-activitate.sql`
+5. `supabase-taguri.sql`
+6. `supabase-extra.sql`
+7. `supabase-fondator.sql`
+8. `supabase-confidentialitate.sql`
+9. `supabase-profil-v2.sql`
+10. `supabase-prieteni-favorit.sql`
+11. `supabase-securitate.sql`
+12. `supabase-intarire.sql`
+13. `supabase-reparatii.sql`
+14. `supabase-nume.sql`
+15. `supabase-coloane.sql`
+16. `supabase-echipe.sql`
 
-Covers, previews and track names belong to the artists and their labels. They are shown only to describe each discography, and every entry links to Spotify or Apple Music. Lada is not affiliated with Spotify, Apple or any artist.
+</details>
 
-The code is released under the MIT License (see `LICENSE`).
+<details>
+<summary><b>Change the data</b></summary>
+<br>
+
+Edit `tools/date/lada.json`, then run these from the project folder:
+
+```bash
+python tools/scripturi/link_dupes.py   # links shared albums, rebuilds data.js and date/
+python tools/scripturi/gen_seo.py      # rebuilds the static pages, the sitemap and en.html
+```
+
+Running them twice changes nothing.
+
+</details>
+
+## What's next
+
+- [x] English version, saved in your account
+- [x] Artists grouped by generation
+- [x] Album duels
+- [x] 17 date themes
+- [x] New glass design, light and dark
+- [ ] More hip-hop, rap and trap artists
+- [ ] Other genres
 
 ---
 
-<details>
-<summary><b>🇷🇴 Pe scurt, în română</b></summary>
+## Credits
 
-Lada cu discografii e trackerul tău pentru discografiile de hip-hop, rap și trap: bifezi ce ai ascultat, îți dai propriile note, vezi statistici și joci blind test. Nu există note publice sau review-uri, deci nimeni nu te influențează și nimeni nu te judecă pentru ce asculți. Partea de comunitate e mică și opțională (prieteni, feed, clasament), iar ce arăți altora alegi tu. Momentan e pentru hip-hop, rap și trap; alte genuri vin cât mai curând. Un proiect-hobby românesc, făcut și actualizat de [Luca Zima](https://zimaluca.ro/).
+Made in Romania by [Luca Zima](https://zimaluca.ro/) as a personal, non-commercial project. Missing an artist? Spotted a wrong date? Tell me through "Report a problem" at the bottom of the site.
 
-</details>
+Covers, previews and track names belong to the artists and their labels. They're shown only to describe each discography, and entries link to Spotify wherever the project is available. Lada is not affiliated with Spotify, Apple or any artist.
+
+The code is released under the [MIT License](LICENSE).
+
+## 🇷🇴 Pe scurt, în română
+
+**Asculți. Bifezi. Scorul e al tău.**
+
+Lada cu discografii e trackerul tău pentru hip-hop, rap și trap: 94 de artiști, 1.500 de proiecte, peste 23.000 de piese. Dai inimă pieselor pe care le păstrezi și scorul se calculează singur. Nu știi ce să asculți? Spui cât timp ai și primești ceva care încape. Mai ai statistici, tier list, comparații, dueluri de albume și blind test.
+
+Nu există note publice sau review-uri, deci nimeni nu te influențează și nimeni nu te judecă. Ce arăți altora alegi tu. Un proiect făcut în România de [Luca Zima](https://zimaluca.ro/).
+
+[**Deschide Lada →**](https://ladacudiscografii.com)

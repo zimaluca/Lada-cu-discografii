@@ -446,3 +446,4 @@ h2.sec,body[data-page=home] h2.sec{line-height:1.16;margin-top:clamp(52px,6.4vw,
 @media (pointer:coarse){.frw .frok{min-height:36px}}
 @media (max-width:760px){#plVolB,#player .volw{display:none} /* pe telefon volumul e pe butoanele lui; rămâne loc pentru titlu */
   body.pl .scb{bottom:calc(178px + env(safe-area-inset-bottom))}}
+#tabbar span{line-height:1.36;margin-block:-1.5px} /* „g” și „ș” erau tăiate jos */
