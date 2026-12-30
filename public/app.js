@@ -75,6 +75,14 @@ const uq = arr => { const seen = new Set(); return arr.filter(p => { const k = C
 // curățenie: profilele locale vechi nu mai există
 try { Object.keys(localStorage).filter(k => k === 'lada-profiles' || k === 'lada-v2' || k.startsWith('lada-v2:') || k.startsWith('lada-sp') || k === 'lada-enrich-v3').forEach(k => localStorage.removeItem(k)); } catch (e) {}
 const CFG = window.LADA_CFG || {};
+// ce aduce linkul din emailuri (confirmare, parolă nouă) sau întoarcerea de la Google; îl citesc și îl scot din adresă înainte să pornească Supabase, ca să nu rămână în istoric
+const LINK = (() => {
+  const u = new URL(location.href), q = u.searchParams, h = /^#(error|error_code|error_description|access_token)=/.test(u.hash) ? new URLSearchParams(u.hash.slice(1)) : null, g = k => q.get(k) || (h && h.get(k));
+  const th = q.get('token_hash'), tip = q.get('type'), er = g('error_code') || g('error');
+  const r = th && /^(email|signup|recovery|email_change)$/.test(tip) ? { th, tip } : er ? { er } : h && h.get('access_token') ? { alt: 1 } : q.get('code') ? { cod: 1 } : null;
+  if (r && !r.cod) { ['token_hash', 'type', 'error', 'error_code', 'error_description'].forEach(k => q.delete(k)); if (h) u.hash = ''; try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {} }
+  return r;
+})();
 const SB = (window.supabase && CFG.url && CFG.key && !/PUNE_AICI/.test(CFG.url + CFG.key)) ? window.supabase.createClient(CFG.url, CFG.key, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 let USER = null;
 const me = () => USER ? { id: USER.id, name: (typeof PROF !== 'undefined' && PROF && PROF.display_name) || (USER.user_metadata && (USER.user_metadata.name || USER.user_metadata.full_name)) || (USER.email || '?').split('@')[0], email: USER.email, since: (USER.created_at || '').slice(0, 10), user: typeof PROF !== 'undefined' && PROF ? PROF.username : null, avatar: typeof PROF !== 'undefined' && PROF ? PROF.avatar_url : null } : null;
@@ -259,7 +267,7 @@ document.addEventListener('error', e => {
 }, true);
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
 function confetti(x, y, c) {
-  const cols = [c, '#fff', '#ffd84c', c];
+  const cols = [c, '#fff', '#ffd84c', c], z = +getComputedStyle(document.documentElement).zoom || 1; x /= z; y /= z; // pe ecrane mari pagina e mărită
   for (let i = 0; i < 26; i++) {
     const p = document.createElement('i'); p.className = 'confetti'; p.style.background = cols[i % 4];
     p.style.left = x + 'px'; p.style.top = y + 'px'; document.body.appendChild(p);
@@ -283,6 +291,7 @@ const ic = {
   pause: '<svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9.2C1.6 7.3 3.7 4 7 4c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.3 0 5.4 3.3 4 6.8-2 4.8-9 9.2-9 9.2z"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  plic: '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13.5" rx="3"/><path d="m4 7.5 6.7 5.3a2.1 2.1 0 0 0 2.6 0L20 7.5"/></svg>',
   am: '<svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',
   sp: '<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.3-.5 10 1.1.3.2.4.6.2.9zm1.2-2.7a.8.8 0 0 1-1 .3c-2.7-1.7-6.9-2.2-10.2-1.2a.8.8 0 1 1-.4-1.5c3.7-1.1 8.3-.6 11.4 1.4.3.2.4.7.2 1zm.1-2.8C14.7 9 9.4 8.8 6.3 9.8a.9.9 0 1 1-.5-1.8c3.5-1.1 9.4-.9 13.1 1.3a.9.9 0 0 1-.9 1.6z"/></svg>',
   ext: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
@@ -398,7 +407,8 @@ function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/');
     if (XI.start) XI.start.stop();
     if (!location.hash.startsWith('#/blind')) { bau.pause(); clearInterval(bTimer); G = null; }
-    if (layer.innerHTML && !$('[data-keep], .onb.pedit-o', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; dlgId = null; }
+    if (layer.innerHTML && route.gata && !$('[data-keep], .onb.pedit-o', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; dlgId = null; }
+    route.gata = 1; // la prima pagină nu închid nimic: poate e deja deschisă fereastra pentru linkul din email
     if ($('#scp.on')) document.body.style.overflow = '';
     { const b = $('#scp'); if (b) b.remove(); }
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1749,12 +1759,12 @@ function artPop(anchor, opt) {
   const box = document.createElement('div'); box.className = 'apop' + (multi ? ' multi' : '');
   const draw = () => {
     const q = (box.querySelector('input')?.value || '').toLowerCase();
-    box.querySelector('.apg').innerHTML = L.artists.filter(a => !q || a.name.toLowerCase().includes(q)).map(a => `<button class="apt ${sel.has(a.key) ? 'on' : ''} ${opt.exclude === a.key ? 'dis' : ''}" data-k="${a.key}" style="--c:${a.color}">${aThumb(a)}<b>${esc(a.name)}</b>${multi ? '<s></s>' : ''}</button>`).join('');
+    box.querySelector('.apg').innerHTML = L.artists.filter(a => !q || a.name.toLowerCase().includes(q)).map(a => `<button type="button" class="apt ${sel.has(a.key) ? 'on' : ''} ${opt.exclude === a.key ? 'dis' : ''}" data-k="${a.key}" style="--c:${a.color}">${aThumb(a)}<b>${esc(a.name)}</b>${multi ? '<s></s>' : ''}</button>`).join('');
   };
   box.innerHTML = `<div class="aph"><input placeholder="${_t('Caută artist…')}" autocomplete="off">${multi ? `<a href="#" data-all>${_t('toți')}</a><a href="#" data-none>${_t('niciunul')}</a>` : ''}</div><div class="apg"></div>${multi ? `<div class="apf"><button class="btn sm pri" data-ok>${_t('Gata')}</button></div>` : ''}`;
   anchor.style.position = anchor.style.position || 'relative';
   (opt.host || anchor).appendChild(box); draw();
-  const inp = box.querySelector('input'); inp.oninput = draw; setTimeout(() => inp.focus({ preventScroll: true }), 30);
+  const inp = box.querySelector('input'); inp.oninput = draw; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const b = box.querySelector('.apt:not(.dis)'); if (b && inp.value.trim() && !multi) b.click(); } }; setTimeout(() => inp.focus({ preventScroll: true }), 30);
   box.onclick = e => {
     e.stopPropagation();
     const b = e.target.closest('.apt');
@@ -1766,6 +1776,56 @@ function artPop(anchor, opt) {
   const off = e => { if (!box.contains(e.target) && !anchor.contains(e.target)) { if (opt.onClose || LIN.matches) box.remove(); else { box.style.pointerEvents = 'none'; box.animate([{}, { opacity: 0, scale: .96 }], { duration: 150, fill: 'forwards' }).onfinish = () => box.remove(); } document.removeEventListener('pointerdown', off, true); opt.onClose && opt.onClose(sel); } };
   setTimeout(() => document.addEventListener('pointerdown', off, true), 0);
   return box;
+}
+// lista de albume (profil → album preferat): întâi ce ai pus sus în tier list și ce ai bifat, apoi albume cunoscute; căutarea merge după titlu sau artist
+const ALB_CUN = 'drake-p-album-take-care-2011 travis-scott-p-album-astroworld-2018 kendrick-lamar-p-album-damn-2017 eminem-p-album-the-eminem-show-2002 kanye-west-p-album-graduation-2007 playboi-carti-p-album-whole-lotta-red-2020 future-p-album-ds2-2015 yeat-p-album-2093-2024 j-cole-p-album-2014-forest-hills-drive-2014 21-savage-p-collab-savage-mode-ii-2020 tyler-the-creator-p-album-igor-2019 lil-uzi-vert-p-album-luv-is-rage-2-2017 juice-wrld-p-album-goodbye-good-riddance-2018 xxxtentacion-p-album-17-2017 metro-boomin-p-album-heroes-villains-2022 don-toliver-p-album-heaven-or-hell-2020 lil-baby-p-album-my-turn-2020 gunna-p-album-ds4ever-2022 young-thug-p-album-so-much-fun-2019 asap-rocky-p-album-long-live-a-ap-deluxe-version-2013 lil-wayne-p-album-tha-carter-iii-2008 50-cent-p-album-get-rich-or-die-tryin-2003 2pac-p-album-all-eyez-on-me-1996 biggie-p-album-ready-to-die-1994'.split(' ');
+function albPop(anchor, opt) {
+  document.querySelectorAll('.apop').forEach(x => x.remove());
+  const box = document.createElement('div'), nrm = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\$/g, 's').toLowerCase(), TV = { S: 0, A: 1, B: 2 }; box.className = 'apop apalb';
+  const toate = uq(ALL.filter(it => it.kind === 'p' && !it.nosp && it.art)), ale = toate.filter(it => done(it.id)).sort((x, y) => (TV[S.tiers[CK(x.id)]] ?? 3) - (TV[S.tiers[CK(y.id)]] ?? 3)), deArt = opt.art ? toate.filter(it => it.a === opt.art && it.ty === 'album') : [];
+  const start = [...new Set([...(opt.sel ? [ITEM[opt.sel]] : []), ...deArt.filter(it => done(it.id)), ...ale, ...deArt, ...ALB_CUN.map(id => ITEM[id])].filter(Boolean))].slice(0, 36);
+  box.innerHTML = `<div class="aph"><input placeholder="${_t('Caută albumul sau artistul…')}" autocomplete="off"></div><div class="abg"></div>`;
+  const inp = $('input', box), G = $('.abg', box);
+  const draw = () => {
+    const v = nrm(inp.value.trim()), l = !v ? start : toate.filter(it => nrm(it.t + ' ' + A[it.a].name).includes(v)).sort((x, y) => (nrm(x.t).startsWith(v) ? 0 : 1) - (nrm(y.t).startsWith(v) ? 0 : 1) || y.y - x.y).slice(0, 48); G.scrollTop = 0;
+    G.innerHTML = l.length ? l.map(it => `<button type="button" class="abt ${it.id === opt.sel ? 'on' : ''}" data-id="${esc(it.id)}" style="--c:${A[it.a].color}"><i>${cover(it, 200)}</i><b>${esc(it.t)}</b><small>${esc(A[it.a].name)} · ${it.y}</small></button>`).join('') : `<p class="d small">${_t('Nimic găsit.')}</p>`;
+  };
+  const inchide = () => { document.removeEventListener('pointerdown', afara, true); box.remove(); }, afara = e => { if (!box.isConnected) return inchide(); if (!box.contains(e.target) && !(e.target.closest && e.target.closest('[data-fv]'))) inchide(); };
+  inp.oninput = draw; box.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); inchide(); } if (e.key === 'Enter' && e.target === inp) { e.preventDefault(); const p = $('.abt', G); if (p && inp.value.trim()) p.click(); } };
+  box.onclick = e => { e.stopPropagation(); const b = e.target.closest('.abt'); if (b) { inchide(); opt.onPick(b.dataset.id); } };
+  anchor.style.position = anchor.style.position || 'relative'; anchor.appendChild(box); draw(); if (!TEL) setTimeout(() => inp.focus({ preventScroll: true }), 30); setTimeout(() => document.addEventListener('pointerdown', afara, true), 0);
+  return box;
+}
+
+/* ---------- selectorul de culoare, din același material cu calendarul ---------- */
+function culoare(btn, box, o) { // o: val() = #rrggbb, alege(#rrggbb) la fiecare mișcare
+  let h = 0, s = 0, v = 1; const lim = (x, a, b) => Math.min(b, Math.max(a, x));
+  const hex = () => { const f = n => { const k = (n + h / 60) % 6; return Math.round((v - v * s * Math.max(0, Math.min(k, 4 - k, 1))) * 255).toString(16).padStart(2, '0'); }; return '#' + f(5) + f(3) + f(1); };
+  const din = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), d = M - Math.min(r, g, b); v = M; s = M ? d / M : 0; if (d) h = 60 * (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4); };
+  const arata = (trimite, scris) => {
+    const c = hex(); box.style.setProperty('--c', c); box.style.setProperty('--h', h.toFixed(1)); const P = $('.cul-p', box), H = $('.cul-h', box), i = $('input', box);
+    $('i', P).style.cssText = `left:${s * 100}%;top:${(1 - v) * 100}%`; $('i', H).style.left = h / 3.6 + '%'; P.setAttribute('aria-valuetext', c); H.setAttribute('aria-valuenow', Math.round(h)); if (!scris) { i.value = c.slice(1).toUpperCase(); i.classList.remove('rau'); } if (trimite) o.alege(c);
+  };
+  const inchide = f => { if (box.hidden) return; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', afara, true); if (f) btn.focus({ preventScroll: true }); if (LIN.matches) { box.hidden = true; return; } const a = box.animate([{}, { opacity: 0, scale: .96 }], { duration: 150 }); a.onfinish = () => { box.hidden = true; }; };
+  const afara = e => { if (!box.isConnected) return document.removeEventListener('pointerdown', afara, true); if (!box.contains(e.target) && !btn.contains(e.target)) inchide(); };
+  const tras = (el, f) => { // trage cu mouse-ul sau cu degetul, oriunde pe suprafață
+    const m = e => { const r = el.getBoundingClientRect(); f(lim((e.clientX - r.left) / r.width, 0, 1), lim((e.clientY - r.top) / r.height, 0, 1)); arata(true); };
+    el.onpointerdown = e => { if (e.button) return; e.preventDefault(); el.focus({ preventScroll: true }); try { el.setPointerCapture(e.pointerId); } catch (x) {} el.classList.add('tras'); m(e); el.onpointermove = m; }; el.onpointerup = el.onpointercancel = () => { el.onpointermove = null; el.classList.remove('tras'); };
+  };
+  btn.onclick = () => {
+    if (!box.hidden) return inchide(); din(o.val());
+    box.innerHTML = `<div class="cul-p" tabindex="0" role="slider" aria-label="${_t('Cât de tare e culoarea')}" aria-valuenow="0"><i></i></div><div class="cul-h" tabindex="0" role="slider" aria-label="${_t('Nuanța')}" aria-valuemin="0" aria-valuemax="360"><i></i></div><div class="cul-r"><span class="cul-m"></span><label class="cul-x"><span>#</span><input maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="${_t('Codul culorii')}"></label><button type="button" class="btn sm pri" data-gata>${_t('Gata')}</button></div>`;
+    tras($('.cul-p', box), (x, y) => { s = x; v = 1 - y; }); tras($('.cul-h', box), x => { h = Math.min(359.9, x * 360); if (s < .02 || v < .02) { s = Math.max(s, .75); v = Math.max(v, .95); } });
+    const i = $('input', box); i.oninput = () => { let t = i.value.replace(/[^0-9a-f]/gi, '').toLowerCase(); i.value = t.slice(0, 6).toUpperCase(); if (t.length === 3) t = t.replace(/./g, '$&$&'); const bun = t.length === 6; i.classList.toggle('rau', !bun && t.length > 0 && document.activeElement !== i); if (bun && i.value.length === 6) { din('#' + t); arata(true, true); } };
+    i.onblur = () => { const t = i.value.toLowerCase(); if (t.length === 3) { din('#' + t.replace(/./g, '$&$&')); arata(true); } else arata(false); };
+    box.hidden = false; btn.setAttribute('aria-expanded', 'true'); arata(false); box.scrollIntoView({ block: 'nearest', behavior: LIN.matches ? 'auto' : 'smooth' }); document.addEventListener('pointerdown', afara, true);
+  };
+  box.onclick = e => { if (e.target.closest('[data-gata]')) inchide(true); };
+  box.onkeydown = e => {
+    e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); return inchide(true); } if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); return inchide(true); }
+    const x = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, y = { ArrowDown: -1, ArrowUp: 1 }[e.key] || 0, q = e.shiftKey ? 5 : 1; if ((!x && !y) || e.target.tagName === 'INPUT') return; e.preventDefault();
+    if (e.target.closest('.cul-h')) h = (h + (x + y) * 2 * q + 360) % 360; else { s = lim(s + x * .02 * q, 0, 1); v = lim(v + y * .02 * q, 0, 1); } arata(true);
+  };
 }
 function renderVsPick(k1, k2) {
   const slot = (n, k) => { const a = A[k]; return `<div class="vslot ${a ? 'set' : ''}" data-slot="${n}" style="--c:${a ? a.color : 'var(--w10)'}">${a ? `<div class="vth">${aThumb(a, 300)}</div><b>${esc(a.name)}</b><span>${_t('schimbă ▾')}</span>` : `<div class="vth empty">+</div><b>${n === 1 ? _t('Primul artist') : _t('Al doilea artist')}</b><span>${_t('alege ▾')}</span>`}</div>`; };
@@ -1950,24 +2010,27 @@ function onboarding(mode, why) {
     ${SB ? `<div class="seg atabs"><button data-am="in" class="${mode === 'in' ? 'on' : ''}">${_t('Intră în cont')}</button><button data-am="up" class="${mode === 'up' ? 'on' : ''}">${_t('Cont nou')}</button></div>
     ${INAPP ? inappBox() : `<button class="btn gbtn" data-ob="google">${G} ${_t('Continuă cu Google')}</button>`}
     <div class="or"><span>${_t('sau cu email')}</span></div>
+    ${asteapta() ? `<button class="obpend" type="button" data-ob="pend">${ic.plic}<span><b>${_t('Mai ai un pas: confirmă emailul')}</b><small>${esc(asteapta().e)}</small></span></button>` : ''}
     <form class="aform" autocomplete="on">
       ${mode === 'up' ? `<input class="obi" name="name" placeholder="${_t('Cum să-ți spunem?')}" maxlength="24" autocomplete="nickname" required>` : ''}
       <input class="obi" name="email" type="email" placeholder="Email" autocomplete="email" required>
       ${mode !== 'reset' ? `<input class="obi" name="pass" type="password" placeholder="${mode === 'up' ? _t('Parolă (minim 8 caractere)') : _t('Parolă')}" minlength="${mode === 'up' ? 8 : 1}" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}" required>` : ''}
-      <div class="amsg" id="aMsg"></div>
+      <div class="amsg" id="aMsg" role="status"></div>
       <button class="btn pri" type="submit">${mode === 'up' ? _t('Fă-mi cont') : mode === 'reset' ? _t('Trimite-mi link de resetare') : _t('Intră')}</button>
     </form>
     <p class="obnote">${mode === 'in' ? `<a href="#" data-am="reset">${_t('Am uitat parola')}</a>` : mode === 'reset' ? `<a href="#" data-am="in">${_t('← Înapoi la login')}</a>` : _t('Îți trimitem un email de confirmare.')}</p>`
     : `<div class="amsg err" style="display:block">Site-ul nu e încă legat de Supabase (lipsește config.js). Pune adresa proiectului și cheia publică în config.js.</div>`}
   </div></div>`;
   document.body.style.overflow = 'hidden';
-  const o = $('.onb', layer); if (!SB) return;
+  const o = $('.onb', layer); if (!SB) return; let vazut = '';
   o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); });
   const msg = (t, ok) => { const m = $('#aMsg', o); m.textContent = t; m.className = 'amsg ' + (ok ? 'ok' : 'err'); m.style.display = t ? 'block' : 'none'; };
   o.addEventListener('click', async e => {
     if (e.target.closest('[data-obx]')) return closeLayer();
     const am = e.target.closest('[data-am]'); if (am) { e.preventDefault(); return onboarding(am.dataset.am); }
     if (e.target.closest('[data-ob="copy"]')) { const l = location.origin + location.pathname; try { await navigator.clipboard.writeText(l); toast(_t('Link copiat')); } catch (err) { prompt(_t('Copiază link-ul:'), l); } return; }
+    if (e.target.closest('[data-ob="pend"]')) return confirma(asteapta().e);
+    const co = e.target.closest('[data-ob="corect"]'); if (co) { $('.aform', o).elements.email.value = co.dataset.m; msg(''); $('button[type=submit]', o).focus(); return; }
     if (e.target.closest('[data-ob="google"]')) {
       const { error } = await SB.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
       if (error) msg(error.message.includes('provider is not enabled') ? _t('Login-ul cu Google nu e activat încă în Supabase.') : error.message);
@@ -1976,12 +2039,19 @@ function onboarding(mode, why) {
   $('.aform', o).onsubmit = async e => {
     e.preventDefault();
     const f = new FormData(e.target), email = (f.get('email') || '').trim(), pass = f.get('pass') || '', btn = $('button[type=submit]', o);
+    if (mode === 'up' && email !== vazut) { // o literă greșită la domeniu și emailul nu mai ajunge niciodată
+      const c = corecteaza(email); vazut = email;
+      if (c) { msg(_t('Ai vrut să scrii {m}?', { m: c }) + ' '); const m = $('#aMsg', o); m.className = 'amsg info'; m.insertAdjacentHTML('beforeend', `<button class="btn sm pri" type="button" data-ob="corect" data-m="${esc(c)}">${_t('Da, corectează')}</button>`); return; }
+    }
     btn.disabled = true; msg('');
     try {
       if (mode === 'up') {
         const { data, error } = await SB.auth.signUp({ email, password: pass, options: { data: { name: (f.get('name') || '').trim() }, emailRedirectTo: location.origin + location.pathname } });
         if (error) throw error;
-        if (!data.session) msg(_t('Gata! Ți-am trimis un email de confirmare. Apasă pe link și apoi intră în cont.'), true);
+        if (!data.session) {
+          if (data.user && data.user.identities && !data.user.identities.length) throw new Error('already registered'); // Supabase nu trimite nimic dacă emailul are deja cont
+          pune(email, Date.now()); return confirma(email, pass, 'nou');
+        }
       } else if (mode === 'reset') {
         const { error } = await SB.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
         if (error) throw error;
@@ -1991,17 +2061,103 @@ function onboarding(mode, why) {
         if (error) throw error;
       }
     } catch (err) {
-      const m = String(err.message || err);
-      msg(/Invalid login/i.test(m) ? _t('Email sau parolă greșită.') : /not confirmed/i.test(m) ? _t('Contul nu e confirmat. Verifică emailul (și Spam).') : /already registered/i.test(m) ? _t('Există deja un cont pe emailul ăsta. Intră în cont.') : /Password should/i.test(m) ? _t('Parola e prea scurtă sau prea simplă.') : m);
+      if (/not confirmed/i.test(String(err.message || err))) { const a = asteapta(); if (!a || a.e !== email) pune(email, 0); return confirma(email, pass, 'login'); }
+      msg(erCont(err));
     }
     btn.disabled = false;
   };
+}
+/* ---------- confirmarea emailului ---------- */
+// ține minte 7 zile, doar pe dispozitivul ăsta, că emailul așteaptă confirmarea (e = adresa, t = când s-a trimis ultimul email, c = de când)
+function asteapta() { try { const a = JSON.parse(localStorage.getItem('lada-confirm') || 'null'); if (a && a.e && Date.now() - a.c < 6048e5) return a; localStorage.removeItem('lada-confirm'); } catch (e) {} return null; }
+function pune(e, t) { const a = asteapta(); try { localStorage.setItem('lada-confirm', JSON.stringify({ e, t, c: a && a.e === e ? a.c : Date.now() })); } catch (x) {} }
+function erCont(err) {
+  const m = String((err && err.message) || err), s = /after (\d+) sec/i.exec(m);
+  return /Invalid login/i.test(m) ? _t('Email sau parolă greșită.') : /not confirmed/i.test(m) ? _t('Contul nu e confirmat. Verifică emailul (și Spam).') : /already registered/i.test(m) ? _t('Există deja un cont pe emailul ăsta. Intră în cont.') : /different from the old/i.test(m) ? _t('Alege o parolă diferită de cea veche.') : /Password should/i.test(m) ? _t('Parola e prea scurtă sau prea simplă.')
+    : s ? _t('Mai așteaptă {n} secunde și încearcă din nou.', { n: s[1] }) : /rate limit/i.test(m) ? _t('S-au trimis prea multe emailuri deodată. Încearcă din nou peste câteva minute.') : /invalid format|is invalid/i.test(m) ? _t('Adresa de email nu pare bună.') : /fetch|network/i.test(m) ? _t('Nu merge conexiunea. Ești online?') : m;
+}
+const DOMGRES = { 'gmail.com': 'gmial.com gmal.com gamil.com gmai.com gmail.co gmail.cm gmail.om gmaill.com gnail.com gmil.com gmeil.com gmali.com gmail.ro', 'yahoo.com': 'yaho.com yahooo.com yahoo.co yahoo.cm yhaoo.com yhoo.com yahho.com', 'hotmail.com': 'hotmial.com hotmai.com hotmal.com hotmail.co', 'outlook.com': 'outlok.com outloook.com outlook.co', 'icloud.com': 'iclod.com icoud.com icloud.co iclould.com' };
+function corecteaza(m) {
+  const i = m.lastIndexOf('@'), d = m.slice(i + 1).toLowerCase(); if (i < 1) return '';
+  const b = Object.keys(DOMGRES).find(k => DOMGRES[k].split(' ').includes(d)) || (/\.(con|cmo|ocm|comm)$/.test(d) ? d.replace(/\.\w+$/, '.com') : '');
+  return b ? m.slice(0, i + 1) + b : '';
+}
+const cutia = m => { const d = m.split('@').pop().toLowerCase(); return TEL ? null : /^(gmail|googlemail)\.com$/.test(d) ? ['Gmail', 'https://mail.google.com/mail/u/0/#search/from%3Anoreply%40ladacudiscografii.com+in%3Aanywhere'] : /^(yahoo|ymail)\./.test(d) ? ['Yahoo Mail', 'https://mail.yahoo.com/'] : /^(outlook|hotmail|live|msn)\./.test(d) ? ['Outlook', 'https://outlook.live.com/mail/'] : /^(icloud|me|mac)\.com$/.test(d) ? ['iCloud Mail', 'https://www.icloud.com/mail'] : null; };
+// fel: 'nou' (tocmai și-a făcut cont), 'login' (parola e bună, dar emailul neconfirmat), 'expirat' (linkul din email nu mai merge). Parola stă doar în memorie, cât e deschisă fereastra.
+function confirma(email, pass, fel) {
+  const exp = fel === 'expirat', cu = cutia(email || ''), A0 = asteapta();
+  let pana = A0 && A0.e === email ? A0.t + 60000 : 0, ceas = 0, incerc = 0, ultima = 0;
+  layer.innerHTML = `<div class="ovl onb"><div class="ob auth cfm"><button class="ib x obx" data-obx aria-label="${_t('Închide')}">${ic.x}</button>
+    <div class="cfi${exp ? ' exp' : ''}" aria-hidden="true">${ic.plic}</div>
+    <h1>${exp ? _t('Linkul nu<br><em>mai merge</em>') : _t('Verifică-ți<br><em>emailul</em>')}</h1>
+    <p>${exp ? _t('A expirat sau a fost deja folosit. Dacă ți-ai confirmat emailul, intră direct în cont. Dacă nu, îți trimitem alt link.') : fel === 'nou' ? _t('Ți-am trimis un link pe {m}. Apasă pe el și contul e gata.', { m: `<b>${esc(email)}</b>` }) : _t('Contul tău există, mai trebuie doar să confirmi adresa {m}. Apasă pe linkul din emailul de la noi.', { m: `<b>${esc(email)}</b>` })}</p>
+    <form class="aform">
+      ${email ? '' : `<input class="obi" name="email" type="email" placeholder="Email" autocomplete="email" required>`}
+      <div class="amsg" id="aMsg" role="status"></div>
+      ${cu && !exp ? `<a class="btn pri" href="${cu[1]}" target="_blank" rel="noopener">${_t('Deschide {x}', { x: cu[0] })}</a>` : ''}
+      ${exp ? `<button class="btn pri" type="button" data-am="in">${_t('Intră în cont')}</button>` : ''}
+      <button class="btn" type="submit" id="cfT"></button>
+    </form>
+    ${exp ? '' : `<p class="cfs">${_t('Emailul vine de la {a}. Dacă nu-l vezi într-un minut, uită-te în Spam sau la Promoții.', { a: '<b>noreply@ladacudiscografii.com</b>' })}${pass ? ' ' + _t('După ce confirmi, întoarce-te aici și intri singur în cont.') : ''}</p>
+    <p class="obnote"><a href="#" data-am="up">${_t('Am greșit adresa')}</a> · <a href="#" data-am="in">${_t('Intră în cont')}</a></p>`}
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
+  const o = $('.onb', layer), T = $('#cfT', o), viu = () => o.isConnected;
+  const msg = (t, ok) => { const m = $('#aMsg', o); m.textContent = t; m.className = 'amsg ' + (ok ? 'ok' : 'err'); m.style.display = t ? 'block' : 'none'; };
+  const bat = () => { if (!viu()) return clearInterval(ceas); const n = Math.ceil((pana - Date.now()) / 1000); T.disabled = n > 0; T.textContent = n > 0 ? _t('Trimite din nou ({n}s)', { n }) : exp ? _t('Trimite-mi alt link') : _t('Trimite din nou'); if (n <= 0) { clearInterval(ceas); ceas = 0; } };
+  const porneste = () => { clearInterval(ceas); ceas = setInterval(bat, 500); bat(); }; porneste();
+  o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); });
+  o.addEventListener('click', e => {
+    if (e.target.closest('[data-obx]')) return closeLayer();
+    const am = e.target.closest('[data-am]'); if (!am) return;
+    e.preventDefault(); if (am.dataset.am === 'up') { try { localStorage.removeItem('lada-confirm'); } catch (x) {} } onboarding(am.dataset.am, '');
+  });
+  $('.aform', o).onsubmit = async e => {
+    e.preventDefault(); const inp = $('.obi', o), m = email || inp.value.trim(); T.disabled = true; msg('');
+    const { error } = await SB.auth.resend({ type: 'signup', email: m, options: { emailRedirectTo: location.origin + location.pathname } }).catch(error => ({ error }));
+    if (!viu()) return;
+    if (error) { const s = /after (\d+) sec/i.exec(error.message || ''); msg(erCont(error)); pana = s ? Date.now() + s[1] * 1000 : 0; return porneste(); }
+    pune(m, Date.now()); pana = Date.now() + 60000;
+    msg(email && !exp ? _t('Am trimis alt email. Folosește linkul din cel mai nou.') : _t('Dacă adresa asta are un cont neconfirmat, i-am trimis alt link.'), true); porneste();
+  };
+  // confirmă pe alt dispozitiv sau în alt browser: când se întoarce aici, intră singur
+  if (pass) {
+    const vino = async () => {
+      if (!viu() || USER || incerc > 14) { document.removeEventListener('visibilitychange', vino); removeEventListener('focus', vino); return; }
+      if (document.hidden || Date.now() - ultima < 4000) return; ultima = Date.now(); incerc++;
+      try { const { error } = await SB.auth.signInWithPassword({ email, password: pass }); if (error && /Invalid login/i.test(error.message)) incerc = 99; } catch (x) {}
+    };
+    ultima = Date.now(); document.addEventListener('visibilitychange', vino); addEventListener('focus', vino);
+  }
+}
+// linkul din email, după ce știm dacă omul e deja în cont
+async function linkEmail(ses) {
+  if (!LINK || !SB) return;
+  if (LINK.th) {
+    const rec = LINK.tip === 'recovery', o = document.createElement('div'); o.className = 'cfw'; o.setAttribute('role', 'status'); o.innerHTML = `<span class="cfr"></span>${rec ? _t('Verific linkul…') : _t('Îți confirm emailul…')}`; document.body.appendChild(o);
+    const { error } = await SB.auth.verifyOtp({ token_hash: LINK.th, type: LINK.tip }).catch(error => ({ error })); o.remove();
+    if (!error) { if (!rec) toast(_t('Email confirmat')); return; }
+    if (/fetch|network/i.test(error.message || '')) { layer.innerHTML = `<div class="ovl onb"><div class="ob auth cfm"><div class="cfi exp" aria-hidden="true">${ic.plic}</div><h1>${_t('Nu merge<br><em>conexiunea</em>')}</h1><p>${_t('N-am putut verifica linkul. Linkul e încă bun, mai încearcă o dată.')}</p><button class="btn pri" type="button">${_t('Încearcă din nou')}</button></div></div>`; $('.btn', layer).onclick = () => { layer.innerHTML = ''; linkEmail(ses); }; return; }
+    if (ses) return toast(_t('Linkul nu mai merge, dar ești deja în cont'));
+    if (rec) return onboarding('reset', _t('Linkul de resetare a expirat sau a fost deja folosit. Scrie emailul și îți trimitem altul.'));
+    return confirma((asteapta() || {}).e, '', 'expirat');
+  }
+  if (LINK.er) {
+    if (LINK.er === 'access_denied') return; // a apăsat „Anulează” la Google
+    if (ses) return toast(_t('Linkul nu mai merge, dar ești deja în cont'));
+    return LINK.er === 'otp_expired' ? confirma((asteapta() || {}).e, '', 'expirat') : onboarding('in', _t('Logarea n-a mers. Mai încearcă o dată.'));
+  }
+  if (ses) return;
+  // linkul vechi (fără token_hash), deschis în alt browser decât cel din care s-a făcut contul: emailul e confirmat, dar aici nu poate intra singur
+  if (LINK.cod) { const u = new URL(location.href); u.searchParams.delete('code'); try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {} }
+  try { localStorage.removeItem('lada-confirm'); } catch (e) {}
+  onboarding('in', _t('Linkul s-a deschis în alt browser. Dacă voiai să-ți confirmi emailul, e gata: intră cu adresa și parola ta.'));
 }
 function newPassword() {
   layer.innerHTML = `<div class="ovl onb" data-keep><div class="ob auth"><h1>${_t('Parolă nouă')}</h1><p>${_t('Alege o parolă nouă pentru cont.')}</p>
     <form class="aform"><input class="obi" name="pass" type="password" minlength="8" placeholder="${_t('Parola nouă (minim 8 caractere)')}" autocomplete="new-password" required><div class="amsg" id="aMsg"></div><button class="btn pri" type="submit">${_t('Salvează parola')}</button></form></div></div>`;
   document.body.style.overflow = 'hidden';
-  $('.aform', layer).onsubmit = async e => { e.preventDefault(); const { error } = await SB.auth.updateUser({ password: new FormData(e.target).get('pass') }); if (error) { const m = $('#aMsg'); m.textContent = error.message; m.className = 'amsg err'; m.style.display = 'block'; } else { closeLayer(); toast(_t('Parola a fost schimbată')); } };
+  $('.aform', layer).onsubmit = async e => { e.preventDefault(); const { error } = await SB.auth.updateUser({ password: new FormData(e.target).get('pass') }); if (error) { const m = $('#aMsg'); m.textContent = erCont(error); m.className = 'amsg err'; m.style.display = 'block'; } else { layer.innerHTML = ''; document.body.style.overflow = ''; toast(_t('Parola a fost schimbată')); } };
 }
 function openMe() {
   const m = me(); if (!m) return onboarding('in');
@@ -2123,8 +2279,8 @@ function openProfileEdit(first) {
   const sug = (p.username || (me().name || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9_.]/g, '')).slice(0, 20);
   let avBlob = null, avDel = false;
   let fCol = okCol(p.color) || '', fArt = p.fav_artist && A[p.fav_artist] ? p.fav_artist : '', fAlb = p.fav_album && ITEM[p.fav_album] ? p.fav_album : '', igOld = null;
-  const artTile = () => fArt ? `<span class="fsel" style="--c:${A[fArt].color}"><i class="th">${aThumb(A[fArt], 80)}</i><b>${esc(A[fArt].name)}</b><button type="button" class="ib" data-fx="art" title="${_t('Scoate')}">${ic.x}</button></span>` : `<button type="button" class="btn sm" id="pfArt">${_t('Alege artistul')}</button>`;
-  const albTile = () => fAlb ? `<span class="fsel" style="--c:${A[ITEM[fAlb].a].color}"><i class="th">${cover(ITEM[fAlb], 80)}</i><b>${esc(ITEM[fAlb].t)}<small>${esc(A[ITEM[fAlb].a].name)}</small></b><button type="button" class="ib" data-fx="alb" title="${_t('Scoate')}">${ic.x}</button></span>` : `<div class="falb"><input id="pfAlbQ" placeholder="${_t('Caută albumul…')}" autocomplete="off"><div class="falr" id="pfAlbR"></div></div>`;
+  // artistul și albumul preferat: două plăcuțe la fel, fiecare deschide lista ei
+  const fTile = (tip, v) => v ? `<button type="button" class="fvb plin" data-fv="${tip}" style="--c:${A[tip === 'art' ? v : ITEM[v].a].color}"><i class="th">${tip === 'art' ? aThumb(A[v], 120) : cover(ITEM[v], 120)}</i><b>${esc(tip === 'art' ? A[v].name : ITEM[v].t)}${tip === 'alb' ? `<small>${esc(A[ITEM[v].a].name)}</small>` : ''}</b></button><button type="button" class="ib fvx" data-scot="${tip}" aria-label="${_t('Scoate')}" title="${_t('Scoate')}">${ic.x}</button>` : `<button type="button" class="fvb" data-fv="${tip}"><i class="th gol"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><b>${tip === 'art' ? _t('Alege artistul') : _t('Alege albumul')}</b></button>`;
   const uLock = p.username_changed_at && Date.now() - new Date(p.username_changed_at).getTime() < 30 * 864e5 ? new Date(new Date(p.username_changed_at).getTime() + 30 * 864e5).toISOString().slice(0, 10) : null;
   layer.innerHTML = `<div class="ovl ${first ? 'onb' : ''} pedit-o"><form class="pedit" autocomplete="off">
     <h2>${first ? _t('Fă-ți profilul') : _t('Editează profilul')}</h2>
@@ -2138,9 +2294,8 @@ function openProfileEdit(first) {
     <label class="pf">${_t('Username')}<div class="unw"><span>@</span><input name="user" maxlength="20" required value="${esc(sug)}" spellcheck="false" autocapitalize="off" ${uLock ? 'readonly' : ''}></div><em id="pfU"></em>${uLock ? `<em>${_t('Username-ul se poate schimba o dată la 30 de zile. Următoarea dată: {d}.', { d: fmtDate(uLock) })}</em>` : p.username ? `<em>${_t('Atenție: după ce îl schimbi, poți să-l schimbi din nou abia peste 30 de zile.')}</em>` : ''}</label>
     <label class="pf">${_t('Despre tine')} <small>${_t('(opțional)')}</small><textarea name="bio" maxlength="160" rows="2" placeholder="${_t('Ce asculți, ce artist e top 1…')}">${esc(p.bio || '')}</textarea></label>
     <h3>${_t('Personalizare')}</h3>
-    <div class="pf"><span>${_t('Culoarea profilului')}</span><div class="pcol" id="pfCol">${PCOL.map(c => `<button type="button" class="cs ${fCol === c || (!fCol && c === HOMEC) ? 'on' : ''}" data-col="${c}" style="--sw:${c}" title="${c}"></button>`).join('')}<label class="cs cust ${fCol && !PCOL.includes(fCol) ? 'on' : ''}" title="${_t('Altă culoare')}" style="--sw:${fCol && !PCOL.includes(fCol) ? fCol : 'transparent'}"><input type="color" id="pfColC" value="${fCol || HOMEC}"></label></div></div>
-    <div class="pf"><span>${_t('Artist preferat')}</span><div class="fpick" id="pfArtW">${artTile()}</div></div>
-    <div class="pf"><span>${_t('Album preferat')}</span><div class="fpick" id="pfAlbW">${albTile()}</div></div>
+    <div class="pf"><span>${_t('Culoarea profilului')}</span><div class="pcol" id="pfCol">${PCOL.map(c => `<button type="button" class="cs ${fCol === c || (!fCol && c === HOMEC) ? 'on' : ''}" data-col="${c}" style="--sw:${c}" title="${c}"></button>`).join('')}<button type="button" class="cs cust ${fCol && !PCOL.includes(fCol) ? 'on' : ''}" id="pfColC" title="${_t('Altă culoare')}" aria-label="${_t('Altă culoare')}" aria-haspopup="dialog" aria-expanded="false" style="--sw:${fCol && !PCOL.includes(fCol) ? fCol : 'transparent'}"></button></div><div class="cal cul" id="pfCul" role="dialog" aria-label="${_t('Altă culoare')}" hidden></div></div>
+    <div class="fav" id="pfFav"><div class="pf"><span>${_t('Artist preferat')}</span><div class="fv" id="pfArtW">${fTile('art', fArt)}</div></div><div class="pf"><span>${_t('Album preferat')}</span><div class="fv" id="pfAlbW">${fTile('alb', fAlb)}</div></div></div>
     <label class="pf">Instagram <small>${_t('(opțional)')}</small><div class="unw"><span>@</span><input name="ig" maxlength="80" spellcheck="false" autocapitalize="off" placeholder="${_t('numele tău de pe Instagram')}"></div><em id="pfIg">${_t('Poți lipi și link-ul profilului. Cine îl vede alegi mai jos.')}</em></label>
     <h3>${_t('Cine vede ce')}</h3>
     <div class="pvl">${PRIV.map(([k, t, d]) => `<div class="pvr"><div><b>${t}</b><small>${d}</small></div><div class="seg" data-pv="${k}">${PLV.map(([v, l]) => `<button type="button" data-v="${v}" class="${pv[k] === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
@@ -2169,21 +2324,16 @@ function openProfileEdit(first) {
   igIn.oninput = () => { const v = igIn.value.trim(); if (!v) { igMsg.className = ''; igMsg.textContent = _t('Poți lipi și link-ul profilului. Cine îl vede alegi mai jos.'); return; } const u = igName(v); igMsg.className = u ? 'good' : 'bad'; igMsg.textContent = u ? '✓ instagram.com/' + u : _t('Doar litere, cifre, punct și _ (maxim 30)'); };
   igIn.onblur = () => { const u = igName(igIn.value); if (u && igIn.value !== u) { igIn.value = u; igIn.oninput(); } };
   const setCol = c => { fCol = c; $$('#pfCol .cs', f).forEach(x => x.classList.toggle('on', x.dataset.col ? x.dataset.col === (c || HOMEC) : !!c && !PCOL.includes(c))); const cu = $('#pfCol .cust', f); cu.style.setProperty('--sw', c && !PCOL.includes(c) ? c : 'transparent'); f.closest('.ovl').style.setProperty('--ac', c || HOMEC); };
-  $('#pfColC', f).oninput = e => setCol(okCol(e.target.value.toLowerCase()));
-  const albBind = () => {
-    const q = $('#pfAlbQ', f), r = $('#pfAlbR', f); if (!q) return;
-    const nrm = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const first = $('[data-alb]', r); if (first) first.click(); } };
-    q.oninput = () => { const v = nrm(q.value.trim()); if (v.length < 2) { r.innerHTML = ''; return; }
-      const res = uq(ALL.filter(it => it.kind === 'p' && !it.nosp && nrm(it.t + ' ' + A[it.a].name).includes(v))).sort((x, y) => (nrm(x.t).startsWith(v) ? 0 : 1) - (nrm(y.t).startsWith(v) ? 0 : 1) || y.y - x.y).slice(0, 8);
-      r.innerHTML = res.length ? res.map(it => `<button type="button" class="fr1" data-alb="${esc(it.id)}"><i class="th">${cover(it, 80)}</i><b>${esc(it.t)}<small>${esc(A[it.a].name)} · ${it.y}</small></b></button>`).join('') : `<p class="d small">${_t('Nimic găsit.')}</p>`; };
-  };
-  albBind();
+  culoare($('#pfColC', f), $('#pfCul', f), { val: () => fCol || HOMEC, alege: setCol });
+  const pune = (tip, v) => { if (tip === 'art') fArt = v; else fAlb = v; const w = $(tip === 'art' ? '#pfArtW' : '#pfAlbW', f); w.innerHTML = fTile(tip, v); if (v && !LIN.matches) $('.fvb', w).animate([{ transform: 'scale(.94)' }, { transform: 'none' }], { duration: 420, easing: ARCJ }); $('.fvb', w).focus({ preventScroll: true }); };
   f.addEventListener('click', e => {
     const sw = e.target.closest('[data-col]'); if (sw) return setCol(sw.dataset.col === HOMEC ? '' : sw.dataset.col);
-    const fx = e.target.closest('[data-fx]'); if (fx) { if (fx.dataset.fx === 'art') { fArt = ''; $('#pfArtW', f).innerHTML = artTile(); } else { fAlb = ''; $('#pfAlbW', f).innerHTML = albTile(); albBind(); } return; }
-    const al = e.target.closest('[data-alb]'); if (al) { fAlb = al.dataset.alb; $('#pfAlbW', f).innerHTML = albTile(); return; }
-    if (e.target.closest('#pfArt')) { const w = $('#pfArtW', f); artPop(w, { host: w, onPick: k => { fArt = k; w.innerHTML = artTile(); } }); return; }
+    const sc = e.target.closest('[data-scot]'); if (sc) return pune(sc.dataset.scot, ''); // numele „data-fx” e luat: nivelul de efecte stă pe <html>, deci closest() îl găsea la orice click
+    const fv = e.target.closest('[data-fv]'); if (fv) {
+      const tip = fv.dataset.fv, w = $('#pfFav', f), era = $('.apop', w); if (era) { era.remove(); if (era.dataset.tip === tip) return; }
+      const box = tip === 'art' ? artPop(w, { host: w, sel: new Set([fArt]), onPick: k => pune('art', k) }) : albPop(w, { sel: fAlb, art: fArt, onPick: id => pune('alb', id) });
+      box.dataset.tip = tip; box.scrollIntoView({ block: 'nearest', behavior: LIN.matches ? 'auto' : 'smooth' }); return;
+    }
     const b = e.target.closest('[data-pv] button'); if (b) { $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); return; }
     if (e.target.closest('[data-x]')) return closeLayer();
     if (e.target.closest('#pfVer')) { const b2 = e.target.closest('#pfVer'); b2.disabled = true; SB.auth.resend({ type: 'signup', email: USER.email, options: { emailRedirectTo: location.origin + '/' } }).then(({ error }) => { msg(error ? _t('N-am putut trimite emailul: {e}', { e: error.message }) : _t('Ți-am trimis un email pe {m}. Apasă pe link din el și bifa apare singură.', { m: USER.email }), !error); b2.disabled = false; }); }
@@ -3172,6 +3322,7 @@ async function onUser(u, ev) {
   USER = u || null;
   AUTHK = true;
   if (!USER) { const out = !!was; if (!out) { echLoad(); echAsk(); return; } PROF = null; ADMIN = false; FR = []; FEED = null; frBadge(); S = fresh(); snap(); nav(''); refresh(); if (out) { toast(_t('Ai ieșit din cont')); route(); } return; }
+  try { localStorage.removeItem('lada-confirm'); } catch (e) {}
   if (was !== USER.id) {
     const ml = (USER.user_metadata || {}).lang; // limba aleasă în cont, pe orice dispozitiv
     if ((ml === 'en' || ml === 'ro') && ml !== LANG) return setLang(ml, false);
@@ -3190,10 +3341,10 @@ async function onUser(u, ev) {
 if (!SB) onboarding();
 else {
   SB.auth.onAuthStateChange((ev, session) => {
-    if (ev === 'PASSWORD_RECOVERY') { USER = session && session.user; return setTimeout(newPassword, 50); }
+    if (ev === 'PASSWORD_RECOVERY') return setTimeout(newPassword, 50); // contul se încarcă după ce salvează parola (USER_UPDATED)
     setTimeout(() => onUser(session && session.user, ev), 0);
   });
-  SB.auth.getSession().then(({ data }) => { if (!data.session) onUser(null); });
+  SB.auth.getSession().then(({ data }) => { if (!data.session) onUser(null); setTimeout(() => linkEmail(data.session), 0); });
 }
 /* verificarea Apple oprită: datele vin acum de pe Spotify */
 }

@@ -26,6 +26,7 @@ window.LADA_START = X => {
     if (!P || iar || P.pas === 3) { P = nou(); const m = /^#\/al?\/(.+)$/.exec(unde = X.start0 || ''), k = m && (A[m[1].split('/')[0]] ? m[1].split('/')[0] : (ITEM[decodeURIComponent(m[1])] || {}).a); if (k) P.art.add(k); X.start0 = ''; }
     P.pas === 2 ? cartonase() : artisti();
   }
+  const zm = () => +getComputedStyle(document.documentElement).zoom || 1; // pe ecrane mari pagina e mărită (html{zoom}): pozițiile măsurate se împart la asta înainte să devină translate/left
   const iesi = () => { const h = unde && unde !== '#/start' ? unde : '#/'; stopPv(); P = null; location.hash = h; };
 
   /* ---------- pasul 1: pe cine asculți ---------- */
@@ -35,7 +36,7 @@ window.LADA_START = X => {
       L.artists.forEach(a => [...a.projects.map(x => [x.w, 6]), ...a.singles.map(x => [x.w, 1]), ...a.features.map(x => [x.lead, 1])].forEach(([t, n]) => { if (!t) return; const s = String(t).toLowerCase(); nm.forEach(([b, r]) => { if (r.test(s)) { pune(a.key, b, n); pune(b, a.key, n); } }); })); }
     return Object.entries(COL[k] || {}).sort((x, y) => y[1] - x[1]).map(x => x[0]);
   }
-  const disc = (k, i) => { const a = A[k]; return `<button class="lzd${P.art.has(k) ? ' on' : ''}" data-ar="${k}" aria-pressed="${P.art.has(k)}" style="--c:${a.color};--i:${Math.min(i, 20)}"><span class="v"><span class="r"><i class="vn"></i><span class="f">${aThumb(a, 320)}</span></span><i class="lu"></i><em>${IC.da}</em></span><b>${esc(a.name)}</b></button>`; };
+  const disc = (k, i) => { const a = A[k]; return `<button class="lzd${P.art.has(k) ? ' on' : ''}" data-ar="${k}" aria-pressed="${P.art.has(k)}" style="--c:${a.color};--i:${Math.min(i, 20)}"><span class="v"><span class="f">${aThumb(a, 320)}</span><em>${IC.da}</em></span><b>${esc(a.name)}</b></button>`; };
   function artisti() {
     X.accent('#5fd4ff'); const N0 = innerWidth > 760 ? 24 : 18, vz = [...P.art, ...ORD.slice(0, N0).filter(k => !P.art.has(k))];
     app.innerHTML = `<section class="lz lz1">${cap(1, `<button class="btn sm ghost" data-lz="sari">${_t('Sar peste')}</button>`)}
@@ -51,7 +52,7 @@ window.LADA_START = X => {
       ult.forEach(k => { if (am.has(k)) return; a.insertAdjacentHTML('beforeend', `<i data-m="${k}" style="--c:${A[k].color}">${aThumb(A[k], 96)}</i>`); });
     };
     // discurile vizibile alunecă la locul lor nou când se schimbă lista
-    const cuMutare = f => { const v = new Map(), Hh = innerHeight; if (!lin()) $$('.lzd', G).forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom > -60 && r.top < Hh + 60) v.set(e, r); }); f(); v.forEach((r, e) => { if (!e.isConnected || e.hidden) return; const q = e.getBoundingClientRect(), dx = r.left - q.left, dy = r.top - q.top; if (Math.abs(dx) + Math.abs(dy) > 1) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 520, easing: ARCJ }); }); };
+    const cuMutare = f => { const v = new Map(), Hh = innerHeight; if (!lin()) $$('.lzd', G).forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom > -60 && r.top < Hh + 60) v.set(e, r); }); f(); v.forEach((r, e) => { if (!e.isConnected || e.hidden) return; const q = e.getBoundingClientRect(), dx = (r.left - q.left) / zm(), dy = (r.top - q.top) / zm(); if (Math.abs(dx) + Math.abs(dy) > 1) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 520, easing: ARCJ }); }); };
     const adauga = (ks, dupa) => { const noi = ks.filter(k => A[k] && !vizibili.has(k)); if (!noi.length) return; noi.forEach(k => vizibili.add(k)); const t = document.createElement('template'); t.innerHTML = noi.map((k, i) => disc(k, i)).join(''); const e = [...t.content.children]; if (dupa) dupa.after(...e); else G.append(...e); if (!lin()) e.forEach((x, i) => x.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: dupa ? 60 + i * 70 : Math.min(i, 24) * 22, easing: ARCJ, fill: 'backwards' })); };
     // pe telefon, cei apropiați intră ca un rând întreg sub rândul atins: restul coboară drept, deci nu-ți fuge de sub deget cine urma
     const apropiati = (k, d) => {
@@ -136,7 +137,7 @@ window.LADA_START = X => {
     if (!e || e._tr) return; e._tr = 1; let x0, y0, t0, id = null, dx = 0, dy = 0;
     const pune = () => { const s = Math.max(-1, Math.min(1, dx / 110)), u = Math.max(0, Math.min(1, -dy / 120)) * (Math.abs(dx) < 90 ? 1 : 0); e.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 17}deg)`; e.style.setProperty('--da', u > .3 ? 0 : Math.max(0, s)); e.style.setProperty('--nu', u > .3 ? 0 : Math.max(0, -s)); e.style.setProperty('--tp', u); };
     e.onpointerdown = v => { if (id !== null || v.button || v.target.closest('button')) return; id = v.pointerId; x0 = v.clientX; y0 = v.clientY; t0 = performance.now(); dx = dy = 0; try { e.setPointerCapture(id); } catch (q) {} e.classList.add('tras'); };
-    e.onpointermove = v => { if (v.pointerId !== id) return; dx = v.clientX - x0; dy = v.clientY - y0; if (dy > 0) dy *= .35; pune(); };
+    e.onpointermove = v => { if (v.pointerId !== id) return; dx = (v.clientX - x0) / zm(); dy = (v.clientY - y0) / zm(); if (dy > 0) dy *= .35; pune(); };
     const sus = v => { if (v.pointerId !== id) return; id = null; e.classList.remove('tras'); const ms = Math.max(1, performance.now() - t0), rep = Math.abs(dx) / ms > .55 && Math.abs(dx) > 34;
       if (v.type !== 'pointercancel') { if (-dy > 96 && Math.abs(dx) < 90) return alege('top', e.getBoundingClientRect()); if (Math.abs(dx) > 92 || rep) return alege(dx > 0 ? 'da' : 'nu', e.getBoundingClientRect(), dx); }
       const de = e.style.transform; e.style.transform = ''; ['--da', '--nu', '--tp'].forEach(k => e.style.removeProperty(k)); if (de && !lin()) e.animate([{ transform: de }, { transform: 'none' }], { duration: 480, easing: ARCJ }); };
@@ -150,28 +151,33 @@ window.LADA_START = X => {
       const k = CK(id), vechi = Math.max((S.resetAt || 0) + 1, Date.now() - 40 * 864e5) + P.da.length; S.checks[k] = { done: true, date: null, ts: S.del[k] ? Date.now() : vechi }; if (cum === 'top') S.tiers[k] = 'S'; X.save(); P.da.push(id); if (cum === 'top') P.top.add(id);
     }
     stopPv(); const n = P.da.length; e.classList.remove('fata'); e.classList.add('dus');
-    if (lin()) { e.remove(); if (cum !== 'nu') { cade(p, n); } }
+    if (lin()) { e.remove(); if (cum !== 'nu') cade(p); }
     else if (cum === 'nu') { const de = e.style.transform || 'none'; e.animate([{ transform: de, opacity: 1 }, { transform: `translate(${Math.min(-innerWidth * .6, -420)}px,${30 + (dx ? 10 : 40)}px) rotate(-24deg)`, opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }).onfinish = () => e.remove(); }
     else zbor(e, p, n, cum === 'top');
     teanc(); if (P.i >= P.q.length) setTimeout(() => { if (P && P.pas === 2 && P.i >= P.q.length && aici()) gata(); }, lin() ? 300 : 1050);
   }
-  // coperta pleacă din cartonaș, face un arc și cade în ladă
+  // coperta pleacă din cartonaș și intră direct în ladă: de la început e coperta din ladă, pusă la locul ei și animată din poziția cartonașului, deci nu se schimbă nimic pe drum
   function zbor(e, p, n, top) {
-    const c = $('.cv', e).getBoundingClientRect(), Lz = $('#lzL'), l = Lz.getBoundingClientRect(), w = $('.ds', Lz).getBoundingClientRect().width, el = document.createElement('div'); el.className = 'lzz' + (top ? ' tp' : ''); el.innerHTML = cov(p); el.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.width}px;--c:${A[p.a].color}`; document.body.appendChild(el);
-    e.animate([{ opacity: 1 }, { opacity: 0, transform: `${e.style.transform || ''} scale(.94)` }], { duration: 200, fill: 'forwards' }).onfinish = () => e.remove();
-    const s = w / c.width, tx = l.left + l.width / 2 - (c.left + c.width / 2), ty = l.top - w * .1 - (c.top + c.width / 2), sus = Math.min(-40, ty) - 60, rot = tx > 60 ? 16 : 9; if (top) scantei(c.left + c.width / 2, c.top + c.width / 2);
-    const cadre = []; for (let i = 0; i <= 12; i++) { const t = i / 12, y = 2 * (1 - t) * t * sus + t * t * ty; cadre.push({ transform: `translate(${tx * (1 - Math.pow(1 - t, 1.6))}px,${y}px) scale(${1 + (s - 1) * t}) rotate(${Math.sin(t * Math.PI) * rot}deg)` }); }
-    el.animate(cadre, { duration: top ? 560 : 460, easing: 'cubic-bezier(.45,.05,.6,.95)', fill: 'forwards' }).onfinish = () => { el.remove(); if (P && $('#lzL') && P.da.includes(p.id)) cade(p, n, top); };
+    const Lz = $('#lzL'), cv = $('.cv', e); if (!Lz.offsetWidth) { e.animate([{ opacity: 1 }, { opacity: 0, translate: '0 -60px' }], { duration: 260, fill: 'forwards' }).onfinish = () => e.remove(); return cade(p); } // ecran foarte scund: lada nu se vede
+    const Z = zm(), c = cv.getBoundingClientRect(), D = $('.ds', Lz); D.insertAdjacentHTML('beforeend', rec(p, 0)); const r = D.lastElementChild, q = r.getBoundingClientRect(), h = r.offsetHeight, s0 = cv.offsetWidth / r.offsetWidth;
+    const x0 = (c.left + c.width / 2 - q.left - q.width / 2) / Z, y0 = (c.top + c.height / 2 - q.top - q.height / 2) / Z, g0 = +(/rotate\((-?[\d.]+)deg/.exec(e.style.transform) || [0, 0])[1], g1 = parseFloat(r.style.getPropertyValue('--rz')), sus = Math.min(y0 - 34, -h * .86);
+    const im = $('img', cv), im2 = $('img', r); if (im && im2) im2.replaceWith(im); // chiar imaginea de pe cartonaș, deci nu clipește nimic gol
+    cv.style.visibility = 'hidden'; e.animate([{ opacity: 1 }, { opacity: 0, transform: `${e.style.transform || ''} scale(.95)` }], { duration: 220, fill: 'forwards' }).onfinish = () => e.remove(); if (top) scantei(c.left + c.width / 2, c.top + c.height / 2);
+    const lat = Math.abs(x0) > 60, URC = lat ? .46 : .24, JOS = .86, cadre = []; // urcă puțin și alunecă spre ladă, apoi cade în ea; de la JOS se așază
+    for (let i = 0; i <= 30; i++) { const t = i / 30 * JOS, a = Math.min(1, t / .68), m = 1 - (a < .5 ? 2 * a * a : 1 - 2 * (1 - a) * (1 - a)), u = Math.min(1, t / URC), k = Math.max(0, (t - URC) / (JOS - URC)), y = t < URC ? y0 + (sus - y0) * (1 - (1 - u) * (1 - u)) : sus + (6 - sus) * k * k;
+      cadre.push({ offset: t, transform: `translate(calc(-50% + ${(x0 * m).toFixed(2)}px),${y.toFixed(2)}px) rotate(${(g0 * m + g1 * (1 - m) + Math.sin(a * Math.PI) * (lat ? 7 : 3)).toFixed(2)}deg) scale(${(1 + (s0 - 1) * m).toFixed(4)})` }); }
+    cadre.push({ offset: .93, transform: 'translate(-50%,-4px) rotate(var(--rz))' }, { offset: 1, transform: 'translate(-50%,0) rotate(var(--rz))' });
+    const T = (lat ? 800 : 640) + (top ? 100 : 0); r.classList.add('zb'); r.animate(cadre, { duration: T, easing: 'linear' }).onfinish = () => r.classList.remove('zb'); setTimeout(() => { if (P && r.isConnected && P.da.includes(p.id)) aterizat(Lz, p); }, T * JOS - 30);
   }
-  function cade(p, n, top) {
-    const Lz = $('#lzL'), D = $('.ds', Lz); D.insertAdjacentHTML('beforeend', rec(p, 0)); const r = D.lastElementChild; aseaza(); Lz.style.setProperty('--c', A[p.a].color); numere(); 
-    if (lin()) return; const h = r.offsetHeight; r.animate([{ transform: `translate(-50%,${-h * .62}px) rotate(var(--rz))` }, { transform: 'translate(-50%,7px) rotate(var(--rz))', offset: .52, easing: 'ease-out' }, { transform: 'translate(-50%,-5px) rotate(var(--rz))', offset: .76 }, { transform: 'translate(-50%,0) rotate(var(--rz))' }], { duration: 430, easing: 'cubic-bezier(.5,0,.9,.6)' });
-    Lz.animate([{ transform: 'none' }, { transform: 'translateY(5px) scale(1.018,.975)', offset: .35 }, { transform: 'translateY(-2px) scale(.996,1.008)', offset: .68 }, { transform: 'none' }], { duration: 420, delay: 190, easing: 'ease-out' }); $('.ft', Lz).animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.55)', offset: .25 }, { filter: 'brightness(1)' }], { duration: 620, delay: 190 });
+  function aterizat(Lz, p) { // lada primește discul: se lasă puțin, se luminează și numără
+    aseaza(); Lz.style.setProperty('--c', A[p.a].color); numere(); if (lin()) return;
+    Lz.animate([{ transform: 'none' }, { transform: 'translateY(5px) scale(1.018,.975)', offset: .35 }, { transform: 'translateY(-2px) scale(.996,1.008)', offset: .68 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); $('.ft', Lz).animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.55)', offset: .25 }, { filter: 'brightness(1)' }], { duration: 620 });
   }
-  function scantei(x, y) { for (let i = 0; i < 12; i++) { const s = document.createElement('i'); s.className = 'lzsc'; s.innerHTML = IC.stea; s.style.cssText = `left:${x}px;top:${y}px`; document.body.appendChild(s); const a = i / 12 * Math.PI * 2 + Math.random() * .4, r = 110 + Math.random() * 90; s.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * r}px),calc(-50% + ${Math.sin(a) * r}px)) scale(${.6 + Math.random() * .6}) rotate(${Math.random() * 160}deg)`, opacity: 0 }], { duration: 640 + Math.random() * 260, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }).onfinish = () => s.remove(); } }
+  function cade(p) { const Lz = $('#lzL'); $('.ds', Lz).insertAdjacentHTML('beforeend', rec(p, 0)); aterizat(Lz, p); }
+  function scantei(x, y) { for (let i = 0; i < 12; i++) { const s = document.createElement('i'); s.className = 'lzsc'; s.innerHTML = IC.stea; s.style.cssText = `left:${x / zm()}px;top:${y / zm()}px`; document.body.appendChild(s); const a = i / 12 * Math.PI * 2 + Math.random() * .4, r = 110 + Math.random() * 90; s.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * r}px),calc(-50% + ${Math.sin(a) * r}px)) scale(${.6 + Math.random() * .6}) rotate(${Math.random() * 160}deg)`, opacity: 0 }], { duration: 640 + Math.random() * 260, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }).onfinish = () => s.remove(); } }
   function inapoi() {
     const u = P.ist.pop(); if (!u) return; const [cum, id] = u; P.i--; P.nu.delete(id);
-    if (cum !== 'nu') { const k = CK(id); delete X.S.checks[k]; if (cum === 'top') delete X.S.tiers[k]; X.save(); P.da = P.da.filter(x => x !== id); P.top.delete(id); const r = $(`#lzL [data-r="${CSS.escape(id)}"]`); if (r) { if (lin()) r.remove(); else r.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-90px)', opacity: 0 }], { duration: 260, easing: 'ease-in' }).onfinish = () => { r.remove(); aseaza(); }; } numere(); }
+    if (cum !== 'nu') { const k = CK(id); delete X.S.checks[k]; if (cum === 'top') delete X.S.tiers[k]; X.save(); P.da = P.da.filter(x => x !== id); P.top.delete(id); const r = $(`#lzL [data-r="${CSS.escape(id)}"]`); if (r) { if (lin()) r.remove(); else (r.getAnimations().forEach(a => a.cancel()), r).animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-90px)', opacity: 0 }], { duration: 260, easing: 'ease-in' }).onfinish = () => { r.remove(); aseaza(); }; } numere(); }
     $$('.lzc.dus').forEach(e => { if (e.dataset.id === id) e.remove(); }); teanc(); const e = $('.lzc.fata'); if (e && !lin()) e.animate([{ transform: `translate(${cum === 'nu' ? -260 : 60}px,${cum === 'nu' ? 30 : 160}px) rotate(${cum === 'nu' ? -18 : 6}deg) scale(.8)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: ARCJ });
   }
   X.taste.push(e => {
@@ -194,7 +200,7 @@ window.LADA_START = X => {
     const Lz = $('#lzL'), S = $('.lz3'); if (tA) Lz.style.setProperty('--c', tA.color);
     if (lin()) { S.classList.add('sus'); $$('[data-nr]', S).forEach(b => { b.textContent = (+b.dataset.nr).toLocaleString(X.en ? 'en' : 'ro'); }); }
     else {
-      const r = Lz.getBoundingClientRect(), o = P.r0; if (o) Lz.animate([{ transform: `translate(${o.left + o.width / 2 - r.left - r.width / 2}px,${o.bottom - r.bottom}px) scale(${o.width / r.width})` }, { transform: 'none' }], { duration: 640, easing: ARCJ });
+      const r = Lz.getBoundingClientRect(), o = P.r0; if (o) Lz.animate([{ transform: `translate(${(o.left + o.width / 2 - r.left - r.width / 2) / zm()}px,${(o.bottom - r.bottom) / zm()}px) scale(${o.width / r.width})` }, { transform: 'none' }], { duration: 640, easing: ARCJ });
       const h0 = location.hash; setTimeout(() => { if (location.hash !== h0 || !S.isConnected) return; S.classList.add('sus'); if (n) { const z = Lz.getBoundingClientRect(), cc = [...new Set(P.da.map(id => A[ITEM[id].a].color))]; [0, 180, 360].forEach((t, i) => setTimeout(() => S.isConnected && confetti(z.left + z.width * (.2 + i * .3), z.top + 6, cc[i % cc.length]), 260 + t)); }
         $$('[data-nr]', S).forEach((b, i) => { const v = +b.dataset.nr, zec = v % 1 ? 1 : 0, t0 = performance.now() + 300 + i * 120; const f = t => { const q = Math.min(1, Math.max(0, (t - t0) / 900)), y = v * (1 - Math.pow(1 - q, 3)); b.textContent = (q < 1 ? +y.toFixed(zec) : v).toLocaleString(X.en ? 'en' : 'ro'); if (q < 1 && b.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }); }, o ? 560 : 260);
     }
