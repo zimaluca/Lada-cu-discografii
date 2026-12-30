@@ -15,7 +15,7 @@ LIT = r"'((?:\\.|[^'\\])*)'"
 
 
 def keys():
-    src = ''.join(open(os.path.join(WEB, f), encoding='utf-8').read() for f in ('app.js', 'extra.js'))
+    src = ''.join(open(os.path.join(WEB, f), encoding='utf-8').read() for f in ('app.js', 'extra.js', 'start.js'))
     idx = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
     cal = open(os.path.join(WEB, 'teme', 'calendar.js'), encoding='utf-8').read()
     out = []

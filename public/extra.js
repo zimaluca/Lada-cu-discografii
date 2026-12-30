@@ -100,7 +100,7 @@ window.LADA_EXTRA = X => {
       else if (o[0] !== e.offsetLeft) e.animate([{ transform: `translateX(${o[0] - e.offsetLeft}px)` }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.9,.3,1)' });
     });
   }
-  X.tasta = e => { if (location.hash.startsWith('#/duel') && D && D.on && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const b = $(`.et:not(.dus) [data-dv="${e.key === 'ArrowLeft' ? 0 : 1}"]`); if (b) { b.click(); return true; } } };
+  X.taste.push(e => { if (location.hash.startsWith('#/duel') && D && D.on && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const b = $(`.et:not(.dus) [data-dv="${e.key === 'ArrowLeft' ? 0 : 1}"]`); if (b) { b.click(); return true; } } });
   function dGata() {
     const l = D.ord, n = l.length, T = {}, prag = [.15, .4, .7, .9, 1], k0 = D.k, demo = D.demo, top = l.slice(0, 3); l.forEach((p, i) => { T[p.id] = TI[prag.findIndex(x => (i + .5) / n <= x)]; }); D.on = 0;
     ls('lada-campioni', { ...(ls('lada-campioni') || {}), [k0]: l[0].id });

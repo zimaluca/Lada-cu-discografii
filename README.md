@@ -83,6 +83,7 @@ Any two artists, side by side. How much you've heard, average score, hours, trac
 </tr>
 </table>
 
+- **Quick start.** New here? Pick the artists you know and swipe through their best-known albums. The ones you've heard drop into a glass crate.
 - **Friends.** Requests with approval, a feed of what they've played, a small leaderboard between you.
 - **Profile.** Username, picture, bio, colour, favourite artist and album, and a public `/u/username` page that shows only what you allow.
 - **Share cards.** A link preview for WhatsApp and Discord. A post and a story for Instagram. You choose what goes on them.
@@ -149,7 +150,7 @@ Plain HTML, CSS and JavaScript. No framework. No build step. What you read in `p
 
 - `data.js`, the index of all 94 discographies, loads on every visit. It's written column by column instead of object by object and unpacks itself in the browser, so everything fits in about 285 KB compressed. Every time it's generated, Node checks that it unpacks to exactly the same data.
 - Tracklists, previews and bios live in `date/`, one file per artist, loaded when you open that artist. File names carry a content hash, so they can be cached forever.
-- Duels sit in their own file and load only when you open them. English texts load only for English visitors.
+- Duels and the quick start sit in their own files and load only when you open them. English texts load only for English visitors.
 
 ## The glass
 
@@ -199,6 +200,7 @@ Every text in `app.js` is written in Romanian inside `_t('…')`, or `_n(…)` f
 │   ├── style.css               layout, dark and light theme, phone up to 2560×1440
 │   ├── sticla.css, sticla.js   the glass: tokens, four materials, motion, effect levels
 │   ├── extra.js, extra.css     album duels, loaded when opened
+│   ├── start.js, start.css     the quick start and its hand-picked list of best-known albums
 │   ├── data.js                 the discography index (generated)
 │   ├── date/                   tracklists, previews and bios per artist (generated)
 │   ├── i18n/en.js              English texts (generated from tools/traduceri/interfata-en.json)
