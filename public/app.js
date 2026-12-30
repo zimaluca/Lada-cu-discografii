@@ -40,7 +40,7 @@ let ALL = Object.values(ITEM);
 const ALIAS = Object.create(null);
 ALL.forEach(it => { if (it.g && ITEM[it.g]) ALIAS[it.id] = it.g; });
 // dubluri scoase din date: cine le bifase găsește bifa pe intrarea rămasă
-Object.assign(ALIAS, { 'future-p-other-ds2-deluxe-2015': 'future-p-album-ds2-2015', 'drake-p-ep-so-far-gone-2009': 'drake-p-mixtape-so-far-gone-2009', 'drake-s-100-gigs-2024': 'drake-p-ep-100-gigs-2024', 'future-s-hard-for-the-next-2021': 'future-f-hard-for-the-next-2021-moneybagg-yo', 'future-f-we-in-this-2012-dj-drama': 'future-f-we-in-this-bitch-2012-dj-drama' });
+Object.assign(ALIAS, { 'future-p-other-ds2-deluxe-2015': 'future-p-album-ds2-2015', 'drake-p-ep-so-far-gone-2009': 'drake-p-mixtape-so-far-gone-2009', 'drake-s-100-gigs-2024': 'drake-p-ep-100-gigs-2024', 'future-s-hard-for-the-next-2021': 'future-f-hard-for-the-next-2021-moneybagg-yo', 'future-f-we-in-this-2012-dj-drama': 'future-f-we-in-this-bitch-2012-dj-drama', 'yeat-s-dog-house-2025': 'yeat-f-dog-house-2025-drake-julia-', 'yeat-f-go-again-2024-bnyx-yeat': 'yeat-s-go-again-2024', 'yeat-f-goonie-zaza-2021-cvsh-cartier': 'yeat-f-zaza-2020-goonie' });
 const CK = id => ALIAS[id] || id;
 /* piesele și preview-urile stau în date/<artist>.<hash>.json și se încarcă doar când e nevoie */
 const TRK = {};
@@ -346,7 +346,7 @@ const BLIND = false;
 function badges(it) {
   let b = '';
   if (it.av === 'sc') b += `<span class="badge sc">${_t('Doar SoundCloud')}</span>`;
-  else if (it.av === 'st' || it.nosp) b += `<span class="badge na">${_t('Nu e pe Spotify RO')}</span>`;
+  else if (it.av === 'st' || (it.nosp && !it.dub)) b += `<span class="badge na">${_t('Nu e pe Spotify RO')}</span>`;
   if (it.unc || it.av === 'uk') b += `<span class="badge unc">${_t('Neconfirmat')}</span>`;
   return b;
 }
