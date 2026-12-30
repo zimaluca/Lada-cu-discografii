@@ -494,7 +494,8 @@ function route() {
     countUp();
     pozitie(y0);
   };
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const vt = document.startViewTransition(go); vt.ready.catch(() => {}); vt.finished.catch(() => {}); } else go(); // tranziția sărită la navigare rapidă nu e o eroare
+  if (route.gata && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const vt = document.startViewTransition(go); // prima pagină intră direct peste textul din HTML, fără să clipească
+    vt.ready.catch(() => {}); vt.finished.catch(() => {}); } else go(); // tranziția sărită la navigare rapidă nu e o eroare
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && USER && PROF && Date.now() - frT > 60000) loadFriends(); });
@@ -602,8 +603,8 @@ function renderHome() {
   const dk = p => p.d || (p.y + '-01-01');
   const newest = uq(L.artists.flatMap(a => a.projects)).filter(p => p.y && !p.nosp).sort((x, y) => dk(y).localeCompare(dk(x))).slice(0, 16);
   const recent = Object.entries(S.checks).filter(([id, c]) => c.done && ITEM[id] && ITEM[id].kind === 'p').sort((x, y) => (y[1].ts || 0) - (x[1].ts || 0) || (y[1].date || '').localeCompare(x[1].date || '')).slice(0, 14).map(([id]) => ITEM[id]);
-  const nou = !nrDone(S) && (USER ? !!PROF && lastPull > 0 : oaspete()), tel = innerWidth <= 760; // n-a bifat încă nimic: îi spun ce e Lada, fără cifre pe zero
-  const cap = nou ? `${tel ? '' : temaBand()}${heroNou(g)}${tel ? temaBand() : ''}
+  const nou = !nrDone(S) && (USER ? !!PROF && lastPull > 0 : oaspete()); // n-a bifat încă nimic: îi spun ce e Lada, fără cifre pe zero
+  const cap = nou ? `${heroNou(g)}${temaBand()}
   ${pickSection()}` : `${temaBand()}${guestBand()}${startBand()}
   <section class="hero">
     <div><h1>Lada cu<br><em>discografii</em></h1>

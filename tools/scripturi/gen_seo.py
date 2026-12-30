@@ -522,11 +522,21 @@ open(os.path.join(WEB, 'robots.txt'), 'w', encoding='utf-8').write(
 
 # ---------- bloc static in index.html (pentru Google si fara JS) ----------
 idx = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
-static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
+# începutul primului ecran, la fel ca heroNou() din app.js: se vede cât se încarcă aplicația. Aici doar textul, coperțile cad în ladă când pornește ea
+HTXT = ('Trackerul tău personal de discografii rap', 'Bifezi ce ai ascultat de la {n} de artiști, pui scorul tău și vezi ce îți mai rămâne. <b>Fără note publice și fără review-uri</b>, deci nu te influențează nimeni.', 'Umple-ți lada', 'Alege-mi un album', 'Gratuit, și nu-ți trebuie cont.')
+_app = open(os.path.join(WEB, 'app.js'), encoding='utf-8').read()
+for _t in HTXT: assert _t in _app, 'Textul din HTXT nu mai e la fel ca în heroNou() din app.js: ' + _t
+_play = re.search(r"play: '(<svg.*?</svg>)'", _app).group(1)
+def hero(x=lambda s: s):
+    k, p, b1, b2, m = (x(s) for s in HTXT)
+    return (f'<section class="hero nou"><div><div class="kick">{k}</div><h1>Lada cu <br><em>discografii</em></h1><p>{p.replace("{n}", str(len(ARTS)))}</p>'
+            f'<div class="cta"><a class="btn pri" href="#/start">{b1}</a><a class="btn" href="#/">{_play} {b2}</a></div><p class="hmic">{m}</p></div>'
+            '<div class="ring hl" aria-hidden="true"><span class="hf"><i></i><b>LADA</b></span></div></section>')
+static = ('<main id="app"><div class="seo-home">' + hero() + '<div class="seo-rest">'
           f'<p>Discografiile complete pentru {len(ARTS)} artiști de hip-hop și rap, cu {tot("projects")} de proiecte, {tot("singles")} de single-uri și {tot("features")} de featuring-uri. '
           'Lada e trackerul tău pentru hip-hop, rap și trap: bifezi albumele și piesele pe care le-ai ascultat, îți dai propriile note și vezi statistici. Fără note publice și fără review-uri, deci nimeni nu te judecă pentru ce asculți. Dacă vrei, adaugi prieteni și le arăți ce asculți. Poți începe fără cont, iar cu un cont gratuit ai progresul pe orice dispozitiv. Un proiect românesc făcut de Luca Zima.</p>'
           '<h2>Discografii</h2><ul>' + ''.join(f'<li><a href="/discografie/{a["key"]}">Discografia {e(a["name"])}</a></li>' for a in ARTS) +
-          '</ul></div></main>')
+          '</ul></div></div></main>')
 idx = re.sub(r'<main id="app">.*?</main>', static, idx, flags=re.S)
 big = ['Kendrick Lamar', 'Drake', 'Travis Scott', 'Yeat']
 nbig = [n for n in big if n in NAMES]
@@ -578,11 +588,11 @@ for n in hld_en['@graph']:
         n['featureList'] = ['Complete hip-hop, rap and trap discographies', 'Check off albums, singles and features', 'Your own ratings and tier list, with no public ratings or reviews', 'Personal stats', 'Works without an account', 'You pick who sees what: Public, Friends or Only me', 'Friends, a feed and a friends leaderboard']
     if n.get('@type') == 'Person': n['description'] = 'Romanian developer, creator of Lada cu discografii. Builds websites and web projects for fun.'
 en = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + jld(hld_en) + '</script>', en, count=1, flags=re.S)
-en_static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
+en_static = ('<main id="app"><div class="seo-home">' + hero(lambda s: EN.get(s, s)) + '<div class="seo-rest">'
              f'<p>Complete discographies for {len(ARTS)} hip-hop and rap artists, with {tot("projects")} projects, {tot("singles")} singles and {tot("features")} features. '
              "Lada is your tracker for hip-hop, rap and trap: check off the albums and songs you've heard, give your own scores and see your stats. No public ratings and no reviews, so nobody judges you for what you play. If you want, add friends and show them what you're listening to. You can start without an account, and a free one keeps your progress on any device. A Romanian project made by Luca Zima.</p>"
              '<h2>Discographies</h2><ul>' + ''.join(f'<li><a href="/discography/{a["key"]}">{e(a["name"])} discography</a></li>' for a in ARTS) +
-             '</ul></div></main>')
+             '</ul></div></div></main>')
 en = re.sub(r'<main id="app">.*?</main>', lambda m: en_static, en, flags=re.S)
 # textele fixe (data-t, title, aria-label) direct în engleză, ca să le vadă și Google, și cine n-are JavaScript
 en = re.sub(r'(<(\w+)[^>]*\bdata-t\b[^>]*>)(.*?)(</\2>)', lambda m: m.group(1) + EN.get(m.group(3).strip(), m.group(3)) + m.group(4), en, flags=re.S)

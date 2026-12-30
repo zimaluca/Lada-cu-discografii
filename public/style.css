@@ -937,8 +937,12 @@ body[data-page=home] .kpis{margin-bottom:0}
 :root[data-theme=light] .onb .amsg.err{color:#ff9aa6}:root[data-theme=light] .onb .amsg.ok{color:#9be8a6}
 .aform .obi{padding:0 14px}
 
-/* bloc static pentru SEO, inlocuit de aplicatie la pornire */
-.seo-home{max-width:900px;margin:60px auto;padding:0 20px;color:var(--mut)}.seo-home h1{font:clamp(44px,7vw,80px)/.95 var(--disp);text-transform:uppercase;color:var(--tx);margin:0 0 14px}.seo-home h2{font:24px var(--disp);text-transform:uppercase;color:var(--tx)}.seo-home ul{columns:3 200px;padding-left:18px}.seo-home a:hover{color:var(--ac)}
+/* textul din HTML (pentru motoare de căutare, AI și cine n-are JavaScript), înlocuit de aplicație la pornire. Clasele „js” și „inc” vin din limba.js */
+.seo-rest{max-width:900px;margin:40px 0;color:var(--mut)}.seo-rest h2{font:24px var(--disp);text-transform:uppercase;color:var(--tx)}.seo-rest ul{columns:3 200px;padding-left:18px}.seo-rest a:hover{color:var(--ac)}
+html:not(.js) .seo-home .cta{display:none}
+html.js .seo-home{min-height:100vh}html.js .seo-rest{margin-top:100vh}
+html.inc .seo-home{height:100vh;overflow:hidden}html.inc .seo-home>*{visibility:hidden}
+html.inc #app:has(>.seo-home)::before{content:"";position:fixed;z-index:1;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle,var(--ac,#5fd4ff) 0 17%,#111 18% 22%,transparent 23%),repeating-radial-gradient(#0c0c0f 0 2px,#23232a 2px 4px);box-shadow:0 0 0 1px var(--w10),0 14px 34px -12px #000;animation:spin 1.1s linear infinite,fadeIn .3s .25s backwards}
 
 /* ---------- telefon: bara de jos + aerisire ---------- */
 #tabbar{display:none}
