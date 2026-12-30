@@ -38,6 +38,21 @@ Lada leaves that out on purpose.
 
 <img src="docs/acasa.webp" width="100%" alt="The home page, with the share of projects listened to, hours of music and tracks kept">
 
+## Start with a full crate.
+
+An empty tracker is no fun. So a new account opens with one question: who do you listen to?
+
+Tap the artists you know. Then go through their best-known albums. Swipe right if you've heard it, left if you haven't, up if it's a favourite. Every yes flies off the card and drops into a glass crate, and it's already saved to your account.
+
+<img src="docs/pornire.webp" width="100%" alt="Quick start: an album cover flying from its card into the glass crate">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/pornire-artisti.webp" alt="Quick start, step one: artists with a ring in their own colour around the ones you picked"><br><b>Pick your artists.</b> Each one gets a ring in their own colour. The people they work with show up next to them.</td>
+<td width="50%"><img src="docs/pornire-final.webp" alt="Quick start, last step: the crate with the albums fanned out, hours of music and favourites"><br><b>See what you've got.</b> Albums, hours, favourites. Then let Lada pick your next one, or go another round.</td>
+</tr>
+</table>
+
 ## Whole careers. One page each.
 
 Studio albums, mixtapes, EPs, deluxe editions, collabs, singles, features. With covers, tracklists and 30-second previews. A shared project like *Watch the Throne* counts once, even when it sits under two artists.
@@ -83,11 +98,16 @@ Any two artists, side by side. How much you've heard, average score, hours, trac
 </tr>
 </table>
 
-- **Quick start.** New here? Pick the artists you know and swipe through their best-known albums. The ones you've heard drop into a glass crate.
 - **Friends.** Requests with approval, a feed of what they've played, a small leaderboard between you.
-- **Profile.** Username, picture, bio, colour, favourite artist and album, and a public `/u/username` page that shows only what you allow.
 - **Share cards.** A link preview for WhatsApp and Discord. A post and a story for Instagram. You choose what goes on them.
-- **Sync.** Email or Google. Tick something offline and it catches up when you're back.
+- **Sync.** Tick something offline and it catches up when you're back.
+- **Easy to get in.** Email or Google. The link in the email works in any browser, on any device, for 24 hours. Missed it? One tap sends another.
+
+## Make it yours.
+
+Your colour, down to the exact shade. Your favourite artist and album, side by side. A page at `/u/username` that shows only what you allow, with a separate switch for progress, tier list, activity, notes and Instagram.
+
+<img src="docs/profil.webp" width="100%" alt="The profile editor: a glass colour picker, and the table where you choose your favourite album">
 
 ## Made for your thumb.
 
@@ -157,7 +177,22 @@ Plain HTML, CSS and JavaScript. No framework. No build step. What you read in `p
 - **Four materials:** bar, window, card and control. They all come from the same tokens in `sticla.css`, and every surface on the site uses one of them.
 - **One rule:** blurred glass never sits inside blurred glass. It's slow and it looks muddy.
 - **Three effect levels:** full, light and off. `sticla.js` starts lower on weaker phones, measures the first scroll and steps down if frames drop. "Reduce transparency" in the account menu turns the blur off for good.
+- **Its own controls.** The calendar, the colour picker and the album table are built from the same glass instead of the browser's defaults, and work with mouse, touch and keyboard.
 - **Motion with a job.** Covers fly to their album page, the active pill slides, lists grow in place. Animations respect `prefers-reduced-motion`.
+
+## The quick start
+
+- The deck comes from a hand-picked list of 456 albums, a few for each of the 94 artists, best-known first. It deals one album per artist at a time, and leaves out what you've already ticked.
+- It opens on its own only for accounts with nothing ticked, and only after the progress has arrived from the server. An existing account on a new phone never looks empty.
+- Albums added here carry no date, so twenty ticks in a minute don't flood your friends' feed or the weekly charts. Favourites go straight to tier S.
+- The cover that lands in the crate is the same image that left the card, moved in one animation. Every step also works from the keyboard, with undo.
+
+## Signing in
+
+- Links in the account emails carry a token hash that the site checks itself, through Supabase's `verifyOtp`. The usual link only signs you in inside the browser where you signed up. This one works anywhere, so you can sign up inside Instagram and confirm in Safari.
+- Leave the sign-up window open, confirm on another device, come back, and you're in. The password stays in memory and is never stored.
+- Expired and used links get a clear message and a way to send a new one. Common typos such as `gmial.com` are caught before the email goes out.
+- Tokens are taken out of the address bar before the app starts.
 
 ## Your progress
 
@@ -220,7 +255,7 @@ Every text in `app.js` is written in Romanian inside `_t('…')`, or `_n(…)` f
 │   ├── scripturi/              rebuild data.js, date/, the static pages and the sitemap
 │   ├── actualizari/            the weekly release check
 │   ├── traduceri/              interface and bio translations
-│   ├── emailuri/               account email templates
+│   ├── emailuri/               account email templates, pasted into Supabase
 │   └── backup/                 how to open an encrypted backup
 ├── sql/                        tables, access rules and functions for Supabase
 ├── docs/                       the images on this page
@@ -258,6 +293,8 @@ Create a Supabase project, run the files from `sql/` in this order, then put you
 15. `supabase-coloane.sql`
 16. `supabase-echipe.sql`
 
+Then paste the two templates from `tools/emailuri/` into Authentication → Emails, and set the Site URL to your own address. The links in those emails depend on both.
+
 </details>
 
 <details>
@@ -282,6 +319,9 @@ Running them twice changes nothing.
 - [x] Album duels
 - [x] 17 date themes
 - [x] New glass design, light and dark
+- [x] Quick start for new accounts
+- [x] Email links that work in any browser
+- [x] New profile editor
 - [ ] More hip-hop, rap and trap artists
 - [ ] Other genres
 
@@ -299,7 +339,7 @@ The code is released under the [MIT License](LICENSE).
 
 **Asculți. Bifezi. Scorul e al tău.**
 
-Lada cu discografii e trackerul tău pentru hip-hop, rap și trap: 94 de artiști, 1.500 de proiecte, peste 23.000 de piese. Dai inimă pieselor pe care le păstrezi și scorul se calculează singur. Nu știi ce să asculți? Spui cât timp ai și primești ceva care încape. Mai ai statistici, tier list, comparații, dueluri de albume și blind test.
+Lada cu discografii e trackerul tău pentru hip-hop, rap și trap: 94 de artiști, 1.500 de proiecte, peste 23.000 de piese. La început alegi artiștii pe care îi știi, iar albumele ascultate cad direct în ladă. Dai inimă pieselor pe care le păstrezi și scorul se calculează singur. Nu știi ce să asculți? Spui cât timp ai și primești ceva care încape. Mai ai statistici, tier list, comparații, dueluri de albume și blind test.
 
 Nu există note publice sau review-uri, deci nimeni nu te influențează și nimeni nu te judecă. Ce arăți altora alegi tu. Un proiect făcut în România de [Luca Zima](https://zimaluca.ro/).
 

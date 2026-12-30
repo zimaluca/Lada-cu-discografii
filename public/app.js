@@ -2325,6 +2325,7 @@ function openProfileEdit(first) {
   igIn.onblur = () => { const u = igName(igIn.value); if (u && igIn.value !== u) { igIn.value = u; igIn.oninput(); } };
   const setCol = c => { fCol = c; $$('#pfCol .cs', f).forEach(x => x.classList.toggle('on', x.dataset.col ? x.dataset.col === (c || HOMEC) : !!c && !PCOL.includes(c))); const cu = $('#pfCol .cust', f); cu.style.setProperty('--sw', c && !PCOL.includes(c) ? c : 'transparent'); f.closest('.ovl').style.setProperty('--ac', c || HOMEC); };
   culoare($('#pfColC', f), $('#pfCul', f), { val: () => fCol || HOMEC, alege: setCol });
+  f.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const c = !$('#pfCul', f).hidden, p = $('.apop', f); if (!c && !p) return; e.preventDefault(); e.stopPropagation(); if (c) $('#pfColC', f).click(); if (p) p.remove(); }); // Escape închide întâi tabelul deschis, nu tot formularul
   const pune = (tip, v) => { if (tip === 'art') fArt = v; else fAlb = v; const w = $(tip === 'art' ? '#pfArtW' : '#pfAlbW', f); w.innerHTML = fTile(tip, v); if (v && !LIN.matches) $('.fvb', w).animate([{ transform: 'scale(.94)' }, { transform: 'none' }], { duration: 420, easing: ARCJ }); $('.fvb', w).focus({ preventScroll: true }); };
   f.addEventListener('click', e => {
     const sw = e.target.closest('[data-col]'); if (sw) return setCol(sw.dataset.col === HOMEC ? '' : sw.dataset.col);
