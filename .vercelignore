@@ -14,5 +14,4 @@ LICENSE
 .github
 package-lock.json
 backup-pentru-github.yml
-public/animate/*_artwork_square*.mp4
-public/animate/*_animated_square*.mp4
+public/animate/

@@ -1,7 +1,6 @@
 # Toată lumea e binevenită, inclusiv motoarele de căutare cu AI (ChatGPT, Claude, Perplexity, Gemini, Copilot).
 User-agent: *
 Allow: /
-Disallow: /animate/
 
 User-agent: Googlebot
 User-agent: Bingbot
@@ -19,6 +18,5 @@ User-agent: Applebot-Extended
 User-agent: DuckAssistBot
 User-agent: meta-externalagent
 Allow: /
-Disallow: /animate/
 
 Sitemap: https://ladacudiscografii.com/sitemap.xml

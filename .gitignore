@@ -8,9 +8,8 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# originalele mari pentru coperte animate (se pastreaza doar <id>.mp4)
-public/animate/*_artwork_square*.mp4
-public/animate/*_animated_square*.mp4
+# copertile animate nu se mai publica
+public/animate/
 
 # reparații SQL de unică folosință (rulate deja în Supabase)
 sql/supabase-fix-*.sql

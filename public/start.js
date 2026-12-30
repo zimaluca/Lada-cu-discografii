@@ -22,7 +22,6 @@ window.LADA_START = X => {
   let P = null, unde = '';
   const nou = () => ({ pas: 1, art: new Set(), q: [], i: 0, da: [], top: new Set(), nu: new Set(), ist: [], muz: false });
   function start(iar) {
-    if (!X.USER) { app.innerHTML = `<section class="frs"><h1 class="pgt">${_t('Umple-ți lada')}</h1><div class="pempty"><b>${_t('Întâi un cont')}</b><p>${_t('Albumele pe care le bifezi se țin în contul tău. E gratuit și durează câteva secunde.')}</p><div class="cta"><button class="btn pri" data-act="join">${_t('Fă-mi cont')}</button><button class="btn" data-act="login">${_t('Am deja cont')}</button></div></div></section>`; return; }
     if (!P || iar || P.pas === 3) { P = nou(); const m = /^#\/al?\/(.+)$/.exec(unde = X.start0 || ''), k = m && (A[m[1].split('/')[0]] ? m[1].split('/')[0] : (ITEM[decodeURIComponent(m[1])] || {}).a); if (k) P.art.add(k); X.start0 = ''; }
     P.pas === 2 ? cartonase() : artisti();
   }
@@ -188,7 +187,7 @@ window.LADA_START = X => {
   /* ---------- pasul 3: lada ta ---------- */
   function gata() { if (P.pas === 3) return; stopPv(); P.pas = 3; const L0 = $('#lzL'); P.r0 = L0 && L0.getBoundingClientRect(); treci(final); }
   function final() {
-    const n = P.da.length, m = minute(), pe = {}; P.da.forEach(id => { const a = ITEM[id].a; pe[a] = (pe[a] || 0) + 1; }); const top = Object.entries(pe).sort((x, y) => y[1] - x[1])[0], tA = top && A[top[0]], rest = coada().length;
+    const n = P.da.length, m = minute(), pe = {}; P.da.forEach(id => { const a = ITEM[id].a; pe[a] = (pe[a] || 0) + 1; }); const top = Object.entries(pe).sort((x, y) => y[1] - x[1])[0], tA = top && A[top[0]], rest = coada().length, osp = n && !X.USER;
     const bune = P.da.slice().sort((x, y) => P.top.has(y) - P.top.has(x)).slice(0, 9), ev = bune.reduce((o, id, i) => (i % 2 ? o.unshift(id) : o.push(id), o), []), at = tA && uq(tA.projects.filter(p => p.av !== 'uk')), af = tA && at.filter(p => done(p.id)).length;
     X.accent(tA ? tA.color : '#5fd4ff');
     app.innerHTML = `<section class="lz lz3">${cap(3, '')}
@@ -196,7 +195,8 @@ window.LADA_START = X => {
       <h1>${n ? _t('Lada ta a prins viață') : P.gol ? _t('Le ai pe toate') : _t('Lada te așteaptă')}</h1>
       ${n ? `<div class="lzkp"><div class="kpi"><b data-nr="${n}">0</b><span>${_n(n, 'album', 'albume', 'de albume')}</span></div><div class="kpi"><b data-nr="${H(m)}">0</b><span>${_t('ore de muzică')}</span></div>${P.top.size ? `<div class="kpi"><b data-nr="${P.top.size}">0</b><span>${_t('în tier S')}</span></div>` : ''}</div>
       <p class="lzd0">${_t('{a} conduce, cu {x} din {y} ascultate. Ce urmează?', { a: `<a href="#/a/${tA.key}" style="--c:${tA.color}">${esc(tA.name)}</a>`, x: af, y: at.length })}</p>` : `<p class="lzd0">${P.gol ? _t('Ai bifat deja tot ce aveam de la ei. Alege și alți artiști sau vezi ce îți mai recomand.') : _t('Nu știai niciunul? Cu atât mai bine: ai ce descoperi.')}</p>`}
-      <div class="lzf"><button class="btn pri" data-lz="alegemi">${IC.play} ${_t('Alege-mi ce ascult acum')}</button>${rest ? `<button class="btn" data-lz="tura">${_t('Încă o tură')}</button>` : ''}<button class="btn" data-lz="altii">${_t('Alți artiști')}</button><button class="btn ghost" data-lz="iesi">${unde.startsWith('#/al/') ? _t('Înapoi la album') : _t('Intră în ladă')}</button></div></section>`;
+      ${osp ? `<div class="lzsv"><button class="btn pri" data-act="join">${_t('Salvează-ți lada')}</button><small>${_t('Acum stă doar în browserul ăsta. Cu un cont gratuit o ai pe orice dispozitiv.')}</small></div>` : ''}
+      <div class="lzf"><button class="btn${osp ? '' : ' pri'}" data-lz="alegemi">${IC.play} ${_t('Alege-mi ce ascult acum')}</button>${rest ? `<button class="btn" data-lz="tura">${_t('Încă o tură')}</button>` : ''}<button class="btn" data-lz="altii">${_t('Alți artiști')}</button><button class="btn ghost" data-lz="iesi">${unde.startsWith('#/al/') ? _t('Înapoi la album') : _t('Intră în ladă')}</button></div></section>`;
     const Lz = $('#lzL'), S = $('.lz3'); if (tA) Lz.style.setProperty('--c', tA.color);
     if (lin()) { S.classList.add('sus'); $$('[data-nr]', S).forEach(b => { b.textContent = (+b.dataset.nr).toLocaleString(X.en ? 'en' : 'ro'); }); }
     else {

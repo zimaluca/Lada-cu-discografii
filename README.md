@@ -40,9 +40,11 @@ Lada leaves that out on purpose.
 
 ## Start with a full crate.
 
-An empty tracker is no fun. So a new account opens with one question: who do you listen to?
+An empty tracker is no fun. So Lada starts with one question: who do you listen to?
 
-Tap the artists you know. Then go through their best-known albums. Swipe right if you've heard it, left if you haven't, up if it's a favourite. Every yes flies off the card and drops into a glass crate, and it's already saved to your account.
+Tap the artists you know. Then go through their best-known albums. Swipe right if you've heard it, left if you haven't, up if it's a favourite. Every yes flies off the card and drops into a glass crate, and it's already saved.
+
+No account needed. Your crate stays in your browser until you want it everywhere. Then you make a free account, and everything you've ticked moves in.
 
 <img src="docs/pornire.webp" width="100%" alt="Quick start: an album cover flying from its card into the glass crate">
 
@@ -93,8 +95,7 @@ Any two artists, side by side. How much you've heard, average score, hours, trac
 <td width="50%"><img src="docs/statistici.webp" alt="Stats with progress and average score by artist"><br><b>Stats.</b> Progress by artist, hours month by month, how generous you really are.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/blindtest.webp" alt="Blind test with four albums to choose from"><br><b>Blind test.</b> One preview, four options. Faster answers score higher. Filter by artist, type and era.</td>
-<td width="50%"><img src="docs/generatii.webp" alt="Artists grouped by generation"><br><b>Generations.</b> The '90s, 2000s, 2010s and 2020s, by the year of each artist's first studio album.</td>
+<td colspan="2"><img src="docs/generatii.webp" width="100%" alt="Artists grouped by generation"><br><b>Generations.</b> The '90s, 2000s, 2010s and 2020s, by the year of each artist's first studio album.</td>
 </tr>
 </table>
 
@@ -183,6 +184,7 @@ Plain HTML, CSS and JavaScript. No framework. No build step. What you read in `p
 ## The quick start
 
 - The deck comes from a hand-picked list of 456 albums, a few for each of the 94 artists, best-known first. It deals one album per artist at a time, and leaves out what you've already ticked.
+- It works without an account. Visitors start it from the home page.
 - It opens on its own only for accounts with nothing ticked, and only after the progress has arrived from the server. An existing account on a new phone never looks empty.
 - Albums added here carry no date, so twenty ticks in a minute don't flood your friends' feed or the weekly charts. Favourites go straight to tier S.
 - The cover that lands in the crate is the same image that left the card, moved in one animation. Every step also works from the keyboard, with undo.
@@ -196,6 +198,9 @@ Plain HTML, CSS and JavaScript. No framework. No build step. What you read in `p
 
 ## Your progress
 
+- Without an account, progress lives in `localStorage` and never leaves the browser.
+- On the first sign-in it moves into the account and only fills gaps: nothing already there is overwritten. If the account has progress of its own, Lada asks first.
+- With email sign-up, a short list of ticked albums travels with the new account, so it's there even when the confirmation link opens in another browser.
 - Each account's progress is one JSON document, protected by Row Level Security.
 - It's saved on the device first, then synced. Changes from two devices are merged tick by tick, so nothing gets overwritten.
 - You can export everything to a file and load it back.
@@ -231,7 +236,7 @@ Every text in `app.js` is written in Romanian inside `_t('…')`, or `_n(…)` f
 ```
 ├── public/                     everything the site serves (Vercel publishes only this folder, plus api/)
 │   ├── index.html, en.html     the app shell, in Romanian and English (en.html is generated)
-│   ├── app.js                  the app: routing, lists, album, player, blind test, account, friends
+│   ├── app.js                  the app: routing, lists, album, player, account, friends
 │   ├── style.css               layout, dark and light theme, phone up to 2560×1440
 │   ├── sticla.css, sticla.js   the glass: tokens, four materials, motion, effect levels
 │   ├── extra.js, extra.css     album duels, loaded when opened
@@ -241,7 +246,6 @@ Every text in `app.js` is written in Romanian inside `_t('…')`, or `_n(…)` f
 │   ├── i18n/en.js              English texts (generated from tools/traduceri/interfata-en.json)
 │   ├── teme/                   date themes: calendar.js holds the days, pixeli.js draws the pixel art
 │   ├── assets/                 hats for the themes and the grain of the glass
-│   ├── animate/                animated covers
 │   ├── fonts/, vendor/         self-hosted fonts and the Supabase client
 │   ├── limba.js                picks the language before the page is drawn
 │   ├── vizite.js, nenumarat.js cookie-free visit counting and its opt-out
@@ -322,6 +326,7 @@ Running them twice changes nothing.
 - [x] Quick start for new accounts
 - [x] Email links that work in any browser
 - [x] New profile editor
+- [x] Ticking and quick start without an account
 - [ ] More hip-hop, rap and trap artists
 - [ ] Other genres
 
@@ -339,7 +344,7 @@ The code is released under the [MIT License](LICENSE).
 
 **Asculți. Bifezi. Scorul e al tău.**
 
-Lada cu discografii e trackerul tău pentru hip-hop, rap și trap: 94 de artiști, 1.500 de proiecte, peste 23.000 de piese. La început alegi artiștii pe care îi știi, iar albumele ascultate cad direct în ladă. Dai inimă pieselor pe care le păstrezi și scorul se calculează singur. Nu știi ce să asculți? Spui cât timp ai și primești ceva care încape. Mai ai statistici, tier list, comparații, dueluri de albume și blind test.
+Lada cu discografii e trackerul tău pentru hip-hop, rap și trap: 94 de artiști, 1.500 de proiecte, peste 23.000 de piese. La început alegi artiștii pe care îi știi, iar albumele ascultate cad direct în ladă, fără cont. Dai inimă pieselor pe care le păstrezi și scorul se calculează singur. Nu știi ce să asculți? Spui cât timp ai și primești ceva care încape. Mai ai statistici, tier list, comparații și dueluri de albume.
 
 Nu există note publice sau review-uri, deci nimeni nu te influențează și nimeni nu te judecă. Ce arăți altora alegi tu. Un proiect făcut în România de [Luca Zima](https://zimaluca.ro/).
 

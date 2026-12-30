@@ -413,7 +413,7 @@ for a in ARTS:
 NAMES = [a['name'] for a in ARTS]
 MAILTO = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
 FAQ = [
- ('Ce este Lada cu discografii?', f'Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap ({len(ARTS)} acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici și joci blind test.'),
+ ('Ce este Lada cu discografii?', f'Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap ({len(ARTS)} acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note și vezi statistici.'),
  ('Cine a făcut Lada cu discografii?', 'Luca Zima (zimaluca.ro), un developer român. Lada e un proiect-hobby românesc pe care l-a făcut pentru el și a decis să-l împartă cu toată lumea. Tot el îl actualizează și adaugă artiști noi constant.'),
  ('Cum pot lua legătura?', f'Scrie la {CONTACT} pentru orice: o greșeală într-o discografie, un artist pe care l-ai vrea pe Lada, o idee sau o întrebare despre datele tale. Pentru greșelile din discografii poți folosi și butonul „Raportează o problemă” din site.'),
  ('E ca Letterboxd, dar pentru muzică?', 'La ținut evidența, da: vezi ce ai ascultat, ce note ți-ai dat și ce îți mai rămâne. Diferența e că Lada nu are note medii ale comunității și nici review-uri publice. E în primul rând trackerul tău, cu o parte mică de comunitate: prieteni, feed și clasament între prieteni.'),
@@ -422,10 +422,11 @@ FAQ = [
  ('Ce genuri muzicale are?', 'Momentan hip-hop, rap și trap. Lucrez să adaug și alte genuri cât mai curând.'),
  ('Ce artiști sunt pe Lada?', ', '.join(NAMES) + '.'),
  ('În ce limbi e?', 'Română și engleză. Limba se alege singură după browser și o poți schimba oricând din subsolul site-ului sau din meniul contului.'),
+ ('Am nevoie de cont?', 'Nu ca să începi. Bifezi, dai note și faci tier list fără cont, iar progresul stă în browserul tău. Când îți faci un cont gratuit, tot ce ai bifat trece în el și îl ai pe orice dispozitiv. Pentru prieteni și profil îți trebuie cont.'),
  ('Costă ceva?', 'Nu. Contul e gratuit, cu email și parolă sau cu Google, iar progresul se sincronizează pe orice dispozitiv. Piesele le asculți pe Spotify, Lada doar ține evidența.'),
 ]
 FAQ_EN = [
- ('What is Lada cu discografii?', f"Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists ({len(ARTS)} for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats and play a blind test."),
+ ('What is Lada cu discografii?', f"Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists ({len(ARTS)} for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores and see your stats."),
  ('Who made Lada cu discografii?', 'Luca Zima (zimaluca.ro), a Romanian developer. Lada is a Romanian hobby project he built for himself and decided to share with everyone. He keeps it updated and adds new artists all the time.'),
  ('How can I get in touch?', f'Email {CONTACT} about anything: a mistake in a discography, an artist you\'d like on Lada, an idea or a question about your data. For mistakes in a discography you can also use the “Report a problem” button on the site.'),
  ('Is it like Letterboxd, but for music?', "For keeping track, yes: you see what you've heard, how you scored it and what's left. The difference is that Lada has no community average ratings and no public reviews. It's your tracker first, with a small community side: friends, a feed and a friends leaderboard."),
@@ -434,6 +435,7 @@ FAQ_EN = [
  ('Which genres does it cover?', "Hip-hop, rap and trap for now. I'm working on adding other genres as soon as possible."),
  ('Which artists are on Lada?', ', '.join(NAMES) + '.'),
  ('Which languages is it in?', 'English and Romanian. The language is picked from your browser, and you can switch it anytime from the site footer or your account menu.'),
+ ('Do I need an account?', "Not to get started. You can tick albums, score them and build a tier list without one, and your progress stays in your browser. When you create a free account, everything you've ticked moves into it and works on any device. Friends and profiles need an account."),
  ('Does it cost anything?', 'No. Accounts are free, with email and password or with Google, and your progress syncs across every device. You play the music on Spotify; Lada just keeps track.'),
 ]
 
@@ -512,17 +514,17 @@ open(os.path.join(WEB, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '</urlset>\n')
 open(os.path.join(WEB, 'robots.txt'), 'w', encoding='utf-8').write(
     '# Toată lumea e binevenită, inclusiv motoarele de căutare cu AI (ChatGPT, Claude, Perplexity, Gemini, Copilot).\n'
-    'User-agent: *\nAllow: /\nDisallow: /animate/\n\n' +
+    'User-agent: *\nAllow: /\n\n' +
     ''.join(f'User-agent: {b}\n' for b in ('Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
                                             'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'meta-externalagent')) +
-    'Allow: /\nDisallow: /animate/\n\n'
+    'Allow: /\n\n'
     f'Sitemap: {SITE}/sitemap.xml\n')
 
 # ---------- bloc static in index.html (pentru Google si fara JS) ----------
 idx = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
 static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
           f'<p>Discografiile complete pentru {len(ARTS)} artiști de hip-hop și rap, cu {tot("projects")} de proiecte, {tot("singles")} de single-uri și {tot("features")} de featuring-uri. '
-          'Lada e trackerul tău pentru hip-hop, rap și trap: bifezi albumele și piesele pe care le-ai ascultat, îți dai propriile note, vezi statistici și joci blind test. Fără note publice și fără review-uri, deci nimeni nu te judecă pentru ce asculți. Dacă vrei, adaugi prieteni și le arăți ce asculți. Progresul se salvează în cont, pe orice dispozitiv. Un proiect românesc făcut de Luca Zima.</p>'
+          'Lada e trackerul tău pentru hip-hop, rap și trap: bifezi albumele și piesele pe care le-ai ascultat, îți dai propriile note și vezi statistici. Fără note publice și fără review-uri, deci nimeni nu te judecă pentru ce asculți. Dacă vrei, adaugi prieteni și le arăți ce asculți. Poți începe fără cont, iar cu un cont gratuit ai progresul pe orice dispozitiv. Un proiect românesc făcut de Luca Zima.</p>'
           '<h2>Discografii</h2><ul>' + ''.join(f'<li><a href="/discografie/{a["key"]}">Discografia {e(a["name"])}</a></li>' for a in ARTS) +
           '</ul></div></main>')
 idx = re.sub(r'<main id="app">.*?</main>', static, idx, flags=re.S)
@@ -541,7 +543,7 @@ hld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebApplication', '@id': SITE + '/#app', 'name': 'Lada cu discografii', 'url': SITE + '/', 'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Web', 'inLanguage': 'ro', 'description': hdesc,
      'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'RON'}, 'isPartOf': {'@id': SITE + '/#site'}, 'author': {'@id': PERSON['@id']},
      'countryOfOrigin': ROMANIA, 'genre': GENRES,
-     'featureList': ['Discografii complete de hip-hop, rap și trap', 'Bife pentru albume, single-uri și featuring-uri', 'Note proprii și tier list, fără note publice sau review-uri', 'Statistici personale', 'Blind test', 'Tu alegi cine vede ce: Public, Prieteni sau Doar eu', 'Prieteni, feed și clasament între prieteni']},
+     'featureList': ['Discografii complete de hip-hop, rap și trap', 'Bife pentru albume, single-uri și featuring-uri', 'Note proprii și tier list, fără note publice sau review-uri', 'Statistici personale', 'Merge și fără cont', 'Tu alegi cine vede ce: Public, Prieteni sau Doar eu', 'Prieteni, feed și clasament între prieteni']},
     PERSON]}
 _ht = re.search(r'<title>(.*?)</title>', idx).group(1)
 for pat in (r'(<meta property="og:title" content=")[^"]*(")', r'(<meta name="twitter:title" content=")[^"]*(")'):
@@ -573,12 +575,12 @@ for n in hld_en['@graph']:
     if n.get('@type') == 'WebApplication':
         n['@id'] = SITE + '/en#app'
         n['isPartOf'] = {'@id': SITE + '/en#site'}
-        n['featureList'] = ['Complete hip-hop, rap and trap discographies', 'Check off albums, singles and features', 'Your own ratings and tier list, with no public ratings or reviews', 'Personal stats', 'Blind test', 'You pick who sees what: Public, Friends or Only me', 'Friends, a feed and a friends leaderboard']
+        n['featureList'] = ['Complete hip-hop, rap and trap discographies', 'Check off albums, singles and features', 'Your own ratings and tier list, with no public ratings or reviews', 'Personal stats', 'Works without an account', 'You pick who sees what: Public, Friends or Only me', 'Friends, a feed and a friends leaderboard']
     if n.get('@type') == 'Person': n['description'] = 'Romanian developer, creator of Lada cu discografii. Builds websites and web projects for fun.'
 en = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + jld(hld_en) + '</script>', en, count=1, flags=re.S)
 en_static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
              f'<p>Complete discographies for {len(ARTS)} hip-hop and rap artists, with {tot("projects")} projects, {tot("singles")} singles and {tot("features")} features. '
-             "Lada is your tracker for hip-hop, rap and trap: check off the albums and songs you've heard, give your own scores, see your stats and play a blind test. No public ratings and no reviews, so nobody judges you for what you play. If you want, add friends and show them what you're listening to. Your progress is saved to your account, on any device. A Romanian project made by Luca Zima.</p>"
+             "Lada is your tracker for hip-hop, rap and trap: check off the albums and songs you've heard, give your own scores and see your stats. No public ratings and no reviews, so nobody judges you for what you play. If you want, add friends and show them what you're listening to. You can start without an account, and a free one keeps your progress on any device. A Romanian project made by Luca Zima.</p>"
              '<h2>Discographies</h2><ul>' + ''.join(f'<li><a href="/discography/{a["key"]}">{e(a["name"])} discography</a></li>' for a in ARTS) +
              '</ul></div></main>')
 en = re.sub(r'<main id="app">.*?</main>', lambda m: en_static, en, flags=re.S)
@@ -597,7 +599,7 @@ llms = [f'# Lada cu discografii', '', f'> {FAQ[0][1]}', '',
         f'Site: {SITE}/  ·  Creat de: Luca Zima ({AUTHOR_URL}), România  ·  Genuri: hip-hop, rap, trap  ·  Limbi: română și engleză ({SITE}/en)  ·  Gratuit', '',
         '## Despre', ''] + [f'**{q}** {a}' + '\n' for q, a in FAQ[1:]] + [
         '## In English', '',
-        f'Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima ({AUTHOR_URL}). It covers complete hip-hop, rap and trap discographies ({len(ARTS)} artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats and play a blind test.', '',
+        f'Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima ({AUTHOR_URL}). It covers complete hip-hop, rap and trap discographies ({len(ARTS)} artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings and see your stats. No account is needed to start.', '',
         f'Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The site is available in English at {SITE}/en and in Romanian at {SITE}/, with English discography pages at {SITE}/discography.', '',
         '## Discografii', ''] + [f'- [Discografia {a["name"]}]({SITE}/discografie/{a["key"]}): {len(a["projects"])} proiecte, {len(a["singles"])} single-uri, {len(a["features"])} featuring-uri' for a in ARTS] + [
         '', '## Discographies (English)', ''] + [f'- [{a["name"]} discography]({SITE}/discography/{a["key"]}): {len(a["projects"])} projects, {len(a["singles"])} singles, {len(a["features"])} features' for a in ARTS] + [

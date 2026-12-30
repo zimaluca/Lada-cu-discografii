@@ -1,6 +1,6 @@
 # Lada cu discografii
 
-> Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (94 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici și joci blind test.
+> Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (94 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note și vezi statistici.
 
 Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.ro/), România  ·  Genuri: hip-hop, rap, trap  ·  Limbi: română și engleză (https://ladacudiscografii.com/en)  ·  Gratuit
 
@@ -22,11 +22,13 @@ Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.
 
 **În ce limbi e?** Română și engleză. Limba se alege singură după browser și o poți schimba oricând din subsolul site-ului sau din meniul contului.
 
+**Am nevoie de cont?** Nu ca să începi. Bifezi, dai note și faci tier list fără cont, iar progresul stă în browserul tău. Când îți faci un cont gratuit, tot ce ai bifat trece în el și îl ai pe orice dispozitiv. Pentru prieteni și profil îți trebuie cont.
+
 **Costă ceva?** Nu. Contul e gratuit, cu email și parolă sau cu Google, iar progresul se sincronizează pe orice dispozitiv. Piesele le asculți pe Spotify, Lada doar ține evidența.
 
 ## In English
 
-Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (94 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats and play a blind test.
+Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (94 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings and see your stats. No account is needed to start.
 
 Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The site is available in English at https://ladacudiscografii.com/en and in Romanian at https://ladacudiscografii.com/, with English discography pages at https://ladacudiscografii.com/discography.
 
