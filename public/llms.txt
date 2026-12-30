@@ -49,7 +49,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Discografia Lil Baby](https://ladacudiscografii.com/discografie/lil-baby): 15 proiecte, 41 single-uri, 57 featuring-uri
 - [Discografia Lil Uzi Vert](https://ladacudiscografii.com/discografie/lil-uzi-vert): 18 proiecte, 27 single-uri, 23 featuring-uri
 - [Discografia A$AP Rocky](https://ladacudiscografii.com/discografie/asap-rocky): 5 proiecte, 33 single-uri, 16 featuring-uri
-- [Discografia Playboi Carti](https://ladacudiscografii.com/discografie/playboi-carti): 6 proiecte, 3 single-uri, 7 featuring-uri
+- [Discografia Playboi Carti](https://ladacudiscografii.com/discografie/playboi-carti): 6 proiecte, 7 single-uri, 82 featuring-uri
 - [Discografia Young Thug](https://ladacudiscografii.com/discografie/young-thug): 34 proiecte, 33 single-uri, 77 featuring-uri
 - [Discografia Gunna](https://ladacudiscografii.com/discografie/gunna): 15 proiecte, 29 single-uri, 47 featuring-uri
 - [Discografia Kendrick Lamar](https://ladacudiscografii.com/discografie/kendrick-lamar): 10 proiecte, 13 single-uri, 6 featuring-uri
@@ -146,7 +146,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Lil Baby discography](https://ladacudiscografii.com/discography/lil-baby): 15 projects, 41 singles, 57 features
 - [Lil Uzi Vert discography](https://ladacudiscografii.com/discography/lil-uzi-vert): 18 projects, 27 singles, 23 features
 - [A$AP Rocky discography](https://ladacudiscografii.com/discography/asap-rocky): 5 projects, 33 singles, 16 features
-- [Playboi Carti discography](https://ladacudiscografii.com/discography/playboi-carti): 6 projects, 3 singles, 7 features
+- [Playboi Carti discography](https://ladacudiscografii.com/discography/playboi-carti): 6 projects, 7 singles, 82 features
 - [Young Thug discography](https://ladacudiscografii.com/discography/young-thug): 34 projects, 33 singles, 77 features
 - [Gunna discography](https://ladacudiscografii.com/discography/gunna): 15 projects, 29 singles, 47 features
 - [Kendrick Lamar discography](https://ladacudiscografii.com/discography/kendrick-lamar): 10 projects, 13 singles, 6 features

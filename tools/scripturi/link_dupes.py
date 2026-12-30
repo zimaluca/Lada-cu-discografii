@@ -18,6 +18,13 @@ def uni(a,b):
     ra,rb=find(a),find(b)
     if ra!=rb: par[rb]=ra  # primul ramane canonic
 order=[]; info={}
+# bifele userilor stau pe id-ul canonic, deci el nu are voie sa se schimbe cand apare o piesa noua la alt artist
+canonice={p['g'] for a in d['artists'] for p in a['projects']+a['singles']+a['features'] if p.get('g')}
+try:
+    import subprocess
+    r=subprocess.run(['git','show','HEAD:tools/date/lada.json'],cwd=os.path.dirname(os.path.abspath(date_lada.MASTER)),capture_output=True)
+    vechi={p['id'] for a in json.loads(r.stdout)['artists'] for p in a['projects']+a['singles']+a['features'] if 'id' in p}
+except Exception: vechi=set()
 for a in d['artists']:
     for p in a['projects']+a['singles']+a['features']:
         p.pop('g',None)
@@ -55,8 +62,9 @@ for i in order: groups[find(i)].append(i)
 n=0
 for root,L in groups.items():
     if len(L)<2: continue
-    canon=L[0]
-    for x in L[1:]: info[x][3]['g']=canon; n+=1
+    canon=next((x for x in L if x in canonice),None) or next((x for x in L if x in vechi),L[0])
+    for x in L:
+        if x!=canon: info[x][3]['g']=canon; n+=1
     if '-v' in sys.argv: print([f"{info[x][0]}:{info[x][3]['t']}" for x in L])
 date_lada.save(d)
 print('legate',n,'grupuri',sum(1 for L in groups.values() if len(L)>1))
