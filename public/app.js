@@ -602,7 +602,9 @@ function renderHome() {
   const dk = p => p.d || (p.y + '-01-01');
   const newest = uq(L.artists.flatMap(a => a.projects)).filter(p => p.y && !p.nosp).sort((x, y) => dk(y).localeCompare(dk(x))).slice(0, 16);
   const recent = Object.entries(S.checks).filter(([id, c]) => c.done && ITEM[id] && ITEM[id].kind === 'p').sort((x, y) => (y[1].ts || 0) - (x[1].ts || 0) || (y[1].date || '').localeCompare(x[1].date || '')).slice(0, 14).map(([id]) => ITEM[id]);
-  app.innerHTML = `${temaBand()}${guestBand()}${startBand()}
+  const nou = !nrDone(S) && (USER ? !!PROF && lastPull > 0 : oaspete()), tel = innerWidth <= 760; // n-a bifat încă nimic: îi spun ce e Lada, fără cifre pe zero
+  const cap = nou ? `${tel ? '' : temaBand()}${heroNou(g)}${tel ? temaBand() : ''}
+  ${pickSection()}` : `${temaBand()}${guestBand()}${startBand()}
   <section class="hero">
     <div><h1>Lada cu<br><em>discografii</em></h1>
       <p>${_t('Tot ce au scos cei {n} artiști din ladă: albume, EP-uri, single-uri și featuring-uri, cu coperți, preview-uri și scorurile tale.', { n: L.artists.length })}</p>
@@ -615,7 +617,8 @@ function renderHome() {
     <div class="kpi"><b>${Math.round(g.min / 60)} h</b><span>${_t('de muzică ascultată (proiecte)')}</span></div>
     <div class="kpi"><b>${Math.round(g.leftMin / 60)} h</b><span>${_t('îți mai rămân de ascultat')}</span></div>
   </div>
-  ${pickSection()}
+  ${pickSection()}`;
+  app.innerHTML = cap + `
   <div id="homefr"></div>
   <div id="hometop"></div>
   <h2 class="sec">${_t('Cele mai noi lansări')} <small class="sb">${_t('din toți cei {n} artiști', { n: L.artists.length })}</small></h2><div class="strip">${newest.map(it => card(it, { who: 1, meta: it.d ? fmtDate(it.d) : String(it.y) })).join('')}</div>
@@ -1990,11 +1993,22 @@ function guestDecor(pg) {
   else if (pg === 'vs') app.insertAdjacentHTML('afterbegin', `<div class="gnote"><span>${_t('Bifează câteva albume și comparația arată și scorurile tale. Nu-ți trebuie cont.')}</span><a class="btn sm pri" href="#/start">${_t('Umple lada')}</a></div>`);
 }
 const LADAM = '<span class="stl" aria-hidden="true"><i></i><i></i><i></i><b>LADA</b></span>';
-function guestBand() {
-  if (!oaspete()) return ''; const n = gStats().pd, are = nrDone(S);
-  try { if (are ? are < +(localStorage.getItem('lada-gband-s') || 0) + 10 && localStorage.getItem('lada-gband-s') : localStorage.getItem('lada-gband-x')) return ''; } catch (e) {} // închisă: revine abia după încă 10 bife
-  return `<div class="gband stband">${LADAM}<div class="gbt"><b>${are ? n ? _n(n, 'Ai un album în ladă', 'Ai {n} albume în ladă', 'Ai {n} de albume în ladă') : _t('Lada ta a prins viață') : _t('Bun venit în Ladă!')}</b><span>${are ? _t('Lada ta stă doar în browserul ăsta. Cu un cont gratuit nu se pierde și o ai pe orice dispozitiv.') : _t('Alegi artiștii pe care îi știi, spui ce ai ascultat și ți-ai umplut lada. Durează cam un minut și nu-ți trebuie cont.')}</span></div>
-    <div class="gbb">${are ? `<button class="btn pri" data-act="join">${_t('Salvează-ți lada')}</button>` : `<a class="btn pri" href="#/start">${_t('Umple lada')}</a>`}<button class="btn ghost" data-act="login">${_t('Am deja cont')}</button></div>
+// primul ecran pentru cine n-a bifat încă nimic: ce face Lada, fără note publice, și lada cu câteva albume știute de toată lumea
+const HLADA = ['eminem-p-album-the-eminem-show-2002', 'drake-p-album-take-care-2011', 'travis-scott-p-album-astroworld-2018', 'kendrick-lamar-p-album-damn-2017', 'kanye-west-p-album-graduation-2007'];
+function heroNou(g) {
+  const l = HLADA.map(id => ITEM[id]).filter(p => p && p.art), nr = L.artists.length;
+  return `<section class="hero nou"><div><div class="kick">${_t('Trackerul tău personal de discografii rap')}</div><h1>Lada cu<br><em>discografii</em></h1>
+      <p>${_t('Bifezi ce ai ascultat de la {n} de artiști, pui scorul tău și vezi ce îți mai rămâne. <b>Fără note publice și fără review-uri</b>, deci nu te influențează nimeni.', { n: nr })}</p>
+      <div class="cta"><a class="btn pri" href="#/start">${_t('Umple-ți lada')}</a><button class="btn" data-act="pick">${ic.play} ${_t('Alege-mi un album')}</button></div>
+      ${USER ? '' : `<p class="hmic">${_t('Gratuit, și nu-ți trebuie cont.')} <a href="#" data-act="login">${_t('Am deja cont')}</a></p>`}</div>
+    <a class="ring hl" href="#/start" aria-label="${_t('Umple-ți lada')}">${l.map((p, i) => { const k = i - (l.length - 1) / 2; return `<span class="hc" style="--u:${k * 17}deg;--i:${i};--z:${9 - Math.abs(k)}">${cover(p, 300).replace('loading="lazy" ', '')}</span>`; }).join('')}<span class="hf"><i></i><b>LADA</b></span></a></section>
+  <div class="kpis"><div class="kpi"><b>${nr}</b><span>${_t('artiști de hip-hop, rap și trap')}</span></div><div class="kpi"><b>${fmtN(g.p)}</b><span>${_t('albume, EP-uri, mixtape-uri')}</span></div><div class="kpi"><b>${fmtN(g.s + g.f)}</b><span>${_t('single-uri și featuring-uri')}</span></div><div class="kpi"><b>0</b><span>${_t('note publice, și așa rămâne')}</span></div></div>`;
+}
+function guestBand() { // a bifat ceva fără cont: îi spun unde stă lada și cum o păstrează
+  const n = gStats().pd, are = nrDone(S); if (!oaspete() || !are) return '';
+  try { const x = +localStorage.getItem('lada-gband-s') || 0; if (x && are < x + 10) return ''; } catch (e) {} // închisă: revine abia după încă 10 bife
+  return `<div class="gband stband">${LADAM}<div class="gbt"><b>${n ? _n(n, 'Ai un album în ladă', 'Ai {n} albume în ladă', 'Ai {n} de albume în ladă') : _t('Lada ta a prins viață')}</b><span>${_t('Lada ta stă doar în browserul ăsta. Cu un cont gratuit nu se pierde și o ai pe orice dispozitiv.')}</span></div>
+    <div class="gbb"><button class="btn pri" data-act="join">${_t('Salvează-ți lada')}</button><button class="btn ghost" data-act="login">${_t('Am deja cont')}</button></div>
     <button class="ib x" data-act="gbx" aria-label="${_t('Ascunde')}">${ic.x}</button></div>`;
 }
 function backSave() { try { localStorage.setItem('lada-back', JSON.stringify({ h: location.hash.startsWith('#/start') && nrDone(S) ? '#/' : location.hash, t: Date.now() })); } catch (e) {} }
@@ -2486,11 +2500,11 @@ async function renderProfile(uname) {
       ${INSIGNE ? `<div class="kpi"><b>${R.got.length}<small>/${R.bl.length}</small></b><span>${_t('insigne')}</span></div>` : `<div class="kpi"><b>${g.tot ? Math.round(g.kept / g.tot * 100) + '%' : '—'}</b><span>${_t('piese păstrate în medie')}</span></div>`}</div>`;
     if (INSIGNE && R.vit.list.length) body += `<div class="pvit"><div class="pvh"><h2 class="sec">${_t('Vitrina')}</h2>${mine ? `<button class="btn sm ghost" data-pa="pins">${R.vit.auto ? _t('📌 Alege ce arăți') : _t('📌 Schimbă')}</button>` : ''}</div>
       <div class="pvg">${R.vit.list.map(b => `<div class="pvb t${b.tier || 1}" style="--c:${b.c || pc}">${medal(b, true, 'xl')}<b>${esc(b.t)}</b><span>${esc(b.d)}</span><em>${BTIER[b.tier || 1]}</em></div>`).join('')}</div></div>`;
-    if (R.recent.length && (mine || can.activity)) body += `<h2 class="sec">${_t('Ascultate recent')}</h2><div class="prec">${R.recent.map(it => `<a class="prc" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 200)}</span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span></a>`).join('')}</div>`;
+    if (R.recent.length && (mine || can.activity)) body += `<h2 class="sec">${_t('Ascultate recent')}</h2><div class="prec" id="prec">${R.recent.map(it => `<a class="prc" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 200)}</span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span></a>`).join('')}</div>`;
     if (R.tiers) body += `<h2 class="sec">Tier list</h2>${R.tiers.some(x => x[2].length) ? `<div class="ptiers">${R.tiers.map(([t, c, L2]) => `<div class="ptr" style="--tc:${c}"><b>${t}</b><div>${L2.map(it => `<a href="#/al/${esc(it.id)}" title="${esc(it.t)} · ${esc(A[it.a].name)}">${cover(it, 120)}</a>`).join('') || '<em>—</em>'}</div></div>`).join('')}</div>` : `<p class="d">${_t('Încă nimic în tier list.')}</p>`}`;
     else body += lockCard(_t('Tier list-ul și scorurile'), P, can.tiers, true);
     if (R.notes.length) body += `<h2 class="sec">${_t('Note')}</h2><div class="pnotes">${R.notes.map(([it, c]) => `<a class="pnote" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 120)}</span><span><b>${esc(it.t)}</b><small>${esc(A[it.a].name)}</small><q>${esc(c.note)}</q></span></a>`).join('')}</div>`;
-    if (R.got.length) {
+    if (INSIGNE && R.got.length) {
       const byT = [4, 3, 2, 1].map(t => [t, R.got.filter(b => (b.tier || 1) === t)]).filter(x => x[1].length);
       body += `<h2 class="sec">${_t('Insigne')} <small>${_t('{a} din {b}', { a: R.got.length, b: R.bl.length })}</small></h2><div class="pcol2">${byT.map(([t, L2]) => `<div class="pct t${t}"><h4><i></i>${BTIER[t]} <small>${L2.length}</small></h4><div class="pcm">${L2.map((b, i) => `<span class="pcb ${i >= 10 ? 'x' : ''}" title="${esc(b.d)}">${medal(b, true)}<b>${esc(b.t)}</b></span>`).join('')}${L2.length > 10 ? `<button class="pcmore" data-pa="bmore">+${L2.length - 10}</button>` : ''}</div></div>`).join('')}</div>`;
     }
@@ -2513,6 +2527,7 @@ async function renderProfile(uname) {
     ${mine ? `<div class="pmine">${_t('Tu vezi tot. Ceilalți văd:')} ${PRIV.map(([k, t]) => `<span>${_t(({ progress: 'Progres', tiers: 'Tier', activity: 'Activitate', notes: 'Notele', insta: 'Instagram' })[k] || k)}: <b>${PLV.find(x => x[0] === ((P.privacy || PDEF)[k] || PDEF[k]))[1]}</b></span>`).join('')} <a href="#" data-pa="edit">${_t('schimbă')}</a></div>` : ''}
     ${!USER ? `<div class="pcta"><span>${_t('Și tu poți avea lada ta: bifezi albume, faci tier list, vezi statistici.')}</span><button class="btn pri sm" data-pa="join">${_t('Fă-ți cont gratuit')}</button></div>` : ''}
     ${body}</section>`;
+  randPlin($('#prec'));
   app.onclick = async e => {
     if (!location.hash.startsWith('#/u/')) return;
     const fb = e.target.closest('[data-fa]');
@@ -2540,6 +2555,11 @@ async function renderProfile(uname) {
   };
 }
 renderProfile.t = 0;
+// „Ascultate recent”: pe ecran mare un singur rând, pe telefon doar rânduri pline, oricâte coloane încap
+function randPlin(g) {
+  if (!g) return; const f = () => { const c = getComputedStyle(g).gridTemplateColumns.split(' ').length, n = g.children.length, k = innerWidth > 760 ? c : n > c ? n - n % c : n; [...g.children].forEach((e, i) => { e.hidden = i >= k; }); };
+  f(); new ResizeObserver(f).observe(g);
+}
 function openPins(P) { // alege până la 3 insigne pentru vitrină (se salvează în progres, la meta.pins)
   const bl = badgeList(), unl = S.unl || {}, got = bl.filter(b => unl[b.id] || b.cur >= b.max);
   let sel = (vitrina(bl, unl, (S.meta || {}).pins).auto ? [] : (S.meta.pins || []).filter(id => got.some(b => b.id === id)));
@@ -2606,7 +2626,7 @@ function frRow(f, btns = true) {
   return `<div class="frw"><a href="#/u/${esc(f.username)}" class="frp">${avHtml(f.name, f.avatar, '', '', f.username)}<span><b><span class="nm">${esc(f.name)}</span>${f.verified ? VCHK : ''}</b><small>@${esc(f.username)}</small>${tg ? `<span class="frt">${tg}</span>` : ''}</span></a>${btns ? `<div class="frb">${frBtns(f.rel, f.id, f.username)}</div>` : ''}</div>`;
 }
 async function renderFriends() {
-  feedN = 5;
+  feedN = 5; lbTot = false;
   if (!USER) { app.innerHTML = `<section class="frs"><h1 class="pgt">${_t('Prieteni')}</h1><div class="pempty"><b>${_t('Prietenii tăi, într-un singur loc')}</b><p>${_t('Vezi ce ascultă prietenii, ce au bifat săptămâna asta și cum stați în clasament. Nimic nu e public dacă nu vrei tu. Ai nevoie de un cont ca să începi.')}</p><div class="cta"><button class="btn pri" data-act="join">${_t('Fă-mi cont')}</button><button class="btn" data-act="login">${_t('Am deja cont')}</button></div></div></section>`; return; }
   const head = `<section class="frs"><h1 class="pgt">${_t('Prieteni')}</h1>`;
   if (!PROF) { app.innerHTML = head + `<div class="pempty"><b>${_t('Întâi profilul')}</b><p>${_t('Ca să-ți găsească prietenii, ai nevoie de un username.')}</p><button class="btn pri" data-act="editprof">${_t('Fă-ți profilul')}</button></div></section>`; return; }
@@ -2641,7 +2661,8 @@ async function renderFriends() {
   draw();
   app.onclick = async e => {
     if (!location.hash.startsWith('#/prieteni')) return;
-    if (e.target.closest('[data-fmore]')) { feedN = Math.min(20, feedN + 5); $('#fdx').innerHTML = feedHtml(); return; }
+    if (e.target.closest('[data-fmore]')) return feedMai();
+    if (e.target.closest('[data-lbt]')) { lbTot = !lbTot; return lbGo(); }
     const b = e.target.closest('[data-fa]'); if (!b) return; e.preventDefault();
     if (b.dataset.fa === 'copy') { try { await navigator.clipboard.writeText(profLink(PROF.username)); toast(_t('Link copiat')); } catch (err) { prompt(_t('Copiază link-ul:'), profLink(PROF.username)); } return; }
     b.disabled = true;
@@ -2658,8 +2679,14 @@ function feedHtml() {
   return FR.some(f => f.rel === 'friends') ? `<p class="d">${_t('Prietenii tăi n-au bifat nimic de curând (sau își țin activitatea privată).')}</p>` : `<p class="d">${_t('Aici apare ce ascultă prietenii tăi. Adaugă câțiva mai jos.')}</p>`;
 }
 
+// cele noi intră pe rând sub cele de acum, iar lista crește lin
+function feedMai() {
+  const B = $('#fdx'), n0 = $$('.fev', B).length; feedN = Math.min(20, feedN + 5);
+  mareste(B, () => { const t = document.createElement('div'); t.innerHTML = feedHtml(); const b = $('.fmore', B); if (b) b.remove(); [...t.children].slice(n0).forEach((e, i) => { B.append(e); if (!LIN.matches) e.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 60 + i * 60, easing: ARCJ, fill: 'backwards' }); }); }, 560);
+}
+
 /* ---------- feed și clasament (faza 3–4) ---------- */
-let FEED = null, feedT = 0, lbPer = 'month', lbMet = 'p';
+let FEED = null, feedT = 0, lbPer = 'month', lbMet = 'p', lbTot = false;
 // datele vin din conturile altora: numerele rămân numere, orice altceva (text, HTML) se aruncă
 function cleanFeed(p) {
   const nr = x => typeof x === 'number' && isFinite(x) ? x : null, max = Date.now() + 864e5, checks = {};
@@ -2718,19 +2745,48 @@ function lbRows() {
     return { p, v: lbMet === 'p' ? n : Math.round(min / 6) / 10, n, min };
   }).sort((x, y) => y.v - x.v || y.n - x.n);
 }
+const LBN = 5, lbNr = v => lbMet === 'p' ? String(v) : v.toFixed(1).replace(/\.0$/, '') + ' h';
+// primii 5 cu ceva bifat, plus tu, dacă ești mai jos; restul se văd la „Arată toți”
+function lbVede() {
+  const R = lbRows().map((r, i) => ({ ...r, i })).filter(r => r.v || r.p.me), alt = R.some(r => !r.p.me);
+  return { R, alt, V: lbTot ? R : R.filter((r, k) => k < LBN || r.p.me), mx: Math.max(1, ...R.map(r => r.v)) };
+}
+const lbRand = r => `<a class="lbr" data-u="${esc(r.p.username)}" href="#/u/${esc(r.p.username)}"><span class="lbn"></span>${avHtml(r.p.name, r.p.avatar, '', '', r.p.username)}<b>${esc(r.p.me ? _t('Tu') : r.p.name)}</b><span class="bar"><i style="width:0"></i></span><em></em></a>`;
+function lbPune(e, r, mx) { $('.lbn', e).textContent = ['🥇', '🥈', '🥉'][r.i] || r.i + 1; $('.bar i', e).style.width = r.v / mx * 100 + '%'; $('em', e).textContent = lbNr(r.v); e.classList.toggle('mine', !!r.p.me); e.classList.toggle('sar', !lbTot && r.i >= LBN) }
 function lbHtml() {
-  const R = lbRows(), mx = Math.max(1, ...R.map(r => r.v));
   return `<div class="lbh"><div class="seg" data-lbp>${[['month', _t('Luna asta')], ['all', _t('Total')]].map(([v, l]) => `<button data-v="${v}" class="${lbPer === v ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="seg" data-lbm>${[['p', _t('Proiecte')], ['h', _t('Ore')]].map(([v, l]) => `<button data-v="${v}" class="${lbMet === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
-    ${R.length > 1 ? `<div class="lb">${R.map((r, i) => `<a class="lbr ${r.p.me ? 'mine' : ''}" href="#/u/${esc(r.p.username)}"><span class="lbn">${['🥇', '🥈', '🥉'][i] || i + 1}</span>${avHtml(r.p.name, r.p.avatar, '', '', r.p.username)}<b>${esc(r.p.me ? _t('Tu') : r.p.name)}</b><span class="bar"><i style="width:${r.v / mx * 100}%"></i></span><em>${lbMet === 'p' ? r.v : r.v + ' h'}</em></a>`).join('')}</div>`
-    : `<p class="d">${_t('Clasamentul apare când ai prieteni care își arată progresul.')}</p>`}`;
+    <div class="seg" data-lbm>${[['p', _t('Proiecte')], ['h', _t('Ore')]].map(([v, l]) => `<button data-v="${v}" class="${lbMet === v ? 'on' : ''}">${l}</button>`).join('')}</div></div><div id="lbC">${lbCorp()}</div>`;
+}
+function lbCorp() {
+  if (feedPeople().filter(p => p.prog).length < 2) return `<p class="d">${_t('Clasamentul apare când ai prieteni care își arată progresul.')}</p>`;
+  const { R, alt, V, mx } = lbVede(); if (!alt && !R.some(r => r.v)) return `<p class="d">${_t('Nimeni n-a bifat încă nimic aici.')}</p>`;
+  const t = document.createElement('div'); t.innerHTML = `<div class="lb">${V.map(lbRand).join('')}</div>${R.length > V.length || lbTot && R.length > LBN ? `<button class="btn sm lbt" data-lbt aria-expanded="${lbTot}">${lbTot ? _t('Mai puțini') : _t('Arată toți ({n})', { n: R.length })}</button>` : ''}`;
+  $$('.lbr', t).forEach((e, i) => lbPune(e, V[i], mx)); return t.innerHTML;
+}
+// alt clasament: fiecare rând alunecă la locul lui nou, barele și cifrele curg, iar lista crește sau se strânge lin
+function lbGo() {
+  const C = $('#lbC'), B = C && $('.lb', C); if (!C) return; if (!B || LIN.matches) { mareste(C, () => { C.innerHTML = lbCorp(); }); return; }
+  const v = new Map($$('.lbr', B).map(e => [e.dataset.u, { e, y: e.offsetTop, w: $('.bar i', e).style.width, n: parseFloat($('em', e).textContent.replace(',', '.')) || 0 }]));
+  mareste(C, () => {
+    C.innerHTML = lbCorp(); const N = $('.lb', C); if (!N) return; let k = 0;
+    $$('.lbr', N).forEach(e => {
+      const o = v.get(e.dataset.u), y = e.offsetTop, i = $('.bar i', e), em = $('em', e), la = em.textContent;
+      if (o) { v.delete(e.dataset.u); const a = $('.avh', e), b = $('.avh', o.e); if (a && b) a.replaceWith(b); } // aceeași poză, ca să nu clipească
+      e.animate([o ? { transform: `translateY(${o.y - y}px)` } : { transform: 'translateY(22px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: o ? 0 : 90 + Math.min(k++, 14) * 45, easing: ARCJ, fill: 'backwards' });
+      if (o && Math.abs(o.y - y) > 1) { e.style.zIndex = o.y > y ? 3 : 1; e.style.position = 'relative'; }
+      i.animate([{ width: o ? o.w : '0%' }, { width: i.style.width }], { duration: 760, easing: ARCJ, fill: 'backwards' });
+      const de = o ? o.n : 0, spre = parseFloat(la) || 0, h = lbMet === 'h', t0 = performance.now(); if (de === spre) return;
+      const f = t => { if (!em.isConnected) return; const q = Math.min(1, Math.max(0, (t - t0) / 620)), x = de + (spre - de) * (1 - Math.pow(1 - q, 3)); em.textContent = q < 1 ? (h ? x.toFixed(1) + ' h' : String(Math.round(x))) : la; if (q < 1) requestAnimationFrame(f); }; f(t0); requestAnimationFrame(f);
+    });
+    v.forEach(({ e, y }) => { e.classList.add('pleaca'); e.style.top = y + 'px'; N.append(e); e.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.97)' }], { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = () => e.remove(); });
+  }, 620);
 }
 function bindLb(root) {
   if (root.dataset.lb) return; root.dataset.lb = 1;
   root.addEventListener('click', e => {
-    const b = e.target.closest('[data-lbp] button,[data-lbm] button'); if (!b) return;
+    const b = e.target.closest('[data-lbp] button,[data-lbm] button'); if (!b || b.classList.contains('on')) return;
     if (b.closest('[data-lbp]')) lbPer = b.dataset.v; else lbMet = b.dataset.v;
-    const box = $('#lbx', root); if (box) box.innerHTML = lbHtml();
+    $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); lbGo();
   });
 }
 async function homeFriends() { // secțiunea „Ce ascultă prietenii” de pe Acasă
@@ -3247,7 +3303,7 @@ document.addEventListener('click', e => {
       if (!LIN.matches) $$('.row', B).slice(n0, n0 + 16).forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 28, easing: ARCJ, fill: 'backwards' })); return; }
     if (k === 'lang') { e.preventDefault(); closeLayer(); return setLang(LANG === 'en' ? 'ro' : 'en'); }
     if (k === 'stx') { try { localStorage.setItem('lada-start-x', '1'); } catch (e2) {} const b = act.closest('.gband'); inaltime(b, { height: b.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0, paddingTop: 0, paddingBottom: 0, marginBottom: 0 }, 380, () => b.remove()); return; }
-    if (k === 'gbx') { const n = nrDone(S); try { n ? localStorage.setItem('lada-gband-s', n) : localStorage.setItem('lada-gband-x', '1'); } catch (e2) {} const b = act.closest('.gband'); if (b) b.remove(); return; }
+    if (k === 'gbx') { try { localStorage.setItem('lada-gband-s', nrDone(S)); } catch (e2) {} const b = act.closest('.gband'); if (b) b.remove(); return; }
     if (k === 'fblist') { closeLayer(); return openFeedbackList(); }
     if (k === 'recheck') { REMOVED.forEach(it => delete EN[it.id]); saveEN(); closeLayer(); toast(_t('Verific din nou…')); return location.reload(); }
     if (k === 'bstart') {

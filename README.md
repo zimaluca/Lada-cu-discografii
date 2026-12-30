@@ -6,8 +6,8 @@
 
 ### Hear it all. Keep score. Keep it yours.
 
-Your personal tracker for hip-hop, rap and trap discographies.<br>
-Think Letterboxd for music, minus the public ratings.
+Tick what you've heard from 94 hip-hop, rap and trap artists, give your own scores, see what's left.<br>
+No public ratings, no reviews, no account needed to start.
 
 [**Open Lada →**](https://ladacudiscografii.com/en) &nbsp;·&nbsp; [All discographies](https://ladacudiscografii.com/discography) &nbsp;·&nbsp; [Privacy](https://ladacudiscografii.com/confidentialitate) &nbsp;·&nbsp; [În română](#-pe-scurt-în-română)
 
@@ -337,6 +337,8 @@ Running them twice changes nothing.
 Made in Romania by [Luca Zima](https://zimaluca.ro/) as a personal, non-commercial project. Missing an artist? Spotted a wrong date? Tell me through "Report a problem" at the bottom of the site.
 
 Covers, previews and track names belong to the artists and their labels. They're shown only to describe each discography, and entries link to Spotify wherever the project is available. Lada is not affiliated with Spotify, Apple or any artist.
+
+This project was built with the help of Claude, Anthropic's AI.
 
 The code is released under the [MIT License](LICENSE).
 

@@ -265,7 +265,6 @@
  "Ca să-ți faci profilul, ai nevoie de un cont.": "You need an account to make your profile.",
  "Fă-mi cont": "Sign me up",
  "Intră": "Log in",
- "Bun venit în Ladă!": "Welcome to Lada!",
  "Am deja cont": "I have an account",
  "Închide": "Close",
  "Trackerul tău pentru discografiile a {n} artiști de hip-hop, rap și trap. Fără note publice și fără review-uri, deci nimeni nu te judecă pentru ce asculți. Progresul tău stă în cont, pe orice dispozitiv.": "Your tracker for the discographies of {n} hip-hop, rap and trap artists. No public ratings and no reviews, so nobody judges you for what you play. Your progress lives in your account, on any device.",
@@ -949,7 +948,6 @@
  "Salvează-ți lada": "Save your crate",
  "Șterge tot": "Delete all",
  "Bifează câteva albume și comparația arată și scorurile tale. Nu-ți trebuie cont.": "Tick a few albums and your own scores show up here too. No account needed.",
- "Alegi artiștii pe care îi știi, spui ce ai ascultat și ți-ai umplut lada. Durează cam un minut și nu-ți trebuie cont.": "Pick the artists you know, say what you've heard, and your crate is full. It takes about a minute and you don't need an account.",
  "Ce ai bifat până acum intră direct în contul tău.": "Everything you've ticked so far goes straight into your account.",
  "Ștergi TOT progresul din cont (bife, scoruri, tier list), pe toate dispozitivele? Nu se poate anula.": "Delete ALL progress from your account (ticks, scores, tier list), on every device? This can't be undone.",
  "Ștergi tot ce ai bifat în browserul ăsta? Nu se poate anula.": "Delete everything you've ticked in this browser? This can't be undone.",
@@ -963,5 +961,12 @@
  "Înainte să intri în cont, ai bifat aici {n} de titluri.": "Before you signed in, you ticked {n} titles here.",
  "Ai un album în ladă": "One album in your crate",
  "Ai {n} albume în ladă": "{n} albums in your crate",
- "Ai {n} de albume în ladă": "{n} albums in your crate"
+ "Ai {n} de albume în ladă": "{n} albums in your crate",
+ "Trackerul tău personal de discografii rap": "Your personal rap discography tracker",
+ "Bifezi ce ai ascultat de la {n} de artiști, pui scorul tău și vezi ce îți mai rămâne. <b>Fără note publice și fără review-uri</b>, deci nu te influențează nimeni.": "Tick what you've heard from {n} artists, give your own scores and see what's left. <b>No public ratings and no reviews</b>, so nobody tells you what to think.",
+ "Gratuit, și nu-ți trebuie cont.": "Free, and you don't need an account.",
+ "artiști de hip-hop, rap și trap": "hip-hop, rap and trap artists",
+ "note publice, și așa rămâne": "public ratings, and it stays that way",
+ "Nimeni n-a bifat încă nimic aici.": "Nobody has ticked anything here yet.",
+ "Mai puțini": "Show fewer"
 }
