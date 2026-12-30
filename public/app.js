@@ -39,6 +39,8 @@ let ALL = Object.values(ITEM);
 // colaborări: același album/piesă la mai mulți artiști are un singur progres (id-ul canonic)
 const ALIAS = Object.create(null);
 ALL.forEach(it => { if (it.g && ITEM[it.g]) ALIAS[it.id] = it.g; });
+// dubluri scoase din date: cine le bifase găsește bifa pe intrarea rămasă
+Object.assign(ALIAS, { 'future-p-other-ds2-deluxe-2015': 'future-p-album-ds2-2015', 'drake-p-ep-so-far-gone-2009': 'drake-p-mixtape-so-far-gone-2009', 'drake-s-100-gigs-2024': 'drake-p-ep-100-gigs-2024', 'future-s-hard-for-the-next-2021': 'future-f-hard-for-the-next-2021-moneybagg-yo', 'future-f-we-in-this-2012-dj-drama': 'future-f-we-in-this-bitch-2012-dj-drama' });
 const CK = id => ALIAS[id] || id;
 /* piesele și preview-urile stau în date/<artist>.<hash>.json și se încarcă doar când e nevoie */
 const TRK = {};
@@ -107,9 +109,12 @@ function curata(o) {
   for (const k in o.blind) if (typeof o.blind[k] !== 'number' || !isFinite(o.blind[k])) delete o.blind[k];
   if (!nr(o.resetAt, 4e12)) o.resetAt = 0;
 }
+// albume cărora le-am schimbat ordinea pieselor (ca pe Spotify): locul vechi → locul nou, ca inimile să rămână pe piesele lor; hv = deja mutat
+const MUT = { 'future-p-mixtape-monster-2014': { 1: 0, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 10, 8: 11 }, 'future-p-collab-56-nights-2015': { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 6, 9: 5 }, 'future-p-collab-beast-mode-2015': { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 8: 7 } };
 function norm(x) {
   const o = Object.assign(fresh(), x || {}); ['checks', 'tiers', 'tt', 'del', 'blind', 'meta', 'unl'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; });
   curata(o);
+  for (const id in MUT) { const c = o.checks[id]; if (c && !c.hv) { if (Array.isArray(c.hearts)) c.hearts = c.hearts.map(h => MUT[id][h]).filter(h => h != null); c.hv = 1; } }
   // mută progresul salvat pe id-ul vechi al unei colaborări pe id-ul comun (păstrează varianta mai nouă)
   for (const id in o.checks) { const k = CK(id); if (k === id) continue; const a = o.checks[id], b = o.checks[k]; if (!b || (a.ts || 0) > (b.ts || 0)) o.checks[k] = a; delete o.checks[id]; }
   for (const id in o.tiers) { const k = CK(id); if (k === id) continue; if (!o.tiers[k] || (o.tt[id] || 0) > (o.tt[k] || 0)) { o.tiers[k] = o.tiers[id]; if (o.tt[id]) o.tt[k] = o.tt[id]; } delete o.tiers[id]; }
@@ -277,7 +282,7 @@ applyEnrich();
 const st = id => S.checks[CK(id)] || {};
 const done = id => !!st(id).done;
 function setCheck(id, patch) {
-  const cur = { ...st(id), ...patch, ts: Date.now() };
+  const cur = { ...st(id), ...patch, ts: Date.now() }; if (MUT[id]) cur.hv = 1;
   if (!cur.done && cur.kept == null && !cur.note && !(cur.hearts || []).length) delete S.checks[CK(id)];
   else S.checks[CK(id)] = cur;
   save();

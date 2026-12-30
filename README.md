@@ -12,7 +12,7 @@ No public ratings, no reviews, no account needed to start.
 [**Open Lada →**](https://ladacudiscografii.com/en) &nbsp;·&nbsp; [All discographies](https://ladacudiscografii.com/discography) &nbsp;·&nbsp; [Privacy](https://ladacudiscografii.com/confidentialitate) &nbsp;·&nbsp; [În română](#-pe-scurt-în-română)
 
 ![Artists](https://img.shields.io/badge/artists-94-5fd4ff?style=flat-square)
-![Projects](https://img.shields.io/badge/projects-1%2C500-a47bff?style=flat-square)
+![Projects](https://img.shields.io/badge/projects-1%2C490%2B-a47bff?style=flat-square)
 ![Singles and features](https://img.shields.io/badge/singles%20%26%20features-6%2C900-f5b14c?style=flat-square)
 ![Tracks](https://img.shields.io/badge/tracks-23%2C000%2B-7ee08a?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-English%20·%20Română-ef6f6c?style=flat-square)
@@ -346,7 +346,7 @@ The code is released under the [MIT License](LICENSE).
 
 **Asculți. Bifezi. Scorul e al tău.**
 
-Lada cu discografii e trackerul tău pentru hip-hop, rap și trap: 94 de artiști, 1.500 de proiecte, peste 23.000 de piese. La început alegi artiștii pe care îi știi, iar albumele ascultate cad direct în ladă, fără cont. Dai inimă pieselor pe care le păstrezi și scorul se calculează singur. Nu știi ce să asculți? Spui cât timp ai și primești ceva care încape. Mai ai statistici, tier list, comparații și dueluri de albume.
+Lada cu discografii e trackerul tău pentru hip-hop, rap și trap: 94 de artiști, aproape 1.500 de proiecte, peste 23.000 de piese. La început alegi artiștii pe care îi știi, iar albumele ascultate cad direct în ladă, fără cont. Dai inimă pieselor pe care le păstrezi și scorul se calculează singur. Nu știi ce să asculți? Spui cât timp ai și primești ceva care încape. Mai ai statistici, tier list, comparații și dueluri de albume.
 
 Nu există note publice sau review-uri, deci nimeni nu te influențează și nimeni nu te judecă. Ce arăți altora alegi tu. Un proiect făcut în România de [Luca Zima](https://zimaluca.ro/).
 
