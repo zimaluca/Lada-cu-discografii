@@ -38,7 +38,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Discografia Don Toliver](https://ladacudiscografii.com/discografie/don-toliver): 12 proiecte, 29 single-uri, 56 featuring-uri
 - [Discografia Drake](https://ladacudiscografii.com/discografie/drake): 25 proiecte, 28 single-uri, 151 featuring-uri
 - [Discografia Future](https://ladacudiscografii.com/discografie/future): 29 proiecte, 35 single-uri, 358 featuring-uri
-- [Discografia ian](https://ladacudiscografii.com/discografie/ian): 7 proiecte, 33 single-uri, 9 featuring-uri
+- [Discografia ian](https://ladacudiscografii.com/discografie/ian): 6 proiecte, 33 single-uri, 9 featuring-uri
 - [Discografia Zukenee](https://ladacudiscografii.com/discografie/zukenee): 11 proiecte, 19 single-uri, 68 featuring-uri
 - [Discografia YoungBoy Never Broke Again](https://ladacudiscografii.com/discografie/youngboy): 39 proiecte, 88 single-uri, 32 featuring-uri
 - [Discografia Travis Scott](https://ladacudiscografii.com/discografie/travis-scott): 8 proiecte, 19 single-uri, 135 featuring-uri
@@ -135,7 +135,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Don Toliver discography](https://ladacudiscografii.com/discography/don-toliver): 12 projects, 29 singles, 56 features
 - [Drake discography](https://ladacudiscografii.com/discography/drake): 25 projects, 28 singles, 151 features
 - [Future discography](https://ladacudiscografii.com/discography/future): 29 projects, 35 singles, 358 features
-- [ian discography](https://ladacudiscografii.com/discography/ian): 7 projects, 33 singles, 9 features
+- [ian discography](https://ladacudiscografii.com/discography/ian): 6 projects, 33 singles, 9 features
 - [Zukenee discography](https://ladacudiscografii.com/discography/zukenee): 11 projects, 19 singles, 68 features
 - [YoungBoy Never Broke Again discography](https://ladacudiscografii.com/discography/youngboy): 39 projects, 88 singles, 32 features
 - [Travis Scott discography](https://ladacudiscografii.com/discography/travis-scott): 8 projects, 19 singles, 135 features
