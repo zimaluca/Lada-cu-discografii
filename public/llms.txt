@@ -80,26 +80,26 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Discografia DMX](https://ladacudiscografii.com/discografie/dmx): 23 proiecte, 18 single-uri, 34 featuring-uri
 - [Discografia Nardo Wick](https://ladacudiscografii.com/discografie/nardo-wick): 5 proiecte, 12 single-uri, 32 featuring-uri
 - [Discografia BigXthaPlug](https://ladacudiscografii.com/discografie/bigxthaplug): 13 proiecte, 14 single-uri, 37 featuring-uri
-- [Discografia Veeze](https://ladacudiscografii.com/discografie/veeze): 5 proiecte, 20 single-uri, 13 featuring-uri
-- [Discografia Cash Cobain](https://ladacudiscografii.com/discografie/cash-cobain): 4 proiecte, 26 single-uri, 29 featuring-uri
-- [Discografia Ken Carson](https://ladacudiscografii.com/discografie/ken-carson): 11 proiecte, 9 single-uri, 2 featuring-uri
-- [Discografia EsDeeKid](https://ladacudiscografii.com/discografie/esdeekid): 1 proiecte, 18 single-uri, 6 featuring-uri
-- [Discografia Central Cee](https://ladacudiscografii.com/discografie/central-cee): 6 proiecte, 36 single-uri, 19 featuring-uri
-- [Discografia OsamaSon](https://ladacudiscografii.com/discografie/osamason): 7 proiecte, 29 single-uri, 2 featuring-uri
-- [Discografia Rich Amiri](https://ladacudiscografii.com/discografie/rich-amiri): 6 proiecte, 38 single-uri, 2 featuring-uri
-- [Discografia Destroy Lonely](https://ladacudiscografii.com/discografie/destroy-lonely): 14 proiecte, 22 single-uri, 9 featuring-uri
-- [Discografia DDG](https://ladacudiscografii.com/discografie/ddg): 13 proiecte, 81 single-uri, 18 featuring-uri
-- [Discografia Che](https://ladacudiscografii.com/discografie/che): 9 proiecte, 21 single-uri, 3 featuring-uri
-- [Discografia NLE Choppa](https://ladacudiscografii.com/discografie/nle-choppa): 16 proiecte, 76 single-uri, 49 featuring-uri
-- [Discografia GloRilla](https://ladacudiscografii.com/discografie/glorilla): 7 proiecte, 29 single-uri, 16 featuring-uri
-- [Discografia Migos](https://ladacudiscografii.com/discografie/migos): 15 proiecte, 24 single-uri, 13 featuring-uri
-- [Discografia Quavo](https://ladacudiscografii.com/discografie/quavo): 7 proiecte, 40 single-uri, 36 featuring-uri
-- [Discografia Offset](https://ladacudiscografii.com/discografie/offset): 9 proiecte, 24 single-uri, 23 featuring-uri
-- [Discografia Takeoff](https://ladacudiscografii.com/discografie/takeoff): 3 proiecte, 3 single-uri, 9 featuring-uri
-- [Discografia Pusha T](https://ladacudiscografii.com/discografie/pusha-t): 6 proiecte, 15 single-uri, 20 featuring-uri
-- [Discografia Chief Keef](https://ladacudiscografii.com/discografie/chief-keef): 48 proiecte, 48 single-uri, 23 featuring-uri
-- [Discografia Kodak Black](https://ladacudiscografii.com/discografie/kodak-black): 26 proiecte, 53 single-uri, 42 featuring-uri
-- [Discografia Juice WRLD](https://ladacudiscografii.com/discografie/juice-wrld): 9 proiecte, 22 single-uri, 12 featuring-uri
+- [Discografia Veeze](https://ladacudiscografii.com/discografie/veeze): 5 proiecte, 16 single-uri, 59 featuring-uri
+- [Discografia Cash Cobain](https://ladacudiscografii.com/discografie/cash-cobain): 4 proiecte, 21 single-uri, 58 featuring-uri
+- [Discografia Ken Carson](https://ladacudiscografii.com/discografie/ken-carson): 11 proiecte, 7 single-uri, 18 featuring-uri
+- [Discografia EsDeeKid](https://ladacudiscografii.com/discografie/esdeekid): 1 proiecte, 12 single-uri, 6 featuring-uri
+- [Discografia Central Cee](https://ladacudiscografii.com/discografie/central-cee): 6 proiecte, 21 single-uri, 25 featuring-uri
+- [Discografia OsamaSon](https://ladacudiscografii.com/discografie/osamason): 7 proiecte, 25 single-uri, 48 featuring-uri
+- [Discografia Rich Amiri](https://ladacudiscografii.com/discografie/rich-amiri): 6 proiecte, 25 single-uri, 20 featuring-uri
+- [Discografia Destroy Lonely](https://ladacudiscografii.com/discografie/destroy-lonely): 14 proiecte, 18 single-uri, 45 featuring-uri
+- [Discografia DDG](https://ladacudiscografii.com/discografie/ddg): 13 proiecte, 50 single-uri, 47 featuring-uri
+- [Discografia Che](https://ladacudiscografii.com/discografie/che): 9 proiecte, 19 single-uri, 45 featuring-uri
+- [Discografia NLE Choppa](https://ladacudiscografii.com/discografie/nle-choppa): 16 proiecte, 48 single-uri, 88 featuring-uri
+- [Discografia GloRilla](https://ladacudiscografii.com/discografie/glorilla): 7 proiecte, 15 single-uri, 40 featuring-uri
+- [Discografia Migos](https://ladacudiscografii.com/discografie/migos): 15 proiecte, 17 single-uri, 58 featuring-uri
+- [Discografia Quavo](https://ladacudiscografii.com/discografie/quavo): 7 proiecte, 24 single-uri, 92 featuring-uri
+- [Discografia Offset](https://ladacudiscografii.com/discografie/offset): 9 proiecte, 8 single-uri, 78 featuring-uri
+- [Discografia Takeoff](https://ladacudiscografii.com/discografie/takeoff): 3 proiecte, 3 single-uri, 31 featuring-uri
+- [Discografia Pusha T](https://ladacudiscografii.com/discografie/pusha-t): 8 proiecte, 11 single-uri, 54 featuring-uri
+- [Discografia Chief Keef](https://ladacudiscografii.com/discografie/chief-keef): 48 proiecte, 13 single-uri, 61 featuring-uri
+- [Discografia Kodak Black](https://ladacudiscografii.com/discografie/kodak-black): 27 proiecte, 28 single-uri, 91 featuring-uri
+- [Discografia Juice WRLD](https://ladacudiscografii.com/discografie/juice-wrld): 10 proiecte, 8 single-uri, 39 featuring-uri
 - [Discografia Childish Gambino](https://ladacudiscografii.com/discografie/childish-gambino): 8 proiecte, 6 single-uri, 6 featuring-uri
 - [Discografia Denzel Curry](https://ladacudiscografii.com/discografie/denzel-curry): 13 proiecte, 49 single-uri, 30 featuring-uri
 - [Discografia Polo G](https://ladacudiscografii.com/discografie/polo-g): 6 proiecte, 32 single-uri, 20 featuring-uri
@@ -177,26 +177,26 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [DMX discography](https://ladacudiscografii.com/discography/dmx): 23 projects, 18 singles, 34 features
 - [Nardo Wick discography](https://ladacudiscografii.com/discography/nardo-wick): 5 projects, 12 singles, 32 features
 - [BigXthaPlug discography](https://ladacudiscografii.com/discography/bigxthaplug): 13 projects, 14 singles, 37 features
-- [Veeze discography](https://ladacudiscografii.com/discography/veeze): 5 projects, 20 singles, 13 features
-- [Cash Cobain discography](https://ladacudiscografii.com/discography/cash-cobain): 4 projects, 26 singles, 29 features
-- [Ken Carson discography](https://ladacudiscografii.com/discography/ken-carson): 11 projects, 9 singles, 2 features
-- [EsDeeKid discography](https://ladacudiscografii.com/discography/esdeekid): 1 projects, 18 singles, 6 features
-- [Central Cee discography](https://ladacudiscografii.com/discography/central-cee): 6 projects, 36 singles, 19 features
-- [OsamaSon discography](https://ladacudiscografii.com/discography/osamason): 7 projects, 29 singles, 2 features
-- [Rich Amiri discography](https://ladacudiscografii.com/discography/rich-amiri): 6 projects, 38 singles, 2 features
-- [Destroy Lonely discography](https://ladacudiscografii.com/discography/destroy-lonely): 14 projects, 22 singles, 9 features
-- [DDG discography](https://ladacudiscografii.com/discography/ddg): 13 projects, 81 singles, 18 features
-- [Che discography](https://ladacudiscografii.com/discography/che): 9 projects, 21 singles, 3 features
-- [NLE Choppa discography](https://ladacudiscografii.com/discography/nle-choppa): 16 projects, 76 singles, 49 features
-- [GloRilla discography](https://ladacudiscografii.com/discography/glorilla): 7 projects, 29 singles, 16 features
-- [Migos discography](https://ladacudiscografii.com/discography/migos): 15 projects, 24 singles, 13 features
-- [Quavo discography](https://ladacudiscografii.com/discography/quavo): 7 projects, 40 singles, 36 features
-- [Offset discography](https://ladacudiscografii.com/discography/offset): 9 projects, 24 singles, 23 features
-- [Takeoff discography](https://ladacudiscografii.com/discography/takeoff): 3 projects, 3 singles, 9 features
-- [Pusha T discography](https://ladacudiscografii.com/discography/pusha-t): 6 projects, 15 singles, 20 features
-- [Chief Keef discography](https://ladacudiscografii.com/discography/chief-keef): 48 projects, 48 singles, 23 features
-- [Kodak Black discography](https://ladacudiscografii.com/discography/kodak-black): 26 projects, 53 singles, 42 features
-- [Juice WRLD discography](https://ladacudiscografii.com/discography/juice-wrld): 9 projects, 22 singles, 12 features
+- [Veeze discography](https://ladacudiscografii.com/discography/veeze): 5 projects, 16 singles, 59 features
+- [Cash Cobain discography](https://ladacudiscografii.com/discography/cash-cobain): 4 projects, 21 singles, 58 features
+- [Ken Carson discography](https://ladacudiscografii.com/discography/ken-carson): 11 projects, 7 singles, 18 features
+- [EsDeeKid discography](https://ladacudiscografii.com/discography/esdeekid): 1 projects, 12 singles, 6 features
+- [Central Cee discography](https://ladacudiscografii.com/discography/central-cee): 6 projects, 21 singles, 25 features
+- [OsamaSon discography](https://ladacudiscografii.com/discography/osamason): 7 projects, 25 singles, 48 features
+- [Rich Amiri discography](https://ladacudiscografii.com/discography/rich-amiri): 6 projects, 25 singles, 20 features
+- [Destroy Lonely discography](https://ladacudiscografii.com/discography/destroy-lonely): 14 projects, 18 singles, 45 features
+- [DDG discography](https://ladacudiscografii.com/discography/ddg): 13 projects, 50 singles, 47 features
+- [Che discography](https://ladacudiscografii.com/discography/che): 9 projects, 19 singles, 45 features
+- [NLE Choppa discography](https://ladacudiscografii.com/discography/nle-choppa): 16 projects, 48 singles, 88 features
+- [GloRilla discography](https://ladacudiscografii.com/discography/glorilla): 7 projects, 15 singles, 40 features
+- [Migos discography](https://ladacudiscografii.com/discography/migos): 15 projects, 17 singles, 58 features
+- [Quavo discography](https://ladacudiscografii.com/discography/quavo): 7 projects, 24 singles, 92 features
+- [Offset discography](https://ladacudiscografii.com/discography/offset): 9 projects, 8 singles, 78 features
+- [Takeoff discography](https://ladacudiscografii.com/discography/takeoff): 3 projects, 3 singles, 31 features
+- [Pusha T discography](https://ladacudiscografii.com/discography/pusha-t): 8 projects, 11 singles, 54 features
+- [Chief Keef discography](https://ladacudiscografii.com/discography/chief-keef): 48 projects, 13 singles, 61 features
+- [Kodak Black discography](https://ladacudiscografii.com/discography/kodak-black): 27 projects, 28 singles, 91 features
+- [Juice WRLD discography](https://ladacudiscografii.com/discography/juice-wrld): 10 projects, 8 singles, 39 features
 - [Childish Gambino discography](https://ladacudiscografii.com/discography/childish-gambino): 8 projects, 6 singles, 6 features
 - [Denzel Curry discography](https://ladacudiscografii.com/discography/denzel-curry): 13 projects, 49 singles, 30 features
 - [Polo G discography](https://ladacudiscografii.com/discography/polo-g): 6 projects, 32 singles, 20 features
