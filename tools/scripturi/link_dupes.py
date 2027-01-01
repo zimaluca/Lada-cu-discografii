@@ -57,6 +57,12 @@ for L in by.values():
     for i in range(len(L)):
         for j in range(i+1,len(L)):
             if compat(L[i],L[j]): uni(L[i],L[j])
+# aceeasi piesa cu titlu/credit scris diferit; pana acum le lega o intrare ascunsa, stearsa intre timp
+for x,y in [('future-s-dum-dumb-and-dumber-2025','young-thug-f-dum-dumb-and-dumber-with-young-thug-future-2025-lil-baby'),
+            ('swae-lee-s-calling-spider-man-across-the-spider-verse-metro-boomin-swae-lee-nav-feat-a-boogie-wit-da-hoodie-2023','a-boogie-f-calling-spider-man-across-the-spider-verse-metro-boomin-swae-lee-nav-feat-a-boogie-wit-da-hoodie-2023-metro-boomin'),
+            ('quavo-s-why-not-2026','quavo-f-why-not-feat-quavo-loe-shimmy-2026-offset'),
+            ('travis-scott-f-nee-nah-2024-21-savage','metro-boomin-s-nee-nah-2024')]:
+    if x in info and y in info: uni(x,y)
 groups=collections.defaultdict(list)
 for i in order: groups[find(i)].append(i)
 n=0
